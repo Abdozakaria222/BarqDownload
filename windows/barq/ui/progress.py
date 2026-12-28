@@ -436,9 +436,13 @@ class ProgressWindow(common.Dialog):
         QTimer.singleShot(150, self._fit_if_wanted)
 
     def _fit_if_wanted(self):
-        if getattr(self, "_want_fit", False):
-            self._want_fit = False
+        self._want_fit = False
+        if self.isVisible():
             self._fit_height()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        self._ask_fit()  # once more when it is on the screen, with the fonts of Windows
 
     def event(self, e):
         r = super().event(e)

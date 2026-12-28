@@ -305,6 +305,19 @@ def _num(v):
         return None
 
 
+def _retry(fn, *args):
+    """A file an antivirus is still reading can't be moved or removed for a moment: try a few times."""
+    for i in range(8):
+        try:
+            return fn(*args)
+        except FileNotFoundError:
+            return None
+        except OSError:
+            if i == 7:
+                raise
+            time.sleep(0.4)
+
+
 def _cookie_header(text):
     """The Cookie header from yt-dlp's "cookies" field of a format ("a=1; Domain=...; Path=/; b=2; ...")."""
     attrs = {"domain", "path", "expires", "max-age", "secure", "httponly", "samesite", "comment", "version", "priority"}
@@ -625,7 +638,7 @@ class VideoJob:
         r = result.get("r")
         if r == "done":
             try:
-                os.replace(part, st["path"])
+                _retry(os.replace, part, st["path"])
             except OSError as x:
                 self.on_fail(UserError("Could not move the file:\n\n{}", x))
                 return "failed"
@@ -711,14 +724,14 @@ class VideoJob:
             self.on_fail(VideoError("FFmpeg: " + (err.strip().splitlines() or ["?"])[-1][:300]))
             return "failed"
         try:
-            os.replace(tmp, final)
+            _retry(os.replace, tmp, final)
         except OSError as x:
             self.on_fail(UserError("Could not move the file:\n\n{}", x))
             return "failed"
         for x in streams:
             try:
                 if os.path.isfile(x["path"]):
-                    os.remove(x["path"])
+                    _retry(os.remove, x["path"])
             except OSError:
                 pass
         it.v_streams = None
