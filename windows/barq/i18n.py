@@ -1,6 +1,5 @@
 """Languages of the program. Texts are written in English in the code; each language file has a table
 English → translation. tr("text {}", value) gives the text in the chosen language."""
-import importlib
 
 LANGS = [
     ("en", "English"),
@@ -25,9 +24,30 @@ def set_language(code):
     _table = {}
     if code != "en":
         try:
-            _table = importlib.import_module(f"barq.lang.{code}").T
+            _table = _load(code)
         except Exception:
             _table = {}
+
+
+def _load(code):
+    # Named one by one so that the build of the program takes every language file with it.
+    if code == "ar":
+        from .lang import ar as m
+    elif code == "fr":
+        from .lang import fr as m
+    elif code == "es":
+        from .lang import es as m
+    elif code == "de":
+        from .lang import de as m
+    elif code == "pt":
+        from .lang import pt as m
+    elif code == "tr":
+        from .lang import tr as m
+    elif code == "ru":
+        from .lang import ru as m
+    else:
+        return {}
+    return m.T
 
 
 def current():

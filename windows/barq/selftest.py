@@ -154,6 +154,23 @@ def run(args):
 
     check("video_local", t_video_local)
 
+    def t_languages():
+        from . import i18n
+        found = {}
+        for code, _name in i18n.LANGS:
+            if code == "en":
+                continue
+            table = i18n._load(code)
+            i18n.set_language(code)
+            text = i18n.tr("Start Download")
+            if not table or text == "Start Download":
+                raise IOError(f"{code}: the texts are missing")
+            found[code] = len(table)
+        i18n.set_language("en")
+        return found
+
+    check("languages", t_languages)
+
     if getattr(sys, "frozen", False):
         def t_native():
             import struct

@@ -51,6 +51,7 @@ jobs:
 
       - name: Build the program (PyInstaller)
         run: |
+          $env:PYTHONPATH = "$PWD"
           pyinstaller --noconfirm --clean --windowed --name BarqDownload `
             --icon installer/app.ico --version-file build/version_info.txt `
             --add-data "build/extension;extension" --add-data "extension-firefox;extension-firefox" `
@@ -100,7 +101,9 @@ jobs:
           $ok = $false
           for ($i = 0; $i -lt 60; $i++) { if (Test-Path "$data\dl\test-file.zip") { if ((Get-Item "$data\dl\test-file.zip").Length -eq 3000000) { $ok = $true; break } }; Start-Sleep 1 }
           "program folder:" | Add-Content $log; Get-ChildItem "$data\dl" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Add-Content $log
-          "Chrome downloads:" | Add-Content $log; Get-ChildItem "$env:USERPROFILE\Downloads" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Add-Content $log
+          "Chrome downloads:" | Add-Content $log; Get-ChildItem "$env:USERPROFILE\Downloads" -ErrorAction SilentlyContinue | Format-Table Name, Length, LastWriteTime | Out-String | Add-Content $log
+          Start-Sleep 10
+          "Chrome downloads 10 s later:" | Add-Content $log; Get-ChildItem "$env:USERPROFILE\Downloads" -ErrorAction SilentlyContinue | Format-Table Name, Length, LastWriteTime | Out-String | Add-Content $log
           $pref = Get-Content "$data\chrome\Default\Secure Preferences", "$data\chrome\Default\Preferences" -Raw -ErrorAction SilentlyContinue | Out-String
           "extension in the profile: " + $pref.Contains('fnjfdcdebjbcmcibjempegelfiaoaian') | Add-Content $log
           "native host used: " + (Get-Content "$data\data\native_seen.json" -ErrorAction SilentlyContinue | Out-String) | Add-Content $log
