@@ -1,0 +1,32 @@
+prefs for 10167:10167
+picture 01-start 68192
+check https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4 200 61878609 True
+check https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4 failed HTTP Error 404: Not Found
+check https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip 200 208020170 True
+check https://github.com/Abdozakaria222/BarqDownload/releases/download/windows/BarqDownload-Setup.exe 200 121468047 True
+check https://download.blender.org/release/Blender4.2/blender-4.2.0-windows-x64.msi 200 343519232 True
+check https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe 200 23676803 True
+check https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3 200 8945229 True
+picture 03-list-0 188854
+picture 03-list-1 187132
+picture 03-list-2 187879
+picture 03-list-3 188641
+picture 03-list-4 189738
+tap 560 420 first download
+picture 04-details 188716
+picture 04-details-b 187341
+picture 05-notifications 205342
+picture 05-notifications-b 205359
+picture 06-list-dark 193451
+tap 1003 170 menu
+picture 07-drawer-dark 137980
+picture 08-list-light 195909
+tap 1003 170 menu
+picture 09-drawer 139527
+picture 13-browser-0 1080172
+tap 540 1120 play the video
+picture 13-browser-0-play 152121
+picture 13-browser-0-play-b 627078
+picture 13-browser-1 148823
+picture 13-browser-2 43950
+picture 14-end 163521

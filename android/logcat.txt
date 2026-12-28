@@ -1,0 +1,403 @@
+--------- beginning of main
+12-28 16:00:06.771  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:06.901  4241  8885 I Vision  : Requesting optional module download of ocr.
+12-28 16:00:06.901  4241  8885 I Vision  : Checking for download completion for ٢٣٩٤١٧ -- ocr
+12-28 16:00:07.218  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:07.218  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:07.400  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:08.402  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 2 lines
+12-28 16:00:08.402  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:08.724   411   411 I perfetto: probes_producer.cc:329  Producer stop (id=8)
+12-28 16:00:08.730   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-28 16:00:08.731   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 8 ended, total sessions:0
+12-28 16:00:08.734   411   411 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+--------- beginning of kernel
+12-28 16:00:08.958     0     0 W perfetto: disabled ftrace
+12-28 16:00:09.196  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:09.196  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:09.401  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:10.403  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 2 lines
+12-28 16:00:10.403  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:10.977  4029  4260 I FuseDaemon: Threshold exceeded - fadvising 67706880
+12-28 16:00:11.140  4029  4260 I FuseDaemon: Threshold now 0
+12-28 16:00:11.401  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:11.401  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:11.573  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:11.573  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:12.402  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:12.402  3419  3419 D InterruptionStateProvider: No alerting: suppressed due to group alert behavior
+12-28 16:00:12.434  7627  8352 D MediaScannerConnection: Scanned /storage/emulated/0/Download/Barq/Programs/blender-4.2.0-windows-x64.msi to content://media/external_primary/file/24
+--------- beginning of system
+12-28 16:00:12.604  3265  3265 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-28 16:00:12.609  3419  3419 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.abdo.barq|104|null|10167
+12-28 16:00:12.610  3419  3419 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.abdo.barq|104|null|10167
+12-28 16:00:13.200  3265  4098 I WifiService: releaseWifiLock uid=10167
+12-28 16:00:13.317  3265  3276 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-28 16:00:13.317  3265  3276 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-28 16:00:13.324  3265  3284 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 16:00:13.563  5278  8279 D DownloadManager: [13] Finished with status SUCCESS
+12-28 16:00:13.571  4344  8222 W BlobLobber: Not processing download id 13, not a BlobLobber blob
+12-28 16:00:13.571  4344  8222 W BlobLobber: Notification for download id 13 which we didn't know or failed
+12-28 16:00:13.575  4344  4344 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task ZIP_DOWNLOAD_PROCESSOR.
+12-28 16:00:13.577  4344  4684 I ModelDnldProcssHelpr: #handleDownloadComplete, downloadId=13
+12-28 16:00:13.577  4344  4684 E ModelDnldProcssHelpr: pending download info for pending_hotword_model_download_info is null
+12-28 16:00:13.577  4344  4684 E ModelDnldProcssHelpr: pending download info for pending_xgoogle_hotword_model_download_info is null
+12-28 16:00:13.583  4344  4644 W SearchServiceCore: Abort, client detached.
+12-28 16:00:13.586  4344  4710 I ZipDownloadProcessorTsk: cacheDestination: /data/user/0/com.google.android.googlequicksearchbox/app_g3_models/en-US.zip
+12-28 16:00:14.233  4344  4684 I Greco3DataManager: #handleLocale  en-US
+12-28 16:00:14.234  4344  4684 I Greco3DataManager: available language pack of en-US is version 310
+12-28 16:00:14.237  5278  8612 V DownloadManager: Deleting /storage/emulated/0/Android/data/com.google.android.googlequicksearchbox/files/download_cache/en-US-v310-f32.zip via provider delete
+12-28 16:00:14.243  4029  7721 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found ٠ items in ٢ms, ٠ inserts ٠ updates ٠ deletes
+12-28 16:00:15.330  3265  3295 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-28 16:00:15.330  3265  3295 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-28 16:00:15.752  8896  8898 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.764  8901  8903 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.778  8906  8908 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.851  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:15.851  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:15.851  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:15.851  8916  8918 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.874  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:15.874  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:15.874  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:15.875  8921  8923 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.912  8926  8928 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:15.966   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-28 16:00:15.966  8931  8931 I Gralloc4: mapper 4.x is not supported
+12-28 16:00:15.982  8931  8931 D HostConnection: createUnique: call
+12-28 16:00:15.985  8931  8931 D HostConnection: HostConnection::get() New Host Connection established 0x75de8eeb2410, tid 8931
+12-28 16:00:16.012  8931  8931 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:16.212  8933  8933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 16:00:16.214  8933  8933 I AndroidRuntime: Using default boot image
+12-28 16:00:16.214  8933  8933 I AndroidRuntime: Leaving lock profiling enabled
+12-28 16:00:16.215  8933  8933 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 16:00:16.253  8933  8933 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 16:00:16.253  8933  8933 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-28 16:00:16.256  8933  8933 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 16:00:16.256  8933  8933 I app_process: The ClassLoaderContext is a special shared library.
+12-28 16:00:16.262  8933  8933 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-28 16:00:16.264  8933  8933 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 16:00:16.266  3265  3283 D AutofillManagerService: onBackKeyPressed()
+12-28 16:00:16.267  3265  3283 E RemoteAugmentedAutofillService: Bad service name for flags 1048704: com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService
+12-28 16:00:16.267  8933  8933 D AndroidRuntime: Shutting down VM
+12-28 16:00:16.903  4241  8891 I Vision  : Requesting optional module download of ocr.
+12-28 16:00:16.903  4241  8891 I Vision  : Checking for download completion for ٢٤٩٤١٩ -- ocr
+12-28 16:00:18.217  8946  8946 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 16:00:18.219  8946  8946 I AndroidRuntime: Using default boot image
+12-28 16:00:18.219  8946  8946 I AndroidRuntime: Leaving lock profiling enabled
+12-28 16:00:18.220  8946  8946 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 16:00:18.256  8946  8946 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 16:00:18.256  8946  8946 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-28 16:00:18.258  8946  8946 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 16:00:18.259  8946  8946 I app_process: The ClassLoaderContext is a special shared library.
+12-28 16:00:18.265  8946  8946 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-28 16:00:18.267  8946  8946 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 16:00:18.269  3265  3283 D AutofillManagerService: onBackKeyPressed()
+12-28 16:00:18.269  3265  3283 E RemoteAugmentedAutofillService: Bad service name for flags 1048704: com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService
+12-28 16:00:18.285  8946  8946 D AndroidRuntime: Shutting down VM
+12-28 16:00:18.308  3265  4098 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-28 16:00:18.308  3265  4098 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-28 16:00:18.308  3265  8292 D HostConnection: HostConnection::get() New Host Connection established 0x7e1c9b7d98d0, tid 8292
+12-28 16:00:18.321  3265  8292 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:18.432  3265  8292 D EGL_emulation: eglCreateContext: 0x7e1c8b8c8280: maj 3 min 0 rcv 3
+12-28 16:00:18.434  3265  8292 D EGL_emulation: eglMakeCurrent: 0x7e1c8b8c8280: ver 3 0 (tinfo 0x7e1c2b8b8860) (first time)
+12-28 16:00:18.460  3196  3196 E Layer   : [Surface(name=Task=9)/@0xed66e38 - animation-leash#0] No local sync point found
+12-28 16:00:18.460  3196  3196 E Layer   : [Surface(name=Task=9)/@0xed66e38 - animation-leash#0] No local sync point found
+12-28 16:00:18.460  3196  3196 E Layer   : [Surface(name=Task=1)/@0xcfeaea9 - animation-leash#0] No local sync point found
+12-28 16:00:18.460  3196  3196 E Layer   : [Surface(name=Task=1)/@0xcfeaea9 - animation-leash#0] No local sync point found
+12-28 16:00:18.478  4344  4674 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-28 16:00:18.493  4344  4710 W LocationOracle: No location history returned by ContextManager
+12-28 16:00:18.533  3265  3350 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ] (release request)
+12-28 16:00:18.537  3265  4097 I ActivityManager: Killing 8852:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a167i1 (adj 0): isolated not needed
+12-28 16:00:18.537  3265  3297 I libprocessgroup: Successfully killed process cgroup uid 99001 pid 8852 in 0ms
+12-28 16:00:18.540  3419  3419 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 16:00:18.540  3627  3627 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 16:00:18.540  3627  3627 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 16:00:18.541  7627  7627 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (8852) crash detected (code -1).
+12-28 16:00:18.541  3419  3419 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=Android nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@c1af19b mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 16:00:18.586  3265  3301 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu١/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-28 16:00:18.586  3265  3301 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu٠/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-28 16:00:18.628  4344  4344 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-28 16:00:18.637  3492  3492 I Zygote  : Process 8852 exited due to signal 9 (Killed)
+12-28 16:00:18.638  3819  4781 W GCoreFlp: No location to return for getLastLocation()
+12-28 16:00:18.660  4344  4644 I TngMinusOneSync: Syncing TNG:-1
+12-28 16:00:18.705  4344  4684 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-28 16:00:18.741  3419  3438 I ndroid.systemu: NativeAlloc concurrent copying GC freed 78791(4512KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 10062KB/19MB, paused 35us total 452.316ms
+12-28 16:00:20.282  3265  3285 D EventSequenceValidator: inc AccIntentStartedEvents to ٢
+12-28 16:00:20.283  3265  3566 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.abdo.barq/.ui.BrowserActivity (has extras)} from uid 0
+12-28 16:00:20.284   415   415 I perfetto: ing_service_impl.cc:758 Configured tracing session 9, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-28 16:00:20.284   411   411 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=9)
+12-28 16:00:20.287  8962  8964 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:20.288  3265  3566 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (226249)
+12-28 16:00:20.304   411   411 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-28 16:00:20.532     0     0 W perfetto: enabled ftrace
+12-28 16:00:20.371  3265  3847 D ConnectivityService: requestNetwork for uid/pid:10167/7627 NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ]
+12-28 16:00:20.371  3265  3350 D ConnectivityService: NetReassign [42 : null → 101]
+12-28 16:00:20.372  3265  3345 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ] with score 60 and providerId 3
+12-28 16:00:20.372  3265  3345 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ] with score 60 and providerId 3
+12-28 16:00:20.372  3627  3627 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ] with score 60 and providerId 3
+12-28 16:00:20.373  3265  3350 D ConnectivityService: NetReassign [no changes]
+12-28 16:00:20.374  3419  3419 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 16:00:20.374  3627  3627 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 16:00:20.374  3627  3627 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 16:00:20.374  3419  3419 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=Android nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@b79597b mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 16:00:20.384  3265  3847 D CompatibilityChangeReporter: Compat change id reported: ١٣٥٦٣٤٨٤٦; UID ١٠١٦٧; state: DISABLED
+12-28 16:00:20.384  3265  3296 D CompatibilityChangeReporter: Compat change id reported: ١٤٣٩٣٧٧٣٣; UID ١٠١٦٧; state: ENABLED
+12-28 16:00:20.388  3492  3492 D Zygote  : Forked child process 8971
+12-28 16:00:20.389  3265  3296 I ActivityManager: Start proc 8971:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i2 for  {com.abdo.barq/org.chromium.content.app.SandboxedProcessService0:2}
+12-28 16:00:20.400  8971  8971 W ocessService0:: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 16:00:20.406  2750  2763 I adbd    : jdwp connection from 8971
+12-28 16:00:20.413  3265  3566 D CompatibilityChangeReporter: Compat change id reported: ١٣٦٢٧٤٥٩٦; UID ١٠١٦٧; state: ENABLED
+12-28 16:00:20.426  8971  8971 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 16:00:20.451  8971  8971 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 16:00:20.452  8971  8971 I cr_ChildProcessService: Creating new ChildProcessService pid=8971
+12-28 16:00:20.482  8971  8990 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-28 16:00:20.482  8971  8990 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-28 16:00:20.540  3265  3285 D EventSequenceValidator: dec AccIntentStartedEvents to ١
+12-28 16:00:20.541  3265  3294 W system_server: Failed to determine oat file name for dex location /data/app/~~C2iQnix6QU09QouSZm5zOA==/com.abdo.barq-Um55hIrLxtZA-TjOIAUP-A==/base.apk: Dalvik cache directory does not exist
+12-28 16:00:20.545  3265  3294 D ArtManagerInternalImpl: /data/misc/iorapd/com.abdo.barq/7/com.abdo.barq.ui.BrowserActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-28 16:00:20.612  3265  3294 I ActivityTaskManager: Displayed com.abdo.barq/.ui.BrowserActivity: +257ms
+12-28 16:00:20.709  4344  4921 I PBSessionCacheImpl: Deleted sessionId[19106912517668952] from persistence.
+12-28 16:00:20.732  4344  4644 W SearchServiceCore: Abort, client detached.
+12-28 16:00:21.208  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:21.208  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:21.208  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:21.360  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:21.360  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:21.836  7627  8677 I cr_MediaCodecBridge: create MediaCodec video decoder, mime video/avc
+12-28 16:00:21.856  7627  9004 I OMXClient: IOmx service obtained
+12-28 16:00:21.862   433   821 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-28 16:00:21.864   433   821 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-28 16:00:21.864   433   821 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-28 16:00:21.865   433   821 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xe8200010
+12-28 16:00:21.873  7627  9003 I MediaCodec: MediaCodec will operate in async mode
+12-28 16:00:21.885  7627  9003 D SurfaceUtils: connecting to surface 0x7e1d8b8292a0, reason connectToSurface
+12-28 16:00:21.885  7627  9003 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 7810049
+12-28 16:00:21.885  7627  9003 D SurfaceUtils: disconnecting from surface 0x7e1d8b8292a0, reason connectToSurface(reconnect)
+12-28 16:00:21.885  7627  9003 D SurfaceUtils: connecting to surface 0x7e1d8b8292a0, reason connectToSurface(reconnect)
+12-28 16:00:21.887   433   821 W OMXNodeInstance: [0xe8d805c0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-28 16:00:21.887  7627  9004 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-28 16:00:21.887   433   894 E OMXNodeInstance: getParameter(0xe8d805c0:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-28 16:00:21.887   433   894 W OMXNodeInstance: [0xe8d805c0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-28 16:00:21.888   433   894 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-28 16:00:21.889   433   894 E OMXNodeInstance: getConfig(0xe8d805c0:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-28 16:00:21.894   433   821 E OMXNodeInstance: getConfig(0xe8d805c0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-28 16:00:21.958  7627  9004 D SurfaceUtils: disconnecting from surface 0x7e1d8b8292a0, reason setNativeWindowSizeFormatAndUsage
+12-28 16:00:21.958  7627  9004 D SurfaceUtils: connecting to surface 0x7e1d8b8292a0, reason setNativeWindowSizeFormatAndUsage
+12-28 16:00:21.959  7627  9004 D SurfaceUtils: set up nativeWindow 0x7e1d8b8292a0 for 1920x1080, color 0x13, rotation 0, usage 0x1002900
+12-28 16:00:21.960   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device manifest.
+12-28 16:00:21.960  7627  9004 W Gralloc4: allocator 3.x is not supported
+12-28 16:00:21.961   306   306 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-28 16:00:21.976   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-28 16:00:21.976   433   894 I Gralloc4: mapper 4.x is not supported
+12-28 16:00:22.002   433   894 D HostConnection: createUnique: call
+12-28 16:00:22.003   433   894 D HostConnection: HostConnection::get() New Host Connection established 0xe8d80860, tid 894
+12-28 16:00:22.018   433   894 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:22.019   306   306 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-28 16:00:22.021   306   355 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-28 16:00:22.023   306   355 I chatty  : uid=1000(system) HwBinder:306_1 identical 2 lines
+12-28 16:00:22.025   306   355 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-28 16:00:22.035   429   903 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-28 16:00:22.036   433  9006 I goldfish_codecs_common: successfully allocated 33558528 bytes in goldfish_address_block
+12-28 16:00:22.036   433  9006 I goldfish_codecs_common: guest address is 0xe2383000
+12-28 16:00:22.037   433  9006 I goldfish_codecs_common: successfully pinged host to allocate memory
+12-28 16:00:22.037   433  9006 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-28 16:00:22.400   433  9006 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-28 16:00:22.400   433   433 E OMXNodeInstance: getConfig(0xe8d805c0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-28 16:00:22.411  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:22.443  3265  3300 E libprocessgroup: AddTidToCgroup failed to write '9008'; fd=66: Invalid argument
+12-28 16:00:22.444  3265  3300 E libprocessgroup: Failed to add task into cgroup
+12-28 16:00:22.444  3265  3300 W libprocessgroup: ExecuteForTask failed for aggregate profile: Invalid argument
+12-28 16:00:22.475  3265  6010 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 16:00:22.480  3265  6010 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 16:00:22.673  3265  3566 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 16:00:23.281  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:23.504  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:23.504  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:24.298  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:25.290  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:25.291   411   411 I perfetto: probes_producer.cc:329  Producer stop (id=9)
+12-28 16:00:25.296   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-28 16:00:25.297   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 9 ended, total sessions:0
+12-28 16:00:25.305   411   411 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-28 16:00:25.532     0     0 W perfetto: disabled ftrace
+12-28 16:00:25.696  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:25.696  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:26.297  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:26.921  4241  9010 I Vision  : Requesting optional module download of ocr.
+12-28 16:00:26.921  4241  9010 I Vision  : Checking for download completion for ٢٥٩٤٣٧ -- ocr
+12-28 16:00:27.314  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:28.309  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:28.600  3926  5191 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-28 16:00:28.600  3926  3926 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-28 16:00:28.601  3926  3926 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-28 16:00:28.601  3926  3926 I Dialer  : VvmTaskReceiver - task received
+12-28 16:00:28.601  3926  3926 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-28 16:00:28.601  3926  3926 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-28 16:00:28.601  3926  3926 I Dialer  : RetryPolicy - retry #3 for com.android.voicemail.impl.ActivationTask@121caa6 queued, executing in 5000
+12-28 16:00:28.601  3926  3926 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@121caa6 added
+12-28 16:00:28.601  3926  3926 I Dialer  : VvmTaskExecutor - minimal wait time:4999
+12-28 16:00:28.602  3926  3926 I Dialer  : VvmTaskExecutor - sleep for 4999 millis
+12-28 16:00:29.294  7627  7627 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(165)] Invalid first_paint 0.792 s for first_image_paint 0.775 s
+12-28 16:00:30.930     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-28 16:00:32.302  9013  9015 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.317  9018  9020 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.334  9023  9025 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.365  9028  9030 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.399  9033  9035 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.414  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:32.414  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 4 lines
+12-28 16:00:32.414  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:32.425  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:32.425  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:32.425  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:32.425  9038  9040 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.441  9043  9045 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:32.497   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-28 16:00:32.498  9048  9048 I Gralloc4: mapper 4.x is not supported
+12-28 16:00:32.503  9048  9048 D HostConnection: createUnique: call
+12-28 16:00:32.503  9048  9048 D HostConnection: HostConnection::get() New Host Connection established 0x712b5a167850, tid 9048
+12-28 16:00:32.510  9048  9048 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:32.700  9050  9050 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 16:00:32.701  9050  9050 I AndroidRuntime: Using default boot image
+12-28 16:00:32.701  9050  9050 I AndroidRuntime: Leaving lock profiling enabled
+12-28 16:00:32.702  9050  9050 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 16:00:32.737  9050  9050 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 16:00:32.737  9050  9050 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-28 16:00:32.740  9050  9050 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 16:00:32.740  9050  9050 I app_process: The ClassLoaderContext is a special shared library.
+12-28 16:00:32.746  9050  9050 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-28 16:00:32.748  9050  9050 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 16:00:22.729  3265  3566 I chatty  : uid=1000(system) Binder:3265_7 identical 2 lines
+12-28 16:00:22.729  3265  3566 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 16:00:32.755  3265  3283 D AutofillManagerService: onBackKeyPressed()
+12-28 16:00:32.755  3265  3283 E RemoteAugmentedAutofillService: Bad service name for flags 1048704: com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService
+12-28 16:00:32.774  9050  9050 D AndroidRuntime: Shutting down VM
+12-28 16:00:32.855  3265  8292 D HostConnection: HostConnection::get() New Host Connection established 0x7e1c9b7d98d0, tid 8292
+12-28 16:00:32.856  3592  3606 W System  : A resource failed to call release. 
+12-28 16:00:32.856  3592  3606 I chatty  : uid=10155(com.google.android.apps.nexuslauncher) FinalizerDaemon identical 4 lines
+12-28 16:00:32.856  3592  3606 W System  : A resource failed to call release. 
+12-28 16:00:32.881  3265  8292 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:32.883  3265  8292 D EGL_emulation: eglCreateContext: 0x7e1c8b8a73e0: maj 3 min 0 rcv 3
+12-28 16:00:32.885  3265  8292 D EGL_emulation: eglMakeCurrent: 0x7e1c8b8a73e0: ver 3 0 (tinfo 0x7e1c2b8b8860) (first time)
+12-28 16:00:32.897  3265  3704 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-28 16:00:32.897  3265  3704 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-28 16:00:33.038  3265  3285 I ActivityManager: Killing 3917:com.google.android.apps.wellbeing/u0a113 (adj 975): empty #17
+12-28 16:00:33.073  4344  4644 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-28 16:00:33.113  3419  3438 I ndroid.systemu: NativeAlloc concurrent copying GC freed 15122(735KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 9617KB/18MB, paused 23us total 341.752ms
+12-28 16:00:33.115  3202  3202 I Zygote  : Process 3917 exited due to signal 9 (Killed)
+12-28 16:00:33.117  3196  3196 E Layer   : [Surface(name=Task=10)/@0xe13c23a - animation-leash#0] No local sync point found
+12-28 16:00:33.117  3196  3196 E Layer   : [Surface(name=Task=10)/@0xe13c23a - animation-leash#0] No local sync point found
+12-28 16:00:33.117  3196  3196 E Layer   : [Surface(name=Task=1)/@0xcfeaea9 - animation-leash#0] No local sync point found
+12-28 16:00:33.117  3196  3196 E Layer   : [Surface(name=Task=1)/@0xcfeaea9 - animation-leash#0] No local sync point found
+12-28 16:00:33.119  3265  3297 I libprocessgroup: Successfully killed process cgroup uid 10113 pid 3917 in 80ms
+12-28 16:00:33.162  4344  4684 W LocationOracle: No location history returned by ContextManager
+12-28 16:00:33.207  7627  8678 W cr_MediaCodecBridge: Releasing: OMX.android.goldfish.h264.decoder
+12-28 16:00:33.207  7627  9003 D SurfaceUtils: connecting to surface 0x7e1d8b81c640, reason connectToSurface
+12-28 16:00:33.207  7627  9003 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 7810050
+12-28 16:00:33.207  7627  9003 D SurfaceUtils: disconnecting from surface 0x7e1d8b81c640, reason connectToSurface(reconnect)
+12-28 16:00:33.207  7627  9003 D SurfaceUtils: connecting to surface 0x7e1d8b81c640, reason connectToSurface(reconnect)
+12-28 16:00:33.222  7627  9004 D SurfaceUtils: disconnecting from surface 0x7e1d8b81c640, reason setNativeWindowSizeFormatAndUsage
+12-28 16:00:33.222  7627  9004 D SurfaceUtils: connecting to surface 0x7e1d8b81c640, reason setNativeWindowSizeFormatAndUsage
+12-28 16:00:33.222  7627  9004 D SurfaceUtils: set up nativeWindow 0x7e1d8b81c640 for 1920x1080, color 0x13, rotation 0, usage 0x1002900
+12-28 16:00:33.222  7627  9003 D SurfaceUtils: disconnecting from surface 0x7e1d8b8292a0, reason disconnectFromSurface
+12-28 16:00:33.232  7627  8678 W cr_MediaCodecBridge: Codec released
+12-28 16:00:33.246  7627  9003 D SurfaceUtils: disconnecting from surface 0x7e1d8b81c640, reason disconnectFromSurface
+12-28 16:00:33.261  3819  4781 W GCoreFlp: No location to return for getLastLocation()
+12-28 16:00:33.269  4344  4344 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-28 16:00:33.271  4344  4711 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-28 16:00:33.275  4344  4644 I TngMinusOneSync: Syncing TNG:-1
+12-28 16:00:33.281  3265  3350 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.abdo.barq] ] (release request)
+12-28 16:00:33.285  3627  3627 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 16:00:33.285  3627  3627 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 16:00:33.286  3419  3419 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 16:00:33.287  3419  3419 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=Android nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@c10c398 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 16:00:33.307  7627  7627 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (8971) crash detected (code -1).
+12-28 16:00:33.308  3265  3704 I ActivityManager: Killing 8971:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a167i2 (adj 0): isolated not needed
+12-28 16:00:33.309  3265  3297 I libprocessgroup: Successfully killed process cgroup uid 99002 pid 8971 in 0ms
+12-28 16:00:33.313  3265  3704 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/7627 clientId=android.media.AudioManager@1d67994org.chromium.content.browser.AudioFocusDelegate@1ff53cc
+12-28 16:00:33.355  3492  3492 I Zygote  : Process 8971 exited cleanly (0)
+12-28 16:00:33.573     0     0 I binder  : undelivered transaction 533044, process died.
+12-28 16:00:33.586     0     0 I binder  : undelivered transaction 533045, process died.
+12-28 16:00:33.592     0     0 I binder  : undelivered transaction 533043, process died.
+12-28 16:00:33.364  3265  3301 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu١/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-28 16:00:33.364  3265  3301 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu٠/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-28 16:00:33.641  3926  5191 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@121caa6
+12-28 16:00:33.641  3926  5191 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-28 16:00:33.651  8028  8228 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-28 16:00:33.652  3926  5191 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-28 16:00:33.652  3926  5191 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-28 16:00:33.654  8028  8228 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-28 16:00:33.660  3627  4794 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-28 16:00:33.660  3627  4794 D SmsNumberUtils: destAddr is not formatted.
+12-28 16:00:33.660  3627  4794 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-28 16:00:34.855  9064  9064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 16:00:34.856  9064  9064 I AndroidRuntime: Using default boot image
+12-28 16:00:34.856  9064  9064 I AndroidRuntime: Leaving lock profiling enabled
+12-28 16:00:34.857  9064  9064 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 16:00:34.893  9064  9064 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 16:00:34.893  9064  9064 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-28 16:00:34.896  9064  9064 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 16:00:34.896  9064  9064 I app_process: The ClassLoaderContext is a special shared library.
+12-28 16:00:34.903  9064  9064 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-28 16:00:34.905  9064  9064 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 16:00:34.908  3592  3592 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=257422, downTime=257422, deviceId=-1, source=0x0, displayId=-1 }
+12-28 16:00:34.908  3265  3283 D AutofillManagerService: onBackKeyPressed()
+12-28 16:00:34.908  3265  3283 E RemoteAugmentedAutofillService: Bad service name for flags 1048704: com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService
+12-28 16:00:34.908  3592  3592 D TaplEvents: Main / Key event: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=257422, downTime=257422, deviceId=-1, source=0x0, displayId=-1 }
+12-28 16:00:34.908  9064  9064 D AndroidRuntime: Shutting down VM
+12-28 16:00:36.042  3265  4820 D WifiNl80211Manager: Scan result ready event
+12-28 16:00:36.042  3265  4820 D WifiNative: Scan result ready event
+12-28 16:00:36.252  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:36.252  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:36.252  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:36.830  3265  3285 D EventSequenceValidator: inc AccIntentStartedEvents to ٢
+12-28 16:00:36.831  3265  4820 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.abdo.barq/.ui.MainActivity} from uid 0
+12-28 16:00:36.832   415   415 I perfetto: ing_service_impl.cc:758 Configured tracing session 10, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-28 16:00:36.832   411   411 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=10)
+12-28 16:00:36.834  9079  9081 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:36.837  3265  4823 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (242805)
+12-28 16:00:36.850   411   411 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-28 16:00:37.078     0     0 W perfetto: enabled ftrace
+12-28 16:00:36.955  3265  8849 D HostConnection: HostConnection::get() New Host Connection established 0x7e1c9b7e0710, tid 8849
+12-28 16:00:36.959  3265  8849 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:36.974  4241  9089 I Vision  : Requesting optional module download of ocr.
+12-28 16:00:36.974  4241  9089 I Vision  : Checking for download completion for ٢٦٩٤٩٠ -- ocr
+12-28 16:00:36.991  3265  8849 D EGL_emulation: eglCreateContext: 0x7e1c8b885db0: maj 3 min 0 rcv 3
+12-28 16:00:36.992  3265  8849 D EGL_emulation: eglMakeCurrent: 0x7e1c8b885db0: ver 3 0 (tinfo 0x7e1c2b86a6b0) (first time)
+12-28 16:00:37.011  3265  4823 D HostConnection: HostConnection::get() New Host Connection established 0x7e1c9b7e0dd0, tid 4823
+12-28 16:00:37.023  3265  4823 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:37.139  3265  3294 W system_server: Failed to determine oat file name for dex location /data/app/~~C2iQnix6QU09QouSZm5zOA==/com.abdo.barq-Um55hIrLxtZA-TjOIAUP-A==/base.apk: Dalvik cache directory does not exist
+12-28 16:00:37.139  3265  3294 D ArtManagerInternalImpl: /data/misc/iorapd/com.abdo.barq/7/com.abdo.barq.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-28 16:00:37.140  3265  3285 D EventSequenceValidator: dec AccIntentStartedEvents to ١
+12-28 16:00:37.142  3265  3294 I ActivityTaskManager: Displayed com.abdo.barq/.ui.MainActivity: +308ms
+12-28 16:00:37.171  4344  4921 I PBSessionCacheImpl: Deleted sessionId[19106912517668955] from persistence.
+12-28 16:00:37.175  4344  4644 W SearchServiceCore: Abort, client detached.
+12-28 16:00:38.185  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:38.185  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:39.255  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:39.255  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:39.255  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:41.837   411   411 I perfetto: probes_producer.cc:329  Producer stop (id=10)
+12-28 16:00:41.837   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-28 16:00:41.838   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 10 ended, total sessions:0
+12-28 16:00:41.839   411   411 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-28 16:00:42.071     0     0 W perfetto: disabled ftrace
+12-28 16:00:41.849  9092  9094 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:41.863  9097  9099 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:41.945  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:41.945  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:41.945  3419  3419 D DemoStatusIcons: updateWifiState: 
+12-28 16:00:41.946  9112  9114 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-28 16:00:41.962  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:41.962  3419  3419 I chatty  : uid=10157(com.android.systemui) identical 1 line
+12-28 16:00:41.962  3419  3419 D DemoStatusIcons: updateMobileState: 
+12-28 16:00:42.038   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-28 16:00:42.039  9127  9127 I Gralloc4: mapper 4.x is not supported
+12-28 16:00:42.042  9127  9127 D HostConnection: createUnique: call
+12-28 16:00:42.043  9127  9127 D HostConnection: HostConnection::get() New Host Connection established 0x7a7f347ea5d0, tid 9127
+12-28 16:00:42.056  9127  9127 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 16:00:42.172  4344  4439 I earchbox:searc: Waiting for a blocking GC ProfileSaver
+12-28 16:00:42.196  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-28 16:00:42.196  3893  3958 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-28 16:00:42.213  4344  4439 I earchbox:searc: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 40.973ms
