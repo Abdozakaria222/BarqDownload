@@ -15,6 +15,11 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 qapp = QApplication(["barq"])
 from barq import config, i18n, model  # noqa: E402
+
+# a plain folder in the pictures (not the build machine's user name)
+PLAIN = r"D:\Downloads" if os.name == "nt" else os.path.join(out, "Downloads")
+os.makedirs(PLAIN, exist_ok=True)
+config.downloads_dir = lambda: PLAIN
 from barq.model import Segment  # noqa: E402
 
 
