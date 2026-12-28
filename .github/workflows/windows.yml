@@ -38,10 +38,10 @@ jobs:
         run: python tests/run_all.py 2>&1 | Tee-Object -FilePath selftest-out/engine-tests.txt; if ($LASTEXITCODE -ne 0) { throw "engine tests failed" }
 
       - name: Prepare (icon, Firefox extension, version)
-        run: python build/prepare.py $env:BARQ_VERSION
+        run: python scripts/prepare.py $env:BARQ_VERSION
 
       - name: Get yt-dlp, FFmpeg and QuickJS
-        run: python build/fetch_tools.py build/tools
+        run: python scripts/fetch_tools.py build/tools
 
       - name: Build the program (PyInstaller)
         run: |

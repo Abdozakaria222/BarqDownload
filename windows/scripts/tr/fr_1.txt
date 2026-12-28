@@ -1,0 +1,184 @@
+0	Connexion…
+1	Cette adresse ouvre une page web, pas un fichier. Le lien a peut-être expiré ou demande une connexion.
+2	Assemblage des parties…
+3	Vérification du fichier
+4	Déplacement du fichier dans son dossier
+5	Le serveur a eu un problème et ne peut pas reprendre ce fichier : il recommence depuis le début.
+6	Le serveur a répondu par une erreur (HTTP {}).
+7	Le disque du dossier de téléchargement est verrouillé par BitLocker. Déverrouillez-le dans Windows, ou choisissez un autre dossier (clic droit sur le téléchargement > Propriétés).
+8	La connexion sécurisée au serveur n'a pas pu être vérifiée : {}
+9	Pas de connexion Internet - le téléchargement reprendra tout seul à son retour…
+10	Le serveur ne répond plus (délai dépassé). Cliquez sur Reprendre pour réessayer.
+11	Les données téléchargées ont disparu : leur fichier temporaire a été supprimé pendant le téléchargement (un antivirus ou un logiciel de nettoyage ?). Cliquez sur Retélécharger ; si cela se reproduit, autorisez le dossier de téléchargement dans l'antivirus.
+12	Impossible de créer le dossier {} : {}
+13	Impossible de déplacer le fichier :\n\n{}
+14	Le fichier téléchargé est endommagé : sa somme de contrôle n'est pas celle attendue. Cliquez sur Retélécharger.
+15	Le fichier n'est pas sur le serveur (HTTP {}) : le lien a peut-être expiré ou le fichier a été supprimé. Utilisez « Actualiser l'adresse de téléchargement » avec un nouveau lien de sa page.
+16	Le serveur demande une connexion (HTTP {}) : utilisez « Utiliser une authentification » dans les Propriétés, ou Options > Identifiants des sites.
+17	Le serveur a refusé Barq Download (HTTP 403, il n'accepte que le navigateur). Ouvrez la page dans le navigateur et cliquez de nouveau sur le lien, pour qu'il arrive avec la connexion du site.
+18	Le serveur refuse pour le moment (trop de requêtes, HTTP 429). Réessayez dans quelques minutes.
+19	Le serveur ne peut pas donner la suite de ce fichier (HTTP 416). Cliquez sur Retélécharger.
+20	Pas assez d'espace libre sur le disque {} : le fichier a besoin de {} de plus, seulement {} sont libres. Choisissez un dossier sur un autre disque (clic droit sur le téléchargement > Déplacer / Renommer), ou libérez de l'espace, puis cliquez sur Reprendre.
+21	Réception des données…
+22	En attente
+23	Terminé
+24	Le fichier a changé sur le serveur depuis le début du téléchargement : ses parties ne s'assembleraient pas. Cliquez sur Retélécharger.
+25	Le téléchargement s'est arrêté avant la fin. Cliquez sur Reprendre pour continuer.
+26	Ce n'est ni un lien magnet ni un fichier .torrent
+27	Ce fichier .torrent est illisible : {}
+28	Ce torrent est déjà en cours (il partage peut-être encore ses fichiers). Patientez un peu, ou quittez Barq Download et rouvrez-le.
+29	Récupération de la liste des fichiers…
+30	Ce torrent contient des noms de fichiers qui sortent de son dossier ; il a été arrêté pour protéger vos autres fichiers.
+31	Envoyé aux autres : {} (ratio {})
+32	Recherche de personnes qui partagent ce torrent…
+33	Téléchargement depuis {} personnes ({} d'entre elles ont le fichier complet)
+34	Personne ne partage ce torrent pour le moment. La recherche continue et le téléchargement démarre tout seul dès que quelqu'un le partage. Si cela dure, le torrent n'a plus de partageurs, ou votre fournisseur d'accès ou votre pare-feu bloque les torrents.
+35	Connecté à des personnes qui n'envoient encore rien (elles n'ont pas les morceaux manquants, ou elles sont occupées). Barq Download continue de chercher d'autres personnes qui ont le fichier.
+36	Impossible de se connecter au serveur FTP : {}
+37	Le serveur FTP n'a pas accepté le nom d'utilisateur ou le mot de passe - utilisez « Utiliser une authentification » ou Options > Identifiants des sites.
+38	Le serveur FTP n'offre pas de connexion sécurisée (ftps).
+39	Meilleure qualité (MP4)
+42	1080p Full HD
+43	720p HD
+44	480p SD
+45	360p SD
+46	Audio seulement (M4A)
+47	Audio MP3
+48	Réunion de l'image et du son
+50	Création du fichier MP3
+51	Création du fichier M4A
+52	Création du fichier MP4
+53	Découpe de la partie
+54	Télécharger avec Barq Download
+55	Télécharger tous les liens avec Barq Download
+56	Télécharger cette vidéo
+57	Télécharger une partie…
+58	Vidéo entière
+59	Une partie
+60	Examen de la vidéo… (quelques secondes)
+61	Aucune vidéo trouvée à cette adresse.
+62	Fermer
+63	Télécharger
+64	Barq Download n'est pas lancé : le navigateur télécharge lui-même.
+65	Connecté
+66	En pause
+67	Mettre le module en pause
+68	Activer le module
+69	Ouvrir Barq Download
+70	Paramètres
+71	Taille du bouton vidéo
+72	Masquer le bouton en plein écran
+73	Apparence du bouton
+74	Le masquer sur ce site
+75	Flux vidéo (HLS)
+76	Cette vidéo est protégée par son site (DRM) : aucun logiciel de téléchargement ne peut l'enregistrer. Elle ne peut être regardée que sur le site.
+77	Non connecté à Barq Download
+78	Connecter
+79	Télécharger la playlist
+80	Restaurer Barq Download
+81	Ajouter un téléchargement…
+82	Reprendre tous les téléchargements
+83	Arrêter tous les téléchargements
+84	Limiteur de vitesse
+85	Planificateur…
+86	Options…
+87	À propos
+88	Quitter
+89	Les {} sont terminés
+90	{} terminés, {} n'ont pas pu être téléchargés
+91	Raccourcis clavier
+92	Nouveautés
+93	Nouvelle file d'attente
+94	Nom de la file d'attente
+95	Retélécharger « {} » depuis le début ?
+96	Retélécharger ces {} fichiers depuis le début ?
+97	Supprimer aussi les fichiers téléchargés du disque (attention)
+98	Ne plus poser cette question
+99	Retirer de la liste tous les téléchargements terminés ?\n(Les fichiers restent sur le disque.)
+100	Exporter
+101	Importer
+102	Lien entre les navigateurs et Barq Download :
+103	Le programme répond au module
+104	L'assistant des navigateurs est en place
+105	Barq Download est ouvert mais ne répond pas. Le fermer et le relancer ?
+106	Oui
+107	Non
+108	Barq Download va redémarrer pour afficher ses fenêtres dans le sens de la nouvelle langue. Les téléchargements reprennent après son ouverture.\n\nRedémarrer maintenant ?
+109	Cette catégorie est fournie avec Barq Download et ne peut pas être supprimée (vous pouvez changer ses types de fichiers dans Propriétés).
+110	Supprimer la catégorie « {} » ?\nSes fichiers restent où ils sont et passent dans la catégorie de leur type.
+111	La file d'attente principale ne peut pas être supprimée.
+112	Supprimer la file d'attente « {} » ?\nSes fichiers passent dans la file d'attente principale.
+113	Seuls les vidéos et les fichiers audio peuvent être lus pendant leur téléchargement.
+114	Rien à lire pour l'instant : attendez qu'une partie du fichier soit téléchargée, puis réessayez.
+115	Retirer ces {} téléchargements de la liste ?\n\nSeules les entrées de la liste sont retirées : les fichiers téléchargés restent sur votre ordinateur.\n(Les parties des téléchargements inachevés sont nettoyées.)
+116	SHA-256 de {} :\n\n{}\n\n(copié dans le presse-papiers)
+117	{} téléchargement(s) ajouté(s) à la file d'attente principale.\nLancez-les avec Démarrer la file, ou un par un avec Reprendre.
+118	Aucune adresse de téléchargement trouvée dans ce fichier.
+119	Tout fonctionne.
+120	Téléchargement de la version {}…
+121	Une nouvelle version est en préparation. Elle s'installera toute seule quand elle sera prête.
+122	Barq Download {}\n\nLe téléchargeur de vidéos (yt-dlp) est à jour.\n\n{}
+123	Impossible de lire le fichier : {}
+124	Cette vidéo arrive en nombreux petits morceaux réunis à la fin : elle pourra être lue une fois le téléchargement terminé.
+125	Impossible d'ouvrir le lecteur : {}
+126	Retirer « {} » de la liste des téléchargements ?\n\nSeule l'entrée de la liste est retirée : le fichier reste sur votre ordinateur.
+127	Supprimer le téléchargement inachevé « {} » ?\nLes données partiellement téléchargées seront supprimées.
+128	Supprimer des téléchargements
+129	Supprimer le téléchargement
+130	Impossible d'enregistrer la liste : {}
+131	Son port habituel est occupé par un autre programme ou par Windows : le module utilise le port propre du programme (rien à faire).
+132	{} connaît l'assistant
+133	Un module a parlé au programme dans les 15 dernières minutes
+134	Aucun module n'a parlé récemment : ouvrez le navigateur, vérifiez que le module Barq Download est activé (page Extensions), puis cliquez sur un lien de téléchargement et testez à nouveau.
+135	Installation de la version {}…
+136	Barq Download se ferme maintenant et se rouvre une fois installé.
+137	Impossible de lancer la mise à jour :\n\n{}
+138	Impossible de mettre à jour yt-dlp :\n\n{}
+139	Barq Download s'est mis à jour tout seul en version {}.
+140	Afficher la progression
+141	gestionnaire de téléchargements
+142	Impossible de rechercher des mises à jour
+143	Barq Download est à jour
+144	La version {} est la plus récente.
+145	La version {} est disponible
+146	Cette copie n'a pas été installée avec le programme d'installation : elle ne peut pas se mettre à jour.
+147	Impossible d'obtenir la mise à jour
+148	...via l'assistant des navigateurs
+149	La limite de téléchargement de {} Mo toutes les {} heures est atteinte : les téléchargements ont été arrêtés.\nIls reprendront tout seuls quand la limite le permettra (Options > Connexion).
+150	Certaines langues ont été refusées pour le moment (trop de requêtes) : {}. Réessayez-les dans quelques minutes.
+151	Un module de navigateur demande à se connecter à Barq Download (pour lui envoyer les téléchargements et les vidéos du navigateur).\n\nN'acceptez que si vous venez d'installer ou de mettre à jour le module Barq Download dans votre navigateur.
+152	Connecter un navigateur ?
+153	OK
+154	Parcourir…
+155	Choisissez un dossier de téléchargement (Enregistrer dans)
+156	Clair
+157	Sombre
+158	Bleu océan
+159	Violet minuit
+160	Vert forêt
+161	Noir
+162	Coucher de soleil
+163	Nuit turquoise
+164	Rose
+165	Verre aurore
+166	Argile douce
+167	Néon cyber
+168	Activez Options > Général > Surveiller le presse-papiers : quand vous copiez un lien de téléchargement n'importe où, Barq Download propose de le télécharger.
+169	Un téléchargement utilise plusieurs connexions en même temps. Un serveur qui ralentit avec beaucoup de connexions peut en recevoir moins dans Options > Connexion > Exceptions.
+170	Avec le Planificateur, une file d'attente peut démarrer la nuit, et l'ordinateur peut s'éteindre quand elle est terminée.
+171	Téléchargements > Quand tous les téléchargements sont terminés peut éteindre l'ordinateur, le mettre en veille ou en veille prolongée après le dernier fichier.
+172	Activez le limiteur de vitesse dans la barre d'outils pour garder Internet utilisable pendant les téléchargements.
+173	Clic droit sur une catégorie dans la barre latérale > Propriétés pour changer ses types de fichiers et le dossier où elle enregistre.
+174	D'autres colonnes, comme Date d'ajout, Enregistrer dans et Référent, s'affichent avec Affichage > Colonnes.
+175	Tâches > Lancer l'aspirateur de site rassemble les images, les vidéos ou les archives de tout un site web.
+176	Dans le navigateur, maintenez Alt en cliquant sur un lien pour que le navigateur le télécharge lui-même.
+177	Clic droit sur une vidéo ou une chanson > Lire pendant le téléchargement pour commencer à regarder ou à écouter avant la fin.
+178	La première version de Barq Download pour Windows.
+179	Téléchargement en parties avec de nombreuses connexions, reprise, files d'attente, planificateur et limiteur de vitesse.
+180	Aspirateur de site, playlists, parties de vidéos, fichiers MP3 et sous-titres (avec yt-dlp et FFmpeg).
+181	Torrents : liens magnet et fichiers .torrent, choix des fichiers, partage après le téléchargement.
+182	L'extension pour Chrome, Edge, Brave, Opera, Vivaldi et Firefox.
+183	8 langues et 13 apparences.
+185	ajouter un téléchargement (une adresse copiée)
+187	ajouter plusieurs adresses
+189	ouvrir le téléchargement (sa fenêtre, ou le fichier)

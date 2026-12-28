@@ -1,0 +1,60 @@
+"""Gets the helper programs for the setup: yt-dlp (checked with its SHA2-256SUMS), FFmpeg and QuickJS."""
+import hashlib
+import io
+import json
+import os
+import shutil
+import sys
+import urllib.request
+import zipfile
+
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "tools")
+UA = {"User-Agent": "BarqDownload-build"}
+
+
+def get(url, limit=700 * 1024 * 1024):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return r.read(limit)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    sums = get("https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS").decode()
+    want = next(l.split()[0] for l in sums.splitlines() if l.split()[-1].lstrip("*") == "yt-dlp_win.zip")
+    data = get("https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_win.zip")
+    if hashlib.sha256(data).hexdigest() != want:
+        raise SystemExit("yt-dlp_win.zip does not match its SHA-256")
+    d = os.path.join(OUT, "yt-dlp")
+    shutil.rmtree(d, ignore_errors=True)
+    tmp = os.path.join(OUT, "yt-dlp.tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        z.extractall(tmp)
+    root = next(r for r, _d, f in os.walk(tmp) if "yt-dlp.exe" in f)
+    shutil.move(root, d)
+    shutil.rmtree(tmp, ignore_errors=True)
+    with open(os.path.join(d, "current.txt"), "w") as f:
+        f.write(want)
+    print("yt-dlp", os.listdir(d)[:5])
+
+    data = get("https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        name = next(n for n in z.namelist() if n.endswith("/bin/ffmpeg.exe"))
+        with z.open(name) as src, open(os.path.join(OUT, "ffmpeg.exe"), "wb") as dst:
+            shutil.copyfileobj(src, dst)
+    print("ffmpeg", os.path.getsize(os.path.join(OUT, "ffmpeg.exe")))
+
+    rel = json.loads(get("https://api.github.com/repos/quickjs-ng/quickjs/releases/latest"))
+    asset = next(a for a in rel["assets"] if a["name"] == "qjs-windows-x86_64.exe")
+    data = get(asset["browser_download_url"])
+    digest = (asset.get("digest") or "").lower()
+    if digest.startswith("sha256:") and hashlib.sha256(data).hexdigest() != digest[7:]:
+        raise SystemExit("qjs.exe does not match its SHA-256")
+    with open(os.path.join(OUT, "qjs.exe"), "wb") as f:
+        f.write(data)
+    print("qjs", rel.get("tag_name"), len(data))
+
+
+if __name__ == "__main__":
+    main()
