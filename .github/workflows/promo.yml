@@ -1,0 +1,121 @@
+name: Promo video assets
+
+# The Arabic voice, the pictures of the Windows program and of the Android app for the promo video.
+# The results go to the branch promo-assets.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "promo/**"
+      - ".github/workflows/promo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promo
+  cancel-in-progress: true
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Piper (voice) and Whisper (to check it)
+        run: pip install piper-tts faster-whisper
+      - name: The Arabic voice
+        run: |
+          mkdir -p out/voice
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium
+          curl -sSfL -o kareem.onnx "$base/ar_JO-kareem-medium.onnx"
+          curl -sSfL -o kareem.onnx.json "$base/ar_JO-kareem-medium.onnx.json"
+          curl -sSfL -o out/voice/MODEL_CARD.txt "$base/MODEL_CARD" || true
+          cat out/voice/MODEL_CARD.txt || true
+          pip show piper-tts | head -3
+          python promo/voice.py kareem.onnx promo/narration.txt out/voice
+      - name: Listen to it (Whisper writes down what it hears)
+        run: python promo/listen.py out/voice
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: voice
+          path: out/voice
+
+  pc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Packages
+        run: pip install pyside6-essentials==6.12.1 libtorrent==2.1.3 pysocks==1.7.1 pillow==12.1.0
+      - name: Pictures of the Windows program (Arabic, 1.5x)
+        env:
+          QT_SCALE_FACTOR: "1.5"
+        run: python promo/pc_shots.py out/pc
+      - name: Clean
+        if: always()
+        shell: bash
+        run: rm -rf out/pc/data
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: pc
+          path: out/pc
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: The app
+        run: |
+          mkdir -p out/android
+          curl -sSfL -o app.apk https://github.com/Abdozakaria222/BarqDownload/releases/download/latest/BarqDownload-arm64-v8a.apk
+          ls -la app.apk
+      - name: Pictures in the Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: bash promo/android.sh
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: android
+          path: out/android
+
+  publish:
+    needs: [voice, pc, android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: out
+      - name: Keep them (branch promo-assets)
+        run: |
+          cd out
+          ls -R | head -100
+          git init -q
+          git checkout -q -b promo-assets
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Promo assets ${{ github.run_number }}" || true
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" promo-assets

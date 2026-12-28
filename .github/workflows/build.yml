@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "windows/**"
       - ".github/workflows/windows.yml"
+      - "promo/**"
+      - ".github/workflows/promo.yml"
       - "README.md"
   workflow_dispatch:
 
