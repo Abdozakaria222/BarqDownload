@@ -32,8 +32,10 @@ def audio16k(path):
 
 
 for x in lines:
-    segs, _ = model.transcribe(audio16k(os.path.join(out, x["file"])), language="ar", beam_size=5)
+    segs, _ = model.transcribe(audio16k(os.path.join(out, x["file"])), language="ar", beam_size=5, word_timestamps=True)
+    segs = list(segs)
     heard = " ".join(s.text.strip() for s in segs)
+    x["words"] = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in (s.words or [])]
     want, got = plain(x["text"]), plain(heard)
     found = sum(1 for w in want if w in got)
     x.update(heard=heard, words_found=f"{found}/{len(want)}")
