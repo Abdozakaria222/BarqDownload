@@ -1,0 +1,190 @@
+380	Adicionar URL
+381	Baixar um arquivo de um endereço que você digita ou cola (Ctrl+N).
+382	Adicionar lote
+383	Baixar muitos links de uma vez, ou arquivos numerados de um endereço (Ctrl+B).
+384	Retomar
+385	Continuar os downloads selecionados de onde pararam.
+386	Pausar os downloads selecionados; eles podem ser retomados depois.
+387	Parar tudo
+388	Pausar todos os downloads em andamento.
+389	Remover da lista os downloads selecionados. Os arquivos ficam no seu computador.
+390	Apagar prontos
+391	Remover da lista todos os downloads concluídos. Os arquivos ficam no seu computador.
+392	Opções
+393	Todas as configurações do programa.
+394	Agendador
+395	Iniciar ou parar filas nos horários que você escolher.
+396	Limitador: desligado
+397	Limitar a velocidade de download para a internet continuar útil para outras coisas.
+398	Capturador
+399	Reunir os arquivos de um site: imagens, vídeos, arquivos compactados…
+400	Playlist
+401	Baixar todos ou alguns vídeos de uma playlist.
+402	Torrent
+403	Baixar um arquivo .torrent ou um link magnet.
+404	Iniciar fila
+405	Iniciar os arquivos de uma fila, um depois do outro.
+406	Parar fila
+407	Parar os arquivos de uma fila.
+408	Categorias
+409	Tarefas
+410	Para arquivo de lista de downloads (.ef2)…
+411	Para arquivo de texto…
+412	De arquivo de lista de downloads (.ef2)…
+413	De arquivo de texto…
+414	Arquivo
+415	Downloads
+416	Quando todos os downloads terminarem
+417	Exibir
+418	Organizar arquivos
+419	Barra de ferramentas
+420	Colunas…
+421	Idioma
+422	Tema
+423	Ajuda
+424	Adicionar o Barq Download ao meu navegador…
+425	Dica do dia…
+426	Procurar atualizações (baixador de vídeos)
+427	Filtrar a lista…
+428	Filas
+429	Nada corresponde a «{}».
+430	Nenhum download aqui.
+431	Mover para a fila
+432	Fila principal
+433	Adicionar categoria…
+434	{} baixando  ·  {}/s
+435	Pronto  ·  {} arquivos na lista
+436	Limitador de velocidade: ligado ({} KB/s)
+437	Limitador de velocidade: desligado
+438	Tirar da fila
+439	Limitador: ligado
+440	{} (em andamento)
+441	Editar fila / agenda…
+442	Nova fila…
+443	Apagar fila
+444	Propriedades…
+445	Reproduzir
+446	Mostrar progresso
+447	Reproduzir enquanto baixa
+448	Retomar download
+449	Iniciar fila
+450	Parar fila
+451	Não fazer nada (manter o computador ligado)
+452	Desligar o computador
+453	Suspender
+454	Sair do Barq Download
+455	Hibernar
+456	Status
+457	Baixado
+458	Taxa de transferência
+459	Tempo restante
+460	Pode ser retomado
+461	Status do download
+462	Usar o limitador de velocidade neste download
+463	Forçar o fechamento dos programas ao desligar
+464	Mostrar a janela «Download concluído»
+465	Opções ao concluir
+466	Ao lado do relógio
+467	Pausar
+468	Arquivos
+469	Pessoas
+470	Adicionar tracker
+471	Trackers
+472	Enviado a outros
+473	Primeiras e últimas partes primeiro
+474	Verificar os arquivos de novo
+475	Copiar o link magnet
+476	Informações
+477	O torrent continua com os arquivos marcados.
+478	Tracker adicionado.
+479	Posições iniciais e progresso do download por conexão
+480	Conexões
+481	Velocidade máxima de download (KB/s)
+482	As mudanças valem na hora, mesmo durante o download.
+483	Quando este download terminar:
+484	Você tem 30 segundos para cancelar antes que o computador desligue, suspenda ou hiberne.
+485	Nome do arquivo
+486	Tamanho
+487	Programa
+488	Marque pelo menos um arquivo
+489	Este não é um endereço de tracker (udp://, http:// ou https://).
+490	Cada parte no disco é verificada de novo, depois continua.
+491	O link magnet foi copiado.
+492	Não foi possível criar o link magnet.
+493	<< Ocultar detalhes
+494	Mostrar detalhes >>
+495	Desconhecido
+496	Páginas da web
+497	Imagens
+498	Vídeos
+499	Música
+500	Compactados / programas
+501	Documentos
+502	Outros
+503	Todos os tipos
+504	Todos os arquivos (não páginas da web)
+505	Todas as imagens
+506	Todos os vídeos
+507	Toda a música / áudio
+508	Compactados e programas
+509	Documentos (PDF, Office)
+510	Tipos de arquivo personalizados
+511	Baixar marcados
+512	Filtrar por nome ou endereço…
+513	Usar os textos dos links como descrições
+514	Salvar tudo em
+515	Fila
+516	Iniciar a fila agora
+517	{} arquivo(s) marcado(s)
+518	{} arquivo(s) adicionado(s) à fila
+519	Capturador de sites
+520	Página inicial
+521	jpg png mp4 (tipos personalizados)
+522	Obter
+523	Outros sites também
+524	Não subir para pastas superiores
+525	Começar a explorar
+526	Digite uma página inicial e clique em «Começar a explorar».
+527	Explorando…
+528	Perguntando ao servidor sobre os links: faltam {}
+529	{} de {} páginas exploradas  ·  {} arquivos encontrados
+530	Baixar todos os links
+531	Mostrar
+532	Tipo
+533	Texto do link
+534	automático (pelo tipo de arquivo)
+535	Marque primeiro os arquivos que você quer
+536	Níveis a explorar
+537	Páginas ao mesmo tempo
+538	Algumas páginas criam seus links só no navegador (com scripts, ou como texto simples). Para elas: abra a página no navegador e use clique direito > «Baixar todos os links com o Barq Download».
+539	Digite o endereço da página inicial (http:// ou https://)
+540	  ·  pronto
+541	  ·  {} páginas recusadas pelo site
+542	Não há links nesta página.
+543	Esta página cria seus links no navegador: abra-a lá e use clique direito > «Baixar todos os links com o Barq Download».
+544	Não fazer nada
+545	Iniciar a fila automaticamente
+546	Diariamente
+547	Uma vez em (AAAA-MM-DD)
+548	Acordar o computador da suspensão para iniciá-la
+549	Iniciar a fila quando o Barq Download abrir
+550	Parar a fila às
+551	Agenda
+552	Mover para cima
+553	Mover para baixo
+554	Número de novas tentativas por arquivo se o download falhar
+555	Salvar todos os arquivos desta fila em
+556	Abrir cada arquivo quando terminar de baixar
+557	Arquivos na fila
+558	Aplicar
+559	Hora de início (HH:MM)
+560	Quando a fila terminar
+561	Para Suspender, talvez seja preciso permitir os temporizadores de ativação nas opções de energia do Windows, para que o computador acorde para o próximo início
+562	Os arquivos são baixados nesta ordem. Adicione arquivos com clique direito > Mover para a fila, Adicionar lote ou «Baixar depois».
+563	Dê um nome à fila
+564	A hora de início precisa ser como 02:30
+565	A hora de parada precisa ser como 08:00
+566	A data precisa ser como 2026-12-31
+567	Adicionar
+568	{} arquivos\n\nPrimeiro:  {}
+569	Informações do arquivo

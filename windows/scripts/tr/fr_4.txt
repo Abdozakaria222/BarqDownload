@@ -1,0 +1,178 @@
+570	Vérifier
+571	Général
+572	Le nom que reçoit le fichier
+573	Le remplacer
+574	Nouveau nom (numéroté)
+575	note facultative
+576	Utiliser une authentification
+577	Collez un lien et cliquez sur Vérifier
+578	Télécharger avec le navigateur
+579	Télécharger plus tard
+580	Démarrer le téléchargement
+581	Retenir ce chemin pour la catégorie « {} »
+582	Vérification de l'adresse…
+583	Ajouter un téléchargement groupé
+584	Liste de liens
+585	Adresse avec un motif (*)
+586	Coller depuis le presse-papiers
+587	Lettres (a-z) au lieu de nombres
+588	facultatif
+589	Description
+590	\nDeuxième :  {}
+591	\nDernier :  {}
+592	Lien de téléchargement en double
+593	L'ajouter avec un nouveau nom (numéroté)
+594	L'ajouter et remplacer l'ancien téléchargement (écraser le fichier)
+595	S'il est terminé, l'afficher, sinon le reprendre
+596	Retenir mon choix (Options > Téléchargements)
+597	Catégorie
+598	Enregistrer sous
+599	Somme de contrôle
+600	Un fichier nommé « {} » existe déjà dans ce dossier. Remplacez-le, enregistrez le nouveau avec un nom numéroté, ou changez le nom ci-dessus
+601	Reprise possible
+602	Reprise impossible
+603	Collez les liens, un par ligne. Ils se téléchargent l'un après l'autre dans la file d'attente choisie.
+604	Saisissez une adresse avec un * à la place du numéro (ou de la lettre), par exemple
+605	À
+606	Taille du joker
+607	Une taille de joker de 3 donne 001, 002 … 010.
+608	L'adresse doit commencer par http:// ou https://
+609	Mettez un * dans l'adresse à la place du numéro
+610	Aucun lien http:// ou https:// valide
+611	Cette adresse est déjà dans la liste des téléchargements :
+612	image {}
+613	son {}
+614	Le serveur a refusé Barq Download (il n'accepte que le navigateur). Le lien a été ouvert dans le navigateur, qui le renvoie avec la connexion du site ; si le site refuse encore, le navigateur le télécharge lui-même.
+615	« De » doit être une lettre
+616	« À » doit être une lettre
+617	« De » doit venir avant « À »
+618	« De » doit être un nombre
+619	« À » doit être un nombre
+620	« De » doit être plus petit que « À »
+621	Cela fait plus de 10000 fichiers
+622	Vidéo + audio, réunis après le téléchargement
+623	Aucune
+627	Types de fichiers
+628	Enregistrement
+629	Connexion
+630	Proxy / Serveur
+631	Identifiants des sites
+632	Sons
+633	Torrents
+634	Normalement
+635	Réduite
+636	Ne pas afficher
+637	Me demander
+638	L'ajouter avec un nom de fichier numéroté
+639	L'ajouter et remplacer l'ancien téléchargement
+640	Afficher le terminé / reprendre l'inachevé
+641	Faible débit (modem, mobile)
+642	Débit moyen (ADSL)
+643	Haut débit (fibre, câble, réseau local)
+644	Échec du téléchargement
+645	Barq Download – Options
+646	Lancer Barq Download au démarrage de Windows
+647	Continuer à côté de l'horloge quand la fenêtre est fermée
+648	Surveiller le presse-papiers pour les liens de téléchargement
+649	Télécharger automatiquement les liens placés dans le presse-papiers
+650	Dessiner les fenêtres avec la carte graphique (plus de mémoire ; après un redémarrage)
+651	Afficher « l'Astuce du jour » au démarrage
+652	Ouvrir le fichier / la fenêtre de progression
+653	Afficher les propriétés
+654	Intégration au navigateur
+655	Par défaut
+656	Afficher le panneau « Télécharger cette vidéo » sur les lecteurs web
+657	Ne pas l'afficher sur ces sites
+658	Plus petite vidéo (Ko)
+659	Plus petit audio (Ko)
+660	Dossier de téléchargement principal
+661	Ranger les fichiers dans des dossiers par catégorie (Vidéo, Musique, Programmes, Compressés, Documents, Images…)
+662	Oublier les chemins retenus des catégories
+663	Dossier temporaire (parties pendant le téléchargement)
+664	Afficher la fenêtre « Informations du fichier » pour les téléchargements du navigateur
+665	Commencer à télécharger tout de suite en affichant « Informations du fichier »
+666	Pour une playlist ou plusieurs fichiers ajoutés ensemble : une fenêtre pour chaque fichier (pas une seule à la fin)
+667	Demander avant de retirer des téléchargements de la liste
+668	Qualité des fichiers MP3
+669	Télécharger aussi les sous-titres des vidéos, dans ces langues :
+670	Afficher la fenêtre de progression
+671	Si un lien en double est ajouté
+672	Donner aux fichiers terminés la date du serveur
+673	Analyser chaque fichier terminé avec ce programme antivirus
+674	Paramètres de ligne de commande
+675	User-Agent pour les téléchargements ajoutés à la main
+676	Type / vitesse de connexion
+677	Nombre maximal de connexions par défaut
+678	Téléchargements simultanés (0 = sans limite)
+679	Nouvelles tentatives en cas d'erreur
+680	Limites de téléchargement
+681	Ne pas télécharger plus de
+682	Adresse du proxy
+683	Port
+684	Ne pas utiliser le proxy pour
+685	Ajouter / Mettre à jour
+686	Jouer des sons
+687	Activer le limiteur de vitesse
+688	Toujours activer le limiteur de vitesse au lancement de Barq Download
+689	Limiter seulement pendant que j'utilise l'ordinateur (pleine vitesse après une minute sans souris ni clavier)
+690	Faire de Barq Download le programme principal pour les torrents
+691	Continuer à partager un torrent terminé pendant (minutes)
+692	Arrêter le partage après avoir envoyé (fois ce qui a été reçu)
+693	Vitesse d'envoi maximale (Ko/s, 0 = sans limite)
+694	Les dossiers retenus des catégories ont été effacés.
+695	Au double-clic sur un téléchargement
+696	Chrome et Edge : chargez le dossier « extension » dans chrome://extensions (Mode développeur > Charger l'extension non empaquetée). Les téléchargements, les vidéos et les liens des pages arrivent alors dans Barq Download.
+697	Maintenir cette touche pour laisser le navigateur télécharger lui-même
+698	Maintenir cette touche pour forcer Barq Download à prendre un lien
+699	Port de l'extension du navigateur
+700	Télécharger automatiquement ces types de fichiers (depuis le navigateur) :
+701	Ne pas télécharger automatiquement depuis ces sites :
+702	Ne pas télécharger ces adresses (une par ligne, * autorisé) :
+703	Dossier et types de fichiers de chaque catégorie : clic droit dessus dans la barre latérale > Propriétés.
+704	à côté du fichier (par défaut)
+705	Astuce : un dossier temporaire sur un autre disque que le dossier de téléchargement accélère l'assemblage des parties.
+706	[File] est remplacé par le fichier téléchargé.
+707	Exceptions : serveurs avec leur propre nombre de connexions
+708	Serveur
+709	Mo toutes les
+710	heures
+711	Quand la limite est atteinte, les téléchargements s'arrêtent et reprennent tout seuls plus tard.
+712	Téléchargé pendant la période en cours : {}
+713	Saisissez le serveur, ex. example.com
+714	Adresses séparées par des espaces. Proxys SOCKS : utilisez les paramètres du système.
+715	Noms d'utilisateur et mots de passe des sites qui les demandent :
+716	Site / chemin
+717	Nom d'utilisateur
+718	Ils sont gardés dans les paramètres de votre compte Windows, et les mots de passe sont chiffrés avec lui.
+719	Saisissez le site et le nom d'utilisateur
+720	Fichiers .wav. Vide = pas de son pour cet événement.
+721	Chaque téléchargement peut aussi avoir sa propre limite : sa fenêtre de progression > onglet Limiteur de vitesse.
+722	Activé : les liens magnet et les fichiers .torrent s'ouvrent dans Barq Download, depuis le navigateur et depuis Windows. Désactivé : ils restent au navigateur ou à votre propre logiciel de torrent.
+723	0 = arrêter dès que tous les fichiers sont là. Partager plus longtemps aide ceux qui téléchargent le même torrent.
+724	Pendant son téléchargement, un torrent envoie aussi des morceaux aux autres (c'est le principe des torrents). Une limite garde votre connexion libre pour autre chose.
+725	Saisissez l'adresse du proxy (Proxy / Serveur)
+726	Barq Download doit redémarrer pour utiliser le nouveau port (réglez le même port dans le module du navigateur aussi). Les téléchargements reprennent après son ouverture.\n\nRedémarrer maintenant ?
+727	Barq Download doit redémarrer pour dessiner ses fenêtres de la nouvelle façon. Les téléchargements reprennent après son ouverture.\n\nRedémarrer maintenant ?
+728	Sans limite
+729	Dernier essai
+730	Date d'ajout
+731	Référent
+732	Page web d'origine
+733	En file d'attente
+734	Terminé
+735	Erreur
+736	Torrent : {} pairs
+737	Téléchargement
+738	En attente de connexion…
+739	{} téléchargements sélectionnés
+740	Ajouter un torrent
+741	Ouvrir un fichier .torrent…
+742	Collez un lien magnet ou ouvrez un fichier .torrent : ce qu'il partage s'affiche ici.
+743	{} dans {} fichiers
+744	Un lien magnet, ou un fichier .torrent :
+745	Récupération de la liste des fichiers auprès des personnes qui le partagent… (jusqu'à une minute et demie)
+746	Choisissez où l'enregistrer
+747	La liste des fichiers n'est pas encore arrivée : tous les fichiers seront téléchargés (ils s'affichent dès le début).
+748	Compressés
+749	Programmes
+750	Vidéo

@@ -1,0 +1,178 @@
+570	Denetle
+571	Genel
+572	Dosyanın alacağı ad
+573	Değiştir
+574	Yeni ad (numaralı)
+575	isteğe bağlı not
+576	Yetkilendirme kullan
+577	Bir bağlantı yapıştırıp Denetle'ye tıklayın
+578	Tarayıcıyla indir
+579	Sonra indir
+580	İndirmeyi başlat
+581	Bu yolu «{}» kategorisi için hatırla
+582	Adres denetleniyor…
+583	Toplu indirme ekle
+584	Bağlantı listesi
+585	Kalıplı adres (*)
+586	Panodan yapıştır
+587	Sayılar yerine harfler (a-z)
+588	isteğe bağlı
+589	Açıklama
+590	\nİkinci:  {}
+591	\nSon:  {}
+592	Yinelenen indirme bağlantısı
+593	Yeni bir adla ekle (numaralı)
+594	Ekle ve eski indirmenin yerine koy (dosyanın üzerine yaz)
+595	Bittiyse göster, bitmediyse devam ettir
+596	Seçimimi hatırla (Seçenekler > İndirmeler)
+597	Kategori
+598	Farklı kaydet
+599	Sağlama toplamı
+600	Bu klasörde «{}» adlı bir dosya zaten var. Onu değiştirin, yenisini numaralı bir adla kaydedin ya da yukarıdaki adı değiştirin
+601	Devam etme destekleniyor
+602	Devam etme desteklenmiyor
+603	Bağlantıları her satıra bir tane yapıştırın. Seçtiğiniz kuyrukta birbiri ardına inerler.
+604	Sayının (ya da harfin) yerine * olan bir adres yazın, örneğin
+605	Bitiş
+606	Joker boyutu
+607	Joker boyutu 3, 001, 002 … 010 üretir.
+608	Adres http:// ya da https:// ile başlamalı
+609	Adreste sayının geleceği yere * koyun
+610	Geçerli http:// ya da https:// bağlantısı yok
+611	Bu adres indirme listesinde zaten var:
+612	görüntü {}
+613	ses {}
+614	Sunucu Barq Download'ı reddetti (yalnızca tarayıcıyı içeri alıyor). Bağlantı tarayıcıda açıldı; tarayıcı onu sitenin girişiyle geri veriyor, site yine reddederse tarayıcı kendisi indiriyor.
+615	«Başlangıç» bir harf olmalı
+616	«Bitiş» bir harf olmalı
+617	«Başlangıç», «Bitiş»ten önce gelmeli
+618	«Başlangıç» bir sayı olmalı
+619	«Bitiş» bir sayı olmalı
+620	«Başlangıç», «Bitiş»ten küçük olmalı
+621	Bu 10000'den fazla dosya eder
+622	Video + ses, indirmeden sonra birleştirilir
+623	Yok
+627	Dosya türleri
+628	Kaydetme
+629	Bağlantı
+630	Proxy / Sunucu
+631	Site girişleri
+632	Sesler
+633	Torrentler
+634	Normal
+635	Küçültülmüş
+636	Gösterme
+637	Bana sor
+638	Numaralı bir dosya adıyla ekle
+639	Ekle ve eski indirmenin yerine koy
+640	Biteni göster / bitmeyene devam et
+641	Düşük hız (modem, mobil)
+642	Orta hız (DSL)
+643	Yüksek hız (fiber, kablo, LAN)
+644	İndirme başarısız oldu
+645	Barq Download – Seçenekler
+646	Barq Download'ı Windows açılışında başlat
+647	Pencere kapatılınca saatin yanında çalışmaya devam et
+648	Panoyu indirme bağlantıları için izle
+649	Panoya konan bağlantıları otomatik indirmeye başla
+650	Pencereleri ekran kartıyla çiz (daha çok bellek kullanır; yeniden başlatmadan sonra)
+651	Başlangıçta «Günün ipucu»nu göster
+652	Dosyayı / ilerleme penceresini aç
+653	Özellikleri göster
+654	Tarayıcı tümleştirmesi
+655	Varsayılan
+656	Web oynatıcılarında «Bu videoyu indir» panelini göster
+657	Bu sitelerde gösterme
+658	En küçük video (KB)
+659	En küçük ses (KB)
+660	Ana indirme klasörü
+661	Dosyaları kategoriye göre klasörlere ayır (Video, Müzik, Programlar, Sıkıştırılmış, Belgeler, Resimler…)
+662	Hatırlanan kategori yollarını unut
+663	Geçici klasör (indirme sırasında parçalar)
+664	Tarayıcıdan gelen indirmeler için «İndirme dosyası bilgisi» penceresini göster
+665	«İndirme dosyası bilgisi» gösterilirken hemen indirmeye başla
+666	Bir oynatma listesi ya da birlikte eklenen birkaç dosya için: her dosyaya bir pencere (sonunda tek pencere değil)
+667	İndirmeleri listeden kaldırmadan önce sor
+668	MP3 dosyalarının kalitesi
+669	Videoların altyazılarını da şu dillerde indir:
+670	İndirme ilerleme penceresini göster
+671	Yinelenen bir bağlantı eklenirse
+672	Biten dosyalara sunucudaki tarihi ver
+673	Biten her dosyayı bu programla virüs için tara
+674	Komut satırı parametreleri
+675	Elle eklenen indirmeler için User-Agent
+676	Bağlantı türü / hızı
+677	Varsayılan en fazla bağlantı sayısı
+678	Aynı anda indirme (0 = sınırsız)
+679	Hatada yeniden deneme
+680	İndirme sınırları
+681	Şundan fazla indirme:
+682	Proxy adresi
+683	Bağlantı noktası
+684	Proxy'yi şunlar için kullanma
+685	Ekle / Güncelle
+686	Sesleri çal
+687	Hız sınırlayıcıyı aç
+688	Barq Download başlarken hız sınırlayıcıyı her zaman aç
+689	Yalnızca bilgisayarı kullanırken sınırla (fare ya da klavye olmadan bir dakika sonra tam hız)
+690	Barq Download'ı torrentler için ana program yap
+691	Biten torrenti paylaşmaya devam et (dakika)
+692	Gönderdiği miktar (aldığının katı) olunca paylaşmayı bırak
+693	En yüksek yükleme hızı (KB/sn, 0 = sınırsız)
+694	Hatırlanan kategori klasörleri temizlendi.
+695	Bir indirmeye çift tıklanınca
+696	Chrome ve Edge: «extension» klasörünü chrome://extensions içinde yükleyin (Geliştirici modu > Paketlenmemiş öğe yükle). Sonra indirmeler, videolar ve sayfaların bağlantıları Barq Download'a gelir.
+697	Tarayıcının kendisi indirmesi için bu tuşu basılı tut
+698	Barq Download'ı bir bağlantıyı almaya zorlamak için bu tuşu basılı tut
+699	Tarayıcı uzantısı bağlantı noktası
+700	Bu dosya türlerini (tarayıcıdan) otomatik indirmeye başla:
+701	Bu sitelerden otomatik indirmeye başlama:
+702	Bu adresleri indirmeye başlama (her satıra bir tane, * kullanılabilir):
+703	Her kategorinin kendi klasörü ve dosya türleri: kenar çubuğunda ona sağ tıklayın > Özellikler.
+704	dosyanın yanında (varsayılan)
+705	İpucu: indirme klasöründen farklı bir sürücüdeki geçici klasör parçaların birleştirilmesini hızlandırır.
+706	[File], indirilen dosyayla değiştirilir.
+707	İstisnalar: kendi bağlantı sayısı olan sunucular
+708	Sunucu
+709	MB, her
+710	saatte
+711	Sınıra ulaşınca indirmeler durur ve sonra kendiliğinden devam eder.
+712	Geçerli dönemde indirilen: {}
+713	Sunucuyu yazın, ör. example.com
+714	Adresler boşlukla ayrılır. SOCKS proxy'leri: sistem ayarlarını kullanın.
+715	İsteyen siteler için kullanıcı adları ve parolalar:
+716	Site / yol
+717	Kullanıcı adı
+718	Windows kullanıcı hesabınızın ayarlarında tutulurlar ve parolalar onunla şifrelenir.
+719	Siteyi ve kullanıcı adını yazın
+720	.wav dosyaları. Boş = o olay için ses yok.
+721	Her indirmenin kendi sınırı da olabilir: ilerleme penceresi > Hız sınırlayıcı sekmesi.
+722	Açık: magnet bağlantıları ve .torrent dosyaları tarayıcıdan ve Windows'tan Barq Download'da açılır. Kapalı: tarayıcıda ya da kendi torrent programınızda kalırlar.
+723	0 = tüm dosyalar gelir gelmez dur. Daha uzun paylaşmak aynı torrenti indiren diğerlerine yardım eder.
+724	Bir torrent inerken başkalarına da parça gönderir (torrentler böyle çalışır). Bir sınır internetinizi başka işler için boş tutar.
+725	Proxy adresini yazın (Proxy / Sunucu)
+726	Barq Download'ın yeni bağlantı noktasını kullanmak için yeniden başlaması gerekiyor (aynı bağlantı noktasını tarayıcı eklentisinde de ayarlayın). İndirmeler açıldıktan sonra devam eder.\n\nŞimdi yeniden başlatılsın mı?
+727	Barq Download'ın pencerelerini yeni yolla çizmesi için yeniden başlaması gerekiyor. İndirmeler açıldıktan sonra devam eder.\n\nŞimdi yeniden başlatılsın mı?
+728	Sınırsız
+729	Son deneme tarihi
+730	Eklenme tarihi
+731	Yönlendiren
+732	Kaynak web sayfası
+733	Kuyrukta
+734	Tamamlandı
+735	Hata
+736	Torrent: {} eş
+737	İndiriliyor
+738	Bağlantı bekleniyor…
+739	{} indirme seçili
+740	Torrent ekle
+741	.torrent dosyası aç…
+742	Bir magnet bağlantısı yapıştırın ya da bir .torrent dosyası açın: paylaştıkları burada görünür.
+743	{1} dosyada {0}
+744	Bir magnet bağlantısı ya da .torrent dosyası:
+745	Dosya listesi paylaşan kişilerden alınıyor… (bir buçuk dakikaya kadar)
+746	Kaydedileceği yeri seçin
+747	Dosya listesi henüz gelmedi: tüm dosyalar indirilecek (başlayınca görünürler).
+748	Sıkıştırılmış
+749	Programlar
+750	Video

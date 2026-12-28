@@ -1,0 +1,190 @@
+380	URL ekle
+381	Yazdığınız ya da yapıştırdığınız bir adresten dosya indirin (Ctrl+N).
+382	Toplu ekle
+383	Birçok bağlantıyı bir kerede ya da tek adresten numaralı dosyaları indirin (Ctrl+B).
+384	Devam et
+385	Seçili indirmeleri kaldıkları yerden sürdürün.
+386	Seçili indirmeleri duraklatın; sonra devam ettirilebilirler.
+387	Tümünü durdur
+388	Çalışan her indirmeyi duraklatın.
+389	Seçili indirmeleri listeden kaldırın. Dosyalar bilgisayarınızda kalır.
+390	Bitenleri sil
+391	Biten tüm indirmeleri listeden kaldırın. Dosyalar bilgisayarınızda kalır.
+392	Seçenekler
+393	Programın tüm ayarları.
+394	Zamanlayıcı
+395	Kuyrukları seçtiğiniz saatlerde başlatın ya da durdurun.
+396	Sınırlayıcı: Kapalı
+397	İnternetin başka işler için kullanılabilir kalması için indirme hızını sınırlayın.
+398	Yakalayıcı
+399	Bir web sitesinin dosyalarını toplayın: resimler, videolar, arşivler…
+400	Oynatma listesi
+401	Bir oynatma listesinin tüm ya da bazı videolarını indirin.
+402	Torrent
+403	Bir .torrent dosyası ya da magnet bağlantısı indirin.
+404	Kuyruğu başlat
+405	Bir kuyruğun dosyalarını birbiri ardına başlatın.
+406	Kuyruğu durdur
+407	Bir kuyruğun dosyalarını durdurun.
+408	Kategoriler
+409	Görevler
+410	İndirme listesi dosyasına (.ef2)…
+411	Metin dosyasına…
+412	İndirme listesi dosyasından (.ef2)…
+413	Metin dosyasından…
+414	Dosya
+415	İndirmeler
+416	Tüm indirmeler bitince
+417	Görünüm
+418	Dosyaları sırala
+419	Araç çubuğu
+420	Sütunlar…
+421	Dil
+422	Tema
+423	Yardım
+424	Barq Download'ı tarayıcıma ekle…
+425	Günün ipucu…
+426	Güncellemeleri denetle (video indirici)
+427	Listeyi süz…
+428	Kuyruklar
+429	«{}» ile eşleşen bir şey yok.
+430	Burada indirme yok.
+431	Kuyruğa taşı
+432	Ana kuyruk
+433	Kategori ekle…
+434	{} indiriliyor  ·  {}/sn
+435	Hazır  ·  listede {} dosya
+436	Hız sınırlayıcı: açık ({} KB/sn)
+437	Hız sınırlayıcı: kapalı
+438	Kuyruktan çıkar
+439	Sınırlayıcı: Açık
+440	{} (çalışıyor)
+441	Kuyruğu / zamanlamayı düzenle…
+442	Yeni kuyruk…
+443	Kuyruğu sil
+444	Özellikler…
+445	Oynat
+446	İlerlemeyi göster
+447	İndirirken oynat
+448	İndirmeye devam et
+449	Kuyruğu başlat
+450	Kuyruğu durdur
+451	Hiçbir şey yapma (bilgisayar açık kalsın)
+452	Bilgisayarı kapat
+453	Uyku
+454	Barq Download'dan çık
+455	Hazırda beklet
+456	Durum
+457	İndirilen
+458	Aktarım hızı
+459	Kalan süre
+460	Devam edilebilir
+461	İndirme durumu
+462	Bu indirme için hız sınırlayıcıyı kullan
+463	Kapatırken programları kapanmaya zorla
+464	«İndirme tamamlandı» penceresini göster
+465	Bitince seçenekler
+466	Saatin yanında
+467	Duraklat
+468	Dosyalar
+469	Kişiler
+470	İzleyici ekle
+471	İzleyiciler
+472	Başkalarına gönderilen
+473	Önce ilk ve son parçalar
+474	Dosyaları yeniden denetle
+475	Magnet bağlantısını kopyala
+476	Bilgi
+477	Torrent işaretli dosyalarla devam ediyor.
+478	İzleyici eklendi.
+479	Bağlantılara göre başlangıç konumları ve indirme ilerlemesi
+480	Bağlantılar
+481	En yüksek indirme hızı (KB/sn)
+482	Değişiklikler indirme sırasında bile hemen uygulanır.
+483	Bu indirme bitince:
+484	Bilgisayar kapanmadan, uykuya ya da hazırda beklemeye geçmeden önce iptal etmek için 30 saniyeniz var.
+485	Dosya adı
+486	Boyut
+487	Program
+488	En az bir dosya işaretleyin
+489	Bu bir izleyici adresi değil (udp://, http:// ya da https://).
+490	Diskteki her parça yeniden denetlenir, sonra devam eder.
+491	Magnet bağlantısı kopyalandı.
+492	Magnet bağlantısı oluşturulamadı.
+493	<< Ayrıntıları gizle
+494	Ayrıntıları göster >>
+495	Bilinmiyor
+496	Web sayfaları
+497	Resimler
+498	Videolar
+499	Müzik
+500	Arşivler / programlar
+501	Belgeler
+502	Diğer
+503	Tüm türler
+504	Tüm dosyalar (web sayfaları hariç)
+505	Tüm resimler
+506	Tüm videolar
+507	Tüm müzik / ses
+508	Arşivler ve programlar
+509	Belgeler (PDF, Office)
+510	Özel dosya türleri
+511	İşaretlileri indir
+512	Ada ya da adrese göre süz…
+513	Bağlantı metinlerini açıklama olarak kullan
+514	Tümünü şuraya kaydet
+515	Kuyruk
+516	Kuyruğu şimdi başlat
+517	{} dosya işaretli
+518	{} dosya kuyruğa eklendi
+519	Site yakalayıcı
+520	Başlangıç sayfası
+521	jpg png mp4 (özel türler)
+522	Al
+523	Başka siteler de
+524	Üst klasörlere gitme
+525	Keşfi başlat
+526	Bir başlangıç sayfası yazıp «Keşfi başlat»a tıklayın.
+527	Keşfediliyor…
+528	Sunucuya bağlantılar soruluyor: {} kaldı
+529	{1} sayfanın {0} tanesi keşfedildi  ·  {2} dosya bulundu
+530	Tüm bağlantıları indir
+531	Göster
+532	Tür
+533	Bağlantı metni
+534	otomatik (dosya türüne göre)
+535	Önce istediğiniz dosyaları işaretleyin
+536	Keşfedilecek düzeyler
+537	Aynı anda sayfa
+538	Bazı sayfalar bağlantılarını yalnızca tarayıcıda oluşturur (betiklerle ya da düz metin olarak). Bunlar için: sayfayı tarayıcıda açın ve sağ tık > «Tüm bağlantıları Barq Download ile indir»i kullanın.
+539	Başlangıç sayfasının adresini yazın (http:// ya da https://)
+540	  ·  bitti
+541	  ·  site {} sayfayı reddetti
+542	Bu sayfada bağlantı yok.
+543	Bu sayfa bağlantılarını tarayıcıda oluşturuyor: orada açın ve sağ tık > «Tüm bağlantıları Barq Download ile indir»i kullanın.
+544	Hiçbir şey yapma
+545	Kuyruğu otomatik başlat
+546	Her gün
+547	Bir kez (YYYY-AA-GG)
+548	Başlatmak için bilgisayarı uykudan uyandır
+549	Barq Download açılınca kuyruğu başlat
+550	Kuyruğu şu saatte durdur
+551	Zamanlama
+552	Yukarı taşı
+553	Aşağı taşı
+554	İndirme başarısız olursa her dosya için yeniden deneme sayısı
+555	Bu kuyruğun tüm dosyalarını şuraya kaydet
+556	Her dosyayı indirmesi bitince aç
+557	Kuyruktaki dosyalar
+558	Uygula
+559	Başlama saati (SS:DD)
+560	Kuyruk bitince
+561	Uyku için, bilgisayarın bir sonraki başlangıçta uyanabilmesi amacıyla Windows güç seçeneklerinde uyandırma zamanlayıcılarına izin vermeniz gerekebilir
+562	Dosyalar bu sırayla iner. Dosyaları sağ tık > Kuyruğa taşı, Toplu ekle ya da «Sonra indir» ile ekleyin.
+563	Kuyruğa bir ad verin
+564	Başlama saati 02:30 gibi olmalı
+565	Durma saati 08:00 gibi olmalı
+566	Tarih 2026-12-31 gibi olmalı
+567	Ekle
+568	{} dosya\n\nİlk:  {}
+569	İndirme dosyası bilgisi

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QHBoxLayout, QLab
                                QSizePolicy, QSplitter, QToolBar, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .. import i18n, util
-from ..i18n import tr
+from ..i18n import ltr, tr, trc
 from ..model import DONE, ERROR, PAUSED, QUEUED, RUNNING, TORRENT
 from . import common, icons, theme
 from .listview import COLUMNS, SORT_KEYS, ListModel, ListView
@@ -389,7 +389,7 @@ class MainWindow(QMainWindow):
 
         tops = []
         for key, text, ic in ((ALL, "All Downloads", "ft6"), (UNFINISHED, "Unfinished", "stop"), (FINISHED, "Finished", "delete_done")):
-            top = node(sb, tr(text), (key, None), ic)
+            top = node(sb, trc("sidebar", text), (key, None), ic)
             tops.append(top)
             if self.s.show_categories:
                 for c in cats:
@@ -505,7 +505,7 @@ class MainWindow(QMainWindow):
     def update_status(self):
         n, speed, total = self.app.m.counts()
         if n:
-            self.st_left.setText(tr("{} downloading  ·  {}/s", n, util.fmt_size(speed)))
+            self.st_left.setText(tr("{} downloading  ·  {}/s", n, ltr(util.fmt_size(speed))))
         else:
             self.st_left.setText(tr("Ready  ·  {} files in the list", total))
         self.st_right.setText(tr("Speed limiter: on ({} KB/s)", self.s.limiter_kbs) if self.s.limiter_on else tr("Speed limiter: off"))

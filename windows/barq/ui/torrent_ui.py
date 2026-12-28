@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (QFileDialog, QFormLayout, QHBoxLayout, QHeaderVie
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout)
 
 from .. import torrent, util
-from ..i18n import tr
+from ..i18n import ltr, tr
 from ..model import TORRENT
 from . import common
 
@@ -96,7 +96,7 @@ class AddTorrentDialog(common.Dialog):
         self.tree.blockSignals(True)
         self.tree.clear()
         for path, size in torrent.files_of(ti):
-            it = QTreeWidgetItem([path, util.fmt_size(size)])
+            it = QTreeWidgetItem([path, ltr(util.fmt_size(size))])
             it.setFlags(it.flags() | Qt.ItemIsUserCheckable)
             it.setCheckState(0, Qt.Checked)
             it.setData(0, Qt.UserRole, size)
@@ -113,7 +113,7 @@ class AddTorrentDialog(common.Dialog):
             return
         pr = self.priorities()
         size = sum(self.tree.topLevelItem(i).data(0, Qt.UserRole) for i, p in enumerate(pr) if p)
-        self.sum.setText(tr("{} in {} files", util.fmt_size(size), sum(1 for p in pr if p)))
+        self.sum.setText(tr("{} in {} files", ltr(util.fmt_size(size)), sum(1 for p in pr if p)))
 
     def download(self):
         text = self.src.text().strip().strip('"')

@@ -356,7 +356,7 @@ class ProgressWindow(common.Dialog):
             self._filling = True
             self.files.clear()
             for path, size, done, prio in files:
-                ti = QTreeWidgetItem([path, util.fmt_size(size), ""])
+                ti = QTreeWidgetItem([path, ltr(util.fmt_size(size)), ""])
                 ti.setFlags(ti.flags() | Qt.ItemIsUserCheckable)
                 ti.setCheckState(0, Qt.Checked if prio else Qt.Unchecked)
                 self.files.addTopLevelItem(ti)
@@ -373,7 +373,7 @@ class ProgressWindow(common.Dialog):
             peers = j.peers()
             self.people.setRowCount(len(peers))
             for r, (ip, client, prog, down, up) in enumerate(peers):
-                for c, v in enumerate((ip, client, f"{prog * 100:.0f}%", util.fmt_speed(down), util.fmt_speed(up))):
+                for c, v in enumerate((ip, client, f"{prog * 100:.0f}%", ltr(util.fmt_speed(down)), ltr(util.fmt_speed(up)))):
                     self.people.setItem(r, c, QTableWidgetItem(v))
         if self.tabs.currentIndex() == 3:
             ts = j.trackers()
@@ -384,7 +384,7 @@ class ProgressWindow(common.Dialog):
                 self.trackers.setItem(r, 1, QTableWidgetItem(state))
         self.i_hash.setText(self.it.info_hash or "")
         ratio = (self.it.uploaded / self.it.size) if self.it.size and self.it.size > 0 else 0
-        self.i_up.setText(f"{util.fmt_size(self.it.uploaded)} ({ratio:.2f})")
+        self.i_up.setText(ltr(f"{util.fmt_size(self.it.uploaded)} ({ratio:.2f})"))
 
     # ------------------------------------------------------------ the rest
 
@@ -457,7 +457,7 @@ class ProgressWindow(common.Dialog):
             self.table.setRowCount(len(segs))
             for r, s in enumerate(segs):
                 self.table.setItem(r, 0, QTableWidgetItem(str(r + 1)))
-                self.table.setItem(r, 1, QTableWidgetItem(util.fmt_size(s.downloaded)))
+                self.table.setItem(r, 1, QTableWidgetItem(ltr(util.fmt_size(s.downloaded))))
                 state = s.state or ("Finished" if s.done else "Waiting")
                 self.table.setItem(r, 2, QTableWidgetItem(tr(state) if running or s.done else ""))
         if it.kind == TORRENT:

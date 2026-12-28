@@ -1,0 +1,178 @@
+570	Prüfen
+571	Allgemein
+572	Der Name, den die Datei bekommt
+573	Ersetzen
+574	Neuer Name (nummeriert)
+575	optionale Notiz
+576	Autorisierung verwenden
+577	Fügen Sie einen Link ein und klicken Sie auf Prüfen
+578	Mit dem Browser herunterladen
+579	Später herunterladen
+580	Download starten
+581	Diesen Pfad für die Kategorie „{}“ merken
+582	Adresse wird geprüft…
+583	Sammel-Download hinzufügen
+584	Liste von Links
+585	Adresse mit Muster (*)
+586	Aus der Zwischenablage einfügen
+587	Buchstaben (a-z) statt Zahlen
+588	optional
+589	Beschreibung
+590	\nZweite:  {}
+591	\nLetzte:  {}
+592	Doppelter Download-Link
+593	Mit neuem Namen hinzufügen (nummeriert)
+594	Hinzufügen und den alten Download ersetzen (Datei überschreiben)
+595	Wenn fertig, anzeigen, sonst fortsetzen
+596	Meine Wahl merken (Optionen > Downloads)
+597	Kategorie
+598	Speichern unter
+599	Prüfsumme
+600	Eine Datei namens „{}“ liegt schon in diesem Ordner. Ersetzen Sie sie, speichern Sie die neue mit nummeriertem Namen oder ändern Sie den Namen oben
+601	Fortsetzen möglich
+602	Fortsetzen nicht möglich
+603	Fügen Sie die Links ein, einen pro Zeile. Sie werden nacheinander in der gewählten Warteschlange heruntergeladen.
+604	Geben Sie eine Adresse mit einem * an der Stelle der Zahl (oder des Buchstabens) ein, zum Beispiel
+605	Bis
+606	Platzhaltergröße
+607	Platzhaltergröße 3 ergibt 001, 002 … 010.
+608	Die Adresse muss mit http:// oder https:// beginnen
+609	Setzen Sie ein * in die Adresse, wo die Zahl hingehört
+610	Keine gültigen http://- oder https://-Links
+611	Diese Adresse ist schon in der Download-Liste:
+612	Bild {}
+613	Ton {}
+614	Der Server hat Barq Download abgelehnt (er lässt nur den Browser herein). Der Link wurde im Browser geöffnet, der ihn mit der Anmeldung der Website zurückgibt; lehnt die Website weiter ab, lädt der Browser ihn selbst herunter.
+615	„Von“ muss ein Buchstabe sein
+616	„Bis“ muss ein Buchstabe sein
+617	„Von“ muss vor „Bis“ kommen
+618	„Von“ muss eine Zahl sein
+619	„Bis“ muss eine Zahl sein
+620	„Von“ muss kleiner als „Bis“ sein
+621	Das sind mehr als 10000 Dateien
+622	Video + Audio, nach dem Download zusammengefügt
+623	Keine
+627	Dateitypen
+628	Speichern
+629	Verbindung
+630	Proxy / Server
+631	Website-Anmeldungen
+632	Klänge
+633	Torrents
+634	Normal
+635	Minimiert
+636	Nicht zeigen
+637	Mich fragen
+638	Mit nummeriertem Dateinamen hinzufügen
+639	Hinzufügen und den alten Download ersetzen
+640	Den fertigen zeigen / den unfertigen fortsetzen
+641	Niedrige Geschwindigkeit (Modem, mobil)
+642	Mittlere Geschwindigkeit (DSL)
+643	Hohe Geschwindigkeit (Glasfaser, Kabel, LAN)
+644	Download fehlgeschlagen
+645	Barq Download – Optionen
+646	Barq Download beim Windows-Start starten
+647	Beim Schließen des Fensters neben der Uhr weiterlaufen
+648	Zwischenablage auf Download-Links überwachen
+649	Links in der Zwischenablage automatisch herunterladen
+650	Fenster mit der Grafikkarte zeichnen (braucht mehr Speicher; nach einem Neustart)
+651	„Tipp des Tages“ beim Start zeigen
+652	Die Datei / das Fortschrittsfenster öffnen
+653	Eigenschaften zeigen
+654	Browser-Integration
+655	Standard
+656	Das Feld „Dieses Video herunterladen“ auf Web-Playern zeigen
+657	Auf diesen Websites nicht zeigen
+658	Kleinstes Video (KB)
+659	Kleinstes Audio (KB)
+660	Haupt-Download-Ordner
+661	Dateien nach Kategorie in Ordner sortieren (Video, Musik, Programme, Archive, Dokumente, Bilder…)
+662	Gemerkte Kategoriepfade vergessen
+663	Temporärer Ordner (Teile während des Downloads)
+664	Das Fenster „Download-Dateiinfo“ für Downloads aus dem Browser zeigen
+665	Sofort herunterladen, während „Download-Dateiinfo“ angezeigt wird
+666	Für eine Playlist oder mehrere zusammen hinzugefügte Dateien: ein Fenster für jede Datei (nicht eines am Ende)
+667	Vor dem Entfernen von Downloads aus der Liste fragen
+668	Qualität der MP3-Dateien
+669	Auch die Untertitel der Videos herunterladen, in diesen Sprachen:
+670	Fenster mit dem Download-Fortschritt zeigen
+671	Wenn ein doppelter Link hinzugefügt wird
+672	Fertigen Dateien das Datum vom Server geben
+673	Jede fertige Datei mit diesem Programm auf Viren prüfen
+674	Befehlszeilenparameter
+675	User-Agent für von Hand hinzugefügte Downloads
+676	Verbindungstyp / Geschwindigkeit
+677	Standard-Höchstzahl der Verbindungen
+678	Downloads gleichzeitig (0 = keine Grenze)
+679	Wiederholungen bei Fehlern
+680	Download-Grenzen
+681	Nicht mehr herunterladen als
+682	Proxy-Adresse
+683	Port
+684	Proxy nicht verwenden für
+685	Hinzufügen / Aktualisieren
+686	Klänge abspielen
+687	Geschwindigkeitsbegrenzer einschalten
+688	Geschwindigkeitsbegrenzer beim Start von Barq Download immer einschalten
+689	Nur begrenzen, während ich den Computer benutze (volle Geschwindigkeit nach einer Minute ohne Maus oder Tastatur)
+690	Barq Download zum Hauptprogramm für Torrents machen
+691	Fertigen Torrent weiter teilen für (Minuten)
+692	Teilen beenden, wenn gesendet wurde (das Vielfache des Empfangenen)
+693	Maximale Upload-Geschwindigkeit (KB/s, 0 = keine Grenze)
+694	Die gemerkten Kategorieordner wurden gelöscht.
+695	Bei Doppelklick auf einen Download
+696	Chrome und Edge: laden Sie den Ordner „extension“ in chrome://extensions (Entwicklermodus > Entpackte Erweiterung laden). Dann kommen Downloads, Videos und die Links von Seiten zu Barq Download.
+697	Diese Taste halten, damit der Browser selbst herunterlädt
+698	Diese Taste halten, damit Barq Download einen Link übernimmt
+699	Port der Browser-Erweiterung
+700	Diese Dateitypen automatisch herunterladen (aus dem Browser):
+701	Von diesen Websites nicht automatisch herunterladen:
+702	Diese Adressen nicht herunterladen (eine pro Zeile, * erlaubt):
+703	Eigener Ordner und Dateitypen jeder Kategorie: Rechtsklick auf sie in der Seitenleiste > Eigenschaften.
+704	neben der Datei (Standard)
+705	Tipp: ein temporärer Ordner auf einem anderen Laufwerk als dem Download-Ordner macht das Zusammenfügen der Teile schneller.
+706	[File] wird durch die heruntergeladene Datei ersetzt.
+707	Ausnahmen: Server mit eigener Zahl von Verbindungen
+708	Server
+709	MB alle
+710	Stunden
+711	Ist die Grenze erreicht, stoppen die Downloads und gehen später von selbst weiter.
+712	Im aktuellen Zeitraum heruntergeladen: {}
+713	Geben Sie den Server ein, z. B. example.com
+714	Adressen durch Leerzeichen getrennt. SOCKS-Proxys: nutzen Sie die Systemeinstellungen.
+715	Benutzernamen und Passwörter für Websites, die danach fragen:
+716	Website / Pfad
+717	Benutzername
+718	Sie werden in den Einstellungen Ihres Windows-Benutzerkontos gespeichert, und die Passwörter werden damit verschlüsselt.
+719	Geben Sie die Website und den Benutzernamen ein
+720	.wav-Dateien. Leer = kein Klang für dieses Ereignis.
+721	Jeder Download kann auch eine eigene Grenze haben: sein Fortschrittsfenster > Registerkarte Geschwindigkeitsbegrenzer.
+722	An: Magnet-Links und .torrent-Dateien öffnen sich in Barq Download, aus dem Browser und aus Windows. Aus: sie bleiben beim Browser oder bei Ihrem eigenen Torrent-Programm.
+723	0 = aufhören, sobald alle Dateien da sind. Länger teilen hilft den anderen, die denselben Torrent herunterladen.
+724	Während ein Torrent herunterlädt, sendet er auch Teile an andere (so funktionieren Torrents). Eine Grenze hält Ihr Internet für anderes frei.
+725	Geben Sie die Proxy-Adresse ein (Proxy / Server)
+726	Barq Download muss neu starten, um den neuen Port zu nutzen (stellen Sie denselben Port auch im Browser-Add-in ein). Die Downloads gehen nach dem Öffnen weiter.\n\nJetzt neu starten?
+727	Barq Download muss neu starten, um seine Fenster auf die neue Art zu zeichnen. Die Downloads gehen nach dem Öffnen weiter.\n\nJetzt neu starten?
+728	Keine Grenze
+729	Letzter Versuch
+730	Hinzugefügt am
+731	Referrer
+732	Ursprungsseite
+733	In Warteschlange
+734	Fertig
+735	Fehler
+736	Torrent: {} Peers
+737	Lädt herunter
+738	Warte auf Verbindung…
+739	{} Downloads ausgewählt
+740	Einen Torrent hinzufügen
+741	.torrent-Datei öffnen…
+742	Fügen Sie einen Magnet-Link ein oder öffnen Sie eine .torrent-Datei: was er teilt, erscheint hier.
+743	{} in {} Dateien
+744	Ein Magnet-Link oder eine .torrent-Datei:
+745	Dateiliste wird von den Leuten geholt, die ihn teilen… (bis zu anderthalb Minuten)
+746	Wählen Sie, wo gespeichert wird
+747	Die Dateiliste ist noch nicht da: alle Dateien werden heruntergeladen (sie erscheinen, sobald es losgeht).
+748	Archive
+749	Programme
+750	Video

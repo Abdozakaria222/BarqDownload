@@ -360,7 +360,7 @@ class TorrentJob:
                     it.seeding = False
                     self.on_done(os.path.join(it.dir, it.file_name))
                     return
-                self.on_phase([N_("Sent to others: {} (ratio {})"), [util.fmt_size(st.all_time_upload), f"{ratio:.2f}"]])
+                self.on_phase([N_("Sent to others: {} (ratio {})"), ["\u2066" + util.fmt_size(st.all_time_upload) + "\u2069", f"{ratio:.2f}"]])
             elif st.num_peers == 0:
                 self.zero_since = None
                 self.on_phase(N_("Looking for people who share this torrent…"))

@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFontComboBox
                                QSpinBox, QTextBrowser, QVBoxLayout, QWidget)
 
 from .. import config, util, winsys
-from ..i18n import tr, tx
+from ..i18n import ltr, tr, tx
 from ..model import DONE
 from . import common, icons
 from .listview import COLUMNS
@@ -116,7 +116,7 @@ class CompleteDialog(common.Dialog):
         a = QLineEdit(it.url)
         a.setReadOnly(True)
         form.addRow(tr("Address"), a)
-        form.addRow(tr("File size"), QLabel(util.fmt_size(it.size)))
+        form.addRow(tr("File size"), QLabel(ltr(util.fmt_size(it.size))))
         p = QLineEdit(path)
         p.setReadOnly(True)
         form.addRow(tr("Saved as"), p)
@@ -266,7 +266,7 @@ class PropertiesDialog(common.Dialog):
         self.checksum = QLineEdit(it.checksum or "")
         self.checksum.setPlaceholderText(tr("MD5 / SHA-1 / SHA-256 (optional)"))
         add("Checksum", self.checksum)
-        add("Size", QLabel(util.fmt_size(it.size) if it.size and it.size > 0 else tr("Unknown size")))
+        add("Size", QLabel(ltr(util.fmt_size(it.size)) if it.size and it.size > 0 else tr("Unknown size")))
         from .listview import fmt_date, status_text
         res = status_text(it) + (f" – {tx(it.error)}" if it.error else "")
         lab = QLabel(tr("Result: {}", res))

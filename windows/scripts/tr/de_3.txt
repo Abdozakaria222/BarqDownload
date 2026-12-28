@@ -1,0 +1,190 @@
+380	URL hinzufügen
+381	Eine Datei von einer eingegebenen oder eingefügten Adresse herunterladen (Strg+N).
+382	Sammeln
+383	Viele Links auf einmal herunterladen, oder nummerierte Dateien von einer Adresse (Strg+B).
+384	Fortsetzen
+385	Die ausgewählten Downloads dort fortsetzen, wo sie aufgehört haben.
+386	Die ausgewählten Downloads pausieren; sie können später fortgesetzt werden.
+387	Alle stoppen
+388	Jeden laufenden Download pausieren.
+389	Die ausgewählten Downloads aus der Liste entfernen. Die Dateien bleiben auf Ihrem Computer.
+390	Fertige löschen
+391	Alle fertigen Downloads aus der Liste entfernen. Die Dateien bleiben auf Ihrem Computer.
+392	Optionen
+393	Alle Einstellungen des Programms.
+394	Zeitplaner
+395	Warteschlangen zu den gewählten Zeiten starten oder stoppen.
+396	Begrenzer: Aus
+397	Die Download-Geschwindigkeit begrenzen, damit das Internet für anderes nutzbar bleibt.
+398	Grabber
+399	Die Dateien einer Website sammeln: Bilder, Videos, Archive…
+400	Playlist
+401	Alle oder einige Videos einer Playlist herunterladen.
+402	Torrent
+403	Eine .torrent-Datei oder einen Magnet-Link herunterladen.
+404	Warteschlange starten
+405	Die Dateien einer Warteschlange nacheinander starten.
+406	Warteschlange stoppen
+407	Die Dateien einer Warteschlange stoppen.
+408	Kategorien
+409	Aufgaben
+410	In eine Download-Listendatei (.ef2)…
+411	In eine Textdatei…
+412	Aus einer Download-Listendatei (.ef2)…
+413	Aus einer Textdatei…
+414	Datei
+415	Downloads
+416	Wenn alle Downloads fertig sind
+417	Ansicht
+418	Dateien anordnen
+419	Symbolleiste
+420	Spalten…
+421	Sprache
+422	Design
+423	Hilfe
+424	Barq Download zu meinem Browser hinzufügen…
+425	Tipp des Tages…
+426	Nach Updates suchen (Video-Downloader)
+427	Liste filtern…
+428	Warteschlangen
+429	Nichts passt zu „{}“.
+430	Hier sind keine Downloads.
+431	In Warteschlange verschieben
+432	Hauptwarteschlange
+433	Kategorie hinzufügen…
+434	{} laden  ·  {}/s
+435	Bereit  ·  {} Dateien in der Liste
+436	Geschwindigkeitsbegrenzer: an ({} KB/s)
+437	Geschwindigkeitsbegrenzer: aus
+438	Aus der Warteschlange entfernen
+439	Begrenzer: An
+440	{} (läuft)
+441	Warteschlange / Zeitplan bearbeiten…
+442	Neue Warteschlange…
+443	Warteschlange löschen
+444	Eigenschaften…
+445	Abspielen
+446	Fortschritt anzeigen
+447	Während des Downloads abspielen
+448	Download fortsetzen
+449	Warteschlange starten
+450	Warteschlange stoppen
+451	Nichts tun (Computer bleibt an)
+452	Computer herunterfahren
+453	Energiesparmodus
+454	Barq Download beenden
+455	Ruhezustand
+456	Status
+457	Heruntergeladen
+458	Übertragungsrate
+459	Restzeit
+460	Fortsetzbar
+461	Download-Status
+462	Geschwindigkeitsbegrenzer für diesen Download nutzen
+463	Programme beim Herunterfahren zum Schließen zwingen
+464	Fenster „Download abgeschlossen“ zeigen
+465	Optionen bei Abschluss
+466	Neben der Uhr
+467	Pause
+468	Dateien
+469	Leute
+470	Tracker hinzufügen
+471	Tracker
+472	An andere gesendet
+473	Erste und letzte Teile zuerst
+474	Dateien erneut prüfen
+475	Magnet-Link kopieren
+476	Info
+477	Der Torrent geht mit den markierten Dateien weiter.
+478	Tracker hinzugefügt.
+479	Startpositionen und Download-Fortschritt je Verbindung
+480	Verbindungen
+481	Maximale Download-Geschwindigkeit (KB/s)
+482	Änderungen gelten sofort, auch während des Downloads.
+483	Wenn dieser Download abgeschlossen ist:
+484	Sie haben 30 Sekunden zum Abbrechen, bevor der Computer herunterfährt, in den Energiesparmodus oder in den Ruhezustand geht.
+485	Dateiname
+486	Größe
+487	Programm
+488	Markieren Sie mindestens eine Datei
+489	Das ist keine Tracker-Adresse (udp://, http:// oder https://).
+490	Jedes Teil auf der Festplatte wird erneut geprüft, dann geht es weiter.
+491	Der Magnet-Link wurde kopiert.
+492	Der Magnet-Link konnte nicht erstellt werden.
+493	<< Details ausblenden
+494	Details zeigen >>
+495	Unbekannt
+496	Webseiten
+497	Bilder
+498	Videos
+499	Musik
+500	Archive / Programme
+501	Dokumente
+502	Andere
+503	Alle Typen
+504	Alle Dateien (keine Webseiten)
+505	Alle Bilder
+506	Alle Videos
+507	Alle Musik / Audio
+508	Archive und Programme
+509	Dokumente (PDF, Office)
+510	Eigene Dateitypen
+511	Markierte herunterladen
+512	Nach Name oder Adresse filtern…
+513	Link-Texte als Beschreibung verwenden
+514	Alle speichern in
+515	Warteschlange
+516	Warteschlange jetzt starten
+517	{} Datei(en) markiert
+518	{} Datei(en) zur Warteschlange hinzugefügt
+519	Site-Grabber
+520	Startseite
+521	jpg png mp4 (eigene Typen)
+522	Holen
+523	Auch andere Websites
+524	Nicht in übergeordnete Ordner gehen
+525	Erkundung starten
+526	Geben Sie eine Startseite ein und klicken Sie auf „Erkundung starten“.
+527	Erkunde…
+528	Server wird nach den Links gefragt: noch {}
+529	{} von {} Seiten erkundet  ·  {} Dateien gefunden
+530	Alle Links herunterladen
+531	Zeigen
+532	Typ
+533	Link-Text
+534	automatisch (nach Dateityp)
+535	Markieren Sie zuerst die gewünschten Dateien
+536	Zu erkundende Ebenen
+537	Seiten gleichzeitig
+538	Manche Seiten erzeugen ihre Links nur im Browser (mit Skripten oder als einfachen Text). Für sie: öffnen Sie die Seite im Browser und nutzen Sie Rechtsklick > „Alle Links mit Barq Download herunterladen“.
+539	Geben Sie die Adresse der Startseite ein (http:// oder https://)
+540	  ·  fertig
+541	  ·  {} Seiten von der Website abgelehnt
+542	Keine Links auf dieser Seite.
+543	Diese Seite erzeugt ihre Links im Browser: öffnen Sie sie dort und nutzen Sie Rechtsklick > „Alle Links mit Barq Download herunterladen“.
+544	Nichts tun
+545	Warteschlange automatisch starten
+546	Täglich
+547	Einmal am (JJJJ-MM-TT)
+548	Den Computer zum Starten aus dem Energiesparmodus wecken
+549	Warteschlange beim Start von Barq Download starten
+550	Warteschlange stoppen um
+551	Zeitplan
+552	Nach oben
+553	Nach unten
+554	Wiederholungen je Datei, wenn der Download fehlschlägt
+555	Alle Dateien dieser Warteschlange speichern in
+556	Jede Datei öffnen, wenn ihr Download fertig ist
+557	Dateien in der Warteschlange
+558	Übernehmen
+559	Startzeit (HH:MM)
+560	Wenn die Warteschlange fertig ist
+561	Für den Energiesparmodus müssen Sie eventuell Zeitgeber zur Aktivierung in den Windows-Energieoptionen erlauben, damit der Computer für den nächsten Start aufwachen kann
+562	Die Dateien werden in dieser Reihenfolge heruntergeladen. Fügen Sie Dateien per Rechtsklick > In Warteschlange verschieben, Sammeln oder „Später herunterladen“ hinzu.
+563	Geben Sie der Warteschlange einen Namen
+564	Die Startzeit muss so aussehen: 02:30
+565	Die Stoppzeit muss so aussehen: 08:00
+566	Das Datum muss so aussehen: 2026-12-31
+567	Hinzufügen
+568	{} Dateien\n\nErste:  {}
+569	Download-Dateiinfo

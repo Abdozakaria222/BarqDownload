@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFormLayout, 
                                QSpinBox, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 
 from .. import config, util, winsys
-from ..i18n import tr
+from ..i18n import ltr, tr
 from . import common
 
 KEYS = ["None", "Alt", "Ctrl", "Shift"]
@@ -300,7 +300,7 @@ class OptionsDialog(common.Dialog):
         r.addStretch(1)
         gl.addLayout(r)
         gl.addWidget(common.hint(tr("When the limit is reached the downloads stop, and go on by themselves later.")))
-        gl.addWidget(common.hint(tr("Downloaded in the current period: {}", util.fmt_size(self.app.m.quota.used) or "0 B")))
+        gl.addWidget(common.hint(tr("Downloaded in the current period: {}", ltr(util.fmt_size(self.app.m.quota.used) or "0 B"))))
         lay.addWidget(gb)
         lay.addStretch(1)
         return w

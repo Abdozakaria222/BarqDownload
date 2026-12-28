@@ -1,0 +1,178 @@
+570	Verificar
+571	Geral
+572	O nome que o arquivo recebe
+573	Substituir
+574	Novo nome (numerado)
+575	nota opcional
+576	Usar autorização
+577	Cole um link e clique em Verificar
+578	Baixar com o navegador
+579	Baixar depois
+580	Iniciar download
+581	Lembrar este caminho para a categoria «{}»
+582	Verificando o endereço…
+583	Adicionar download em lote
+584	Lista de links
+585	Endereço com padrão (*)
+586	Colar da área de transferência
+587	Letras (a-z) em vez de números
+588	opcional
+589	Descrição
+590	\nSegundo:  {}
+591	\nÚltimo:  {}
+592	Link de download duplicado
+593	Adicionar com um nome novo (numerado)
+594	Adicionar e substituir o download antigo (sobrescrever o arquivo)
+595	Se estiver concluído, mostrar; se não, retomar
+596	Lembrar minha escolha (Opções > Downloads)
+597	Categoria
+598	Salvar como
+599	Soma de verificação
+600	Já existe um arquivo chamado «{}» nesta pasta. Substitua-o, salve o novo com um nome numerado ou mude o nome acima
+601	Pode ser retomado
+602	Não pode ser retomado
+603	Cole os links, um por linha. Eles são baixados um depois do outro na fila que você escolher.
+604	Digite um endereço com um * no lugar do número (ou da letra), por exemplo
+605	Até
+606	Tamanho do curinga
+607	Tamanho de curinga 3 gera 001, 002 … 010.
+608	O endereço precisa começar com http:// ou https://
+609	Coloque um * no endereço no lugar do número
+610	Nenhum link http:// ou https:// válido
+611	Este endereço já está na lista de downloads:
+612	imagem {}
+613	som {}
+614	O servidor recusou o Barq Download (ele só deixa o navegador entrar). O link foi aberto no navegador, que o devolve com o login do site; se o site ainda recusar, o navegador baixa sozinho.
+615	«De» precisa ser uma letra
+616	«Até» precisa ser uma letra
+617	«De» precisa vir antes de «Até»
+618	«De» precisa ser um número
+619	«Até» precisa ser um número
+620	«De» precisa ser menor que «Até»
+621	São mais de 10000 arquivos
+622	Vídeo + áudio, juntados depois do download
+623	Nenhuma
+627	Tipos de arquivo
+628	Salvar em
+629	Conexão
+630	Proxy / Servidor
+631	Logins de sites
+632	Sons
+633	Torrents
+634	Normalmente
+635	Minimizada
+636	Não mostrar
+637	Perguntar
+638	Adicionar com um nome de arquivo numerado
+639	Adicionar e substituir o download antigo
+640	Mostrar o concluído / retomar o não concluído
+641	Velocidade baixa (modem, celular)
+642	Velocidade média (DSL)
+643	Velocidade alta (fibra, cabo, rede local)
+644	Falha no download
+645	Barq Download – Opções
+646	Iniciar o Barq Download com o Windows
+647	Continuar rodando ao lado do relógio quando a janela fechar
+648	Observar a área de transferência em busca de links de download
+649	Baixar automaticamente os links colocados na área de transferência
+650	Desenhar as janelas com a placa de vídeo (usa mais memória; após reiniciar)
+651	Mostrar a «Dica do dia» ao iniciar
+652	Abrir o arquivo / a janela de progresso
+653	Mostrar as propriedades
+654	Integração com o navegador
+655	Padrão
+656	Mostrar o painel «Baixar este vídeo» nos players da web
+657	Não mostrar nestes sites
+658	Menor vídeo (KB)
+659	Menor áudio (KB)
+660	Pasta principal de downloads
+661	Organizar os arquivos em pastas por categoria (Vídeo, Música, Programas, Compactados, Documentos, Imagens…)
+662	Esquecer os caminhos lembrados das categorias
+663	Pasta temporária (partes durante o download)
+664	Mostrar a janela «Informações do arquivo» para downloads do navegador
+665	Começar a baixar na hora enquanto mostra «Informações do arquivo»
+666	Para uma playlist ou vários arquivos adicionados juntos: uma janela para cada arquivo (não uma no final)
+667	Perguntar antes de remover downloads da lista
+668	Qualidade dos arquivos MP3
+669	Baixar também as legendas dos vídeos, nestes idiomas:
+670	Mostrar a janela de progresso do download
+671	Se um link duplicado for adicionado
+672	Dar aos arquivos concluídos a data do servidor
+673	Verificar vírus em cada arquivo concluído com este programa
+674	Parâmetros de linha de comando
+675	User-Agent para downloads adicionados à mão
+676	Tipo / velocidade da conexão
+677	Número máximo padrão de conexões
+678	Downloads ao mesmo tempo (0 = sem limite)
+679	Novas tentativas em caso de erro
+680	Limites de download
+681	Não baixar mais de
+682	Endereço do proxy
+683	Porta
+684	Não usar o proxy para
+685	Adicionar / Atualizar
+686	Tocar sons
+687	Ligar o limitador de velocidade
+688	Sempre ligar o limitador de velocidade quando o Barq Download iniciar
+689	Limitar só enquanto uso o computador (velocidade total após um minuto sem mouse ou teclado)
+690	Fazer do Barq Download o programa principal para torrents
+691	Continuar compartilhando um torrent concluído por (minutos)
+692	Parar de compartilhar depois de enviar (vezes o que recebeu)
+693	Velocidade máxima de envio (KB/s, 0 = sem limite)
+694	As pastas lembradas das categorias foram apagadas.
+695	Ao dar clique duplo num download
+696	Chrome e Edge: carregue a pasta «extension» em chrome://extensions (Modo do desenvolvedor > Carregar sem compactação). Aí os downloads, os vídeos e os links das páginas vêm para o Barq Download.
+697	Segurar esta tecla para o navegador baixar sozinho
+698	Segurar esta tecla para obrigar o Barq Download a pegar um link
+699	Porta da extensão do navegador
+700	Baixar automaticamente estes tipos de arquivo (do navegador):
+701	Não baixar automaticamente destes sites:
+702	Não baixar estes endereços (um por linha, * permitido):
+703	Pasta e tipos de arquivo de cada categoria: clique com o botão direito nela na barra lateral > Propriedades.
+704	ao lado do arquivo (padrão)
+705	Dica: uma pasta temporária em outro disco que não o da pasta de downloads deixa a junção das partes mais rápida.
+706	[File] é trocado pelo arquivo baixado.
+707	Exceções: servidores com seu próprio número de conexões
+708	Servidor
+709	MB a cada
+710	horas
+711	Quando o limite é atingido os downloads param, e continuam sozinhos depois.
+712	Baixado no período atual: {}
+713	Digite o servidor, ex.: example.com
+714	Endereços separados por espaços. Proxies SOCKS: use as configurações do sistema.
+715	Nomes de usuário e senhas para os sites que pedem:
+716	Site / caminho
+717	Nome de usuário
+718	Ficam nas configurações da sua conta de usuário do Windows, e as senhas são criptografadas com ela.
+719	Digite o site e o nome de usuário
+720	Arquivos .wav. Vazio = sem som para esse evento.
+721	Cada download também pode ter seu próprio limite: a janela de progresso dele > aba Limitador de velocidade.
+722	Ligado: links magnet e arquivos .torrent abrem no Barq Download, pelo navegador e pelo Windows. Desligado: eles ficam com o navegador ou com o seu próprio programa de torrents.
+723	0 = parar assim que todos os arquivos chegarem. Compartilhar por mais tempo ajuda os outros que baixam o mesmo torrent.
+724	Enquanto um torrent baixa, ele também envia partes para outros (é assim que os torrents funcionam). Um limite deixa sua internet livre para outras coisas.
+725	Digite o endereço do proxy (Proxy / Servidor)
+726	O Barq Download precisa reiniciar para usar a porta nova (defina a mesma porta no complemento do navegador também). Os downloads continuam depois que ele abrir.\n\nReiniciar agora?
+727	O Barq Download precisa reiniciar para desenhar as janelas do novo jeito. Os downloads continuam depois que ele abrir.\n\nReiniciar agora?
+728	Sem limite
+729	Última tentativa
+730	Data de adição
+731	Referência
+732	Página de origem
+733	Na fila
+734	Concluído
+735	Erro
+736	Torrent: {} pares
+737	Baixando
+738	Aguardando conexão…
+739	{} downloads selecionados
+740	Adicionar um torrent
+741	Abrir arquivo .torrent…
+742	Cole um link magnet ou abra um arquivo .torrent: o que ele compartilha aparece aqui.
+743	{} em {} arquivos
+744	Um link magnet, ou um arquivo .torrent:
+745	Obtendo a lista de arquivos das pessoas que o compartilham… (até um minuto e meio)
+746	Escolha onde salvá-lo
+747	A lista de arquivos ainda não chegou: todos os arquivos serão baixados (eles aparecem assim que começar).
+748	Compactados
+749	Programas
+750	Vídeo

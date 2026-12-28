@@ -54,12 +54,39 @@ jobs:
           Copy-Item -Recurse build/tools dist/BarqDownload/tools
           Copy-Item build/pyi/BarqDownload/warn-BarqDownload.txt selftest-out/ -ErrorAction SilentlyContinue
           "{0:N1} MB" -f ((Get-ChildItem dist/BarqDownload -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+          Get-ChildItem dist/BarqDownload -Recurse -File | Sort-Object Length -Descending | Select-Object -First 30 | ForEach-Object { "{0,10:N0} KB  {1}" -f ($_.Length / 1KB), $_.FullName.Substring($PWD.Path.Length) } | Tee-Object -FilePath selftest-out/largest-files.txt
 
       - name: Self-test of the built program (engine, tools, real download, helper, pictures)
         run: |
           $p = Start-Process -FilePath dist/BarqDownload/BarqDownload.exe -ArgumentList '--selftest', "$PWD/selftest-out", '--net', '--shots' -Wait -PassThru
           Get-Content selftest-out/selftest.json -ErrorAction SilentlyContinue | Select-Object -First 80
           if ($p.ExitCode -ne 0) { throw "self-test failed ($($p.ExitCode))" }
+
+      - name: Browser extension test (Chrome takes a download to the program)
+        continue-on-error: true
+        run: |
+          $data = "$env:RUNNER_TEMP\exttest"; New-Item -ItemType Directory -Force -Path "$data\data", "$data\dl", "$data\www", "$data\chrome" | Out-Null
+          $bytes = New-Object byte[] 3000000; (New-Object Random 7).NextBytes($bytes); [IO.File]::WriteAllBytes("$data\www\test-file.zip", $bytes)
+          @{ show_info_for_browser = $false; show_tips = $false; main_dir = "$data\dl"; sort_by_category = $false; run_at_startup = $false; show_progress = 2 } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM "$data\data\settings.json"
+          $web = Start-Process -FilePath python -ArgumentList '-m', 'http.server', '18777', '--bind', '127.0.0.1', '--directory', "$data\www" -PassThru -WindowStyle Hidden
+          $env:BARQ_DATA = "$data\data"
+          $app = Start-Process -FilePath dist/BarqDownload/BarqDownload.exe -ArgumentList '--background' -PassThru
+          Start-Sleep 8
+          $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          $ext = (Resolve-Path build/extension).Path
+          $c = Start-Process -FilePath $chrome -ArgumentList "--user-data-dir=$data\chrome", '--no-first-run', '--no-default-browser-check', '--disable-features=DisableLoadExtensionCommandLineSwitch', "--load-extension=$ext", 'about:blank' -PassThru
+          Start-Sleep 12
+          Start-Process -FilePath $chrome -ArgumentList "--user-data-dir=$data\chrome", 'http://127.0.0.1:18777/test-file.zip'
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) { if (Test-Path "$data\dl\test-file.zip") { if ((Get-Item "$data\dl\test-file.zip").Length -eq 3000000) { $ok = $true; break } }; Start-Sleep 1 }
+          Get-ChildItem "$data\dl" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Tee-Object -FilePath selftest-out/extension-test.txt
+          Get-ChildItem "$data\chrome\Default\Downloads" -ErrorAction SilentlyContinue | Out-String | Add-Content selftest-out/extension-test.txt
+          Get-Content "$data\data\log.txt" -ErrorAction SilentlyContinue | Add-Content selftest-out/extension-test.txt
+          "taken by Barq Download: $ok" | Tee-Object -Append -FilePath selftest-out/extension-test.txt
+          Stop-Process -Id $c.Id -Force -ErrorAction SilentlyContinue; Get-Process chrome -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue; Stop-Process -Id $web.Id -Force -ErrorAction SilentlyContinue
+          Remove-Item Env:BARQ_DATA
+          if (-not $ok) { throw "the extension did not hand the download to the program" }
 
       - name: Make the setup (Inno Setup)
         run: |

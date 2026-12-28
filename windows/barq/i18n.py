@@ -48,6 +48,15 @@ def tr(text, *args):
     return t
 
 
+def trc(context, text, *args):
+    """A text that needs another translation in one place (context|text in the tables)."""
+    key = f"{context}|{text}"
+    if key in _table:
+        t = _table[key]
+        return t.format(*args) if args else t
+    return tr(text, *args)
+
+
 def name_of(code):
     return dict(LANGS).get(code, code)
 

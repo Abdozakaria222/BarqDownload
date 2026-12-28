@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFormLayout, 
                                QWidget)
 
 from .. import net, util
-from ..i18n import tr, tx
+from ..i18n import ltr, tr, tx
 from ..model import DONE, TORRENT, VIDEO
 from . import common
 
@@ -164,10 +164,10 @@ class AddUrlDialog(common.Dialog):
             self.check_btn.setEnabled(False)
             parts = []
             if d.get("videoSize") and d.get("audioSize"):
-                parts.append(tr("picture {}", util.fmt_size(d["videoSize"])))
-                parts.append(tr("sound {}", util.fmt_size(d["audioSize"])))
+                parts.append(tr("picture {}", ltr(util.fmt_size(d["videoSize"]))))
+                parts.append(tr("sound {}", ltr(util.fmt_size(d["audioSize"]))))
             size = d.get("fileSize") or 0
-            text = (util.fmt_size(size) if size else tr("Unknown size"))
+            text = (ltr(util.fmt_size(size)) if size else tr("Unknown size"))
             if d.get("stream"):
                 text += "  ·  " + tr("Video stream (HLS)")
             elif d.get("quality") not in ("mp3", "m4a"):
@@ -251,7 +251,7 @@ class AddUrlDialog(common.Dialog):
         if info.content_type == "text/html" and util.ext_of(self.name.text()) not in ("html", "htm"):
             self.info_label.setText(tr("This address opens a web page, not a file. The link may have expired or need a login."))
         else:
-            size = util.fmt_size(info.size) if info.size and info.size > 0 else tr("Unknown size")
+            size = ltr(util.fmt_size(info.size)) if info.size and info.size > 0 else tr("Unknown size")
             resume = tr("Resume supported") if info.resumable else tr("No resume support")
             self.info_label.setText(f"{size}  ·  {resume}")
         if not self.name_touched:
