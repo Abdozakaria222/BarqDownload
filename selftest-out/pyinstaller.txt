@@ -1,0 +1,79 @@
+662 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+662 INFO: Python: 3.12.10
+687 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+687 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+687 INFO: wrote D:\a\BarqDownload\BarqDownload\windows\BarqDownload.spec
+691 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+926 INFO: Module search paths (PYTHONPATH):
+['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts\\pyinstaller.exe',
+ 'D:\\a\\BarqDownload\\BarqDownload\\windows',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+ 'D:\\a\\BarqDownload\\BarqDownload\\windows']
+1163 INFO: Appending 'datas' from .spec
+1165 INFO: checking Analysis
+1165 INFO: Building Analysis because Analysis-00.toc is non existent
+1165 INFO: Looking for Python shared library...
+1165 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+1165 INFO: Running Analysis Analysis-00.toc
+1165 INFO: Target bytecode optimization level: 0
+1165 INFO: Initializing module dependency graph...
+1178 INFO: Initializing module graph hook caches...
+1192 INFO: Analyzing modules for base_library.zip ...
+2142 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2661 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3434 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4744 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5192 INFO: Caching module dependency graph...
+5225 INFO: Analyzing D:\a\BarqDownload\BarqDownload\windows\main.py
+5270 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6105 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+6106 INFO: SetuptoolsInfo: initializing cached setuptools info...
+6916 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7068 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7238 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+12351 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+19737 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+26093 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+72771 INFO: Processing module hooks (post-graph stage)...
+72782 INFO: Performing binary vs. data reclassification (147 entries)
+72803 INFO: Looking for ctypes DLLs
+72815 INFO: Analyzing run-time hooks ...
+72815 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72820 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+72822 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+72822 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+72831 INFO: Creating base_library.zip...
+72847 INFO: Looking for dynamic libraries
+73051 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\shiboken6']
+73051 INFO: Extra DLL search directories (PATH): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PySide6']
+74352 INFO: Warnings written to D:\a\BarqDownload\BarqDownload\windows\build\pyi\BarqDownload\warn-BarqDownload.txt
+74369 INFO: Graph cross-reference written to D:\a\BarqDownload\BarqDownload\windows\build\pyi\BarqDownload\xref-BarqDownload.html
+74385 INFO: checking PYZ
+74385 INFO: Building PYZ because PYZ-00.toc is non existent
+74385 INFO: Building PYZ (ZlibArchive) D:\a\BarqDownload\BarqDownload\windows\build\pyi\BarqDownload\PYZ-00.pyz
+74632 INFO: Building PYZ (ZlibArchive) D:\a\BarqDownload\BarqDownload\windows\build\pyi\BarqDownload\PYZ-00.pyz completed successfully.
+74646 INFO: checking PKG
+74646 INFO: Building PKG because PKG-00.toc is non existent
+74646 INFO: Building PKG (CArchive) BarqDownload.pkg
+74660 INFO: Building PKG (CArchive) BarqDownload.pkg completed successfully.
+74660 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+74660 INFO: checking EXE
+74660 INFO: Building EXE because EXE-00.toc is non existent
+74660 INFO: Building EXE from EXE-00.toc
+74660 INFO: Copying bootloader EXE to D:\a\BarqDownload\BarqDownload\windows\build\pyi\BarqDownload\BarqDownload.exe
+74662 INFO: Copying icon to EXE
+74664 INFO: Copying version information to EXE
+74668 INFO: Copying 0 resources to EXE
+74668 INFO: Embedding manifest in EXE
+74670 INFO: Appending PKG archive to EXE
+74672 INFO: Fixing EXE headers
+74726 INFO: Building EXE from EXE-00.toc completed successfully.
+74729 INFO: checking COLLECT
+74731 INFO: Building COLLECT because COLLECT-00.toc is non existent
+74731 INFO: Building COLLECT COLLECT-00.toc
+74940 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+74945 INFO: Build complete! The results are available in: D:\a\BarqDownload\BarqDownload\windows\dist

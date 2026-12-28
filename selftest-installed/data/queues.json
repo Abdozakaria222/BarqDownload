@@ -1,0 +1,21 @@
+[
+ {
+  "id": 0,
+  "name": "Main queue",
+  "max_parallel": 1,
+  "retries": 3,
+  "save_dir": "",
+  "open_when_done": false,
+  "start_enabled": false,
+  "start_time": "02:00",
+  "daily": true,
+  "days": 127,
+  "once_date": "",
+  "wake": false,
+  "start_on_app_start": false,
+  "stop_enabled": false,
+  "stop_time": "07:00",
+  "when_done": 0,
+  "running": false
+ }
+]

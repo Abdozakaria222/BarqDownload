@@ -1,0 +1,31 @@
+
+browsers: chrome@159.0.8154.112 D:\a\_temp\cft\chrome\win64-159.0.8154.112\chrome-win64\chrome.exe
+
+chrome: D:\a\_temp\cft\chrome\win64-159.0.8154.112\chrome-win64\chrome.exe 159.0.8154.112
+ping: {"app": "Barq Download", "version": "1.0.19"}
+native host key: D:\a\_temp\exttest\native\chrome.json
+program folder:
+
+Name           Length
+----           ------
+test-file.zip 3000000
+
+
+Chrome downloads:
+
+Chrome downloads 10 s later:
+
+extension in the profile: True
+native host used: {
+ "Chromium": 1798468539.7233365
+}
+
+program log:
+chrome log:
+
+[4492:4396:1228/143538.850:ERROR:ui\gl\direct_composition_support.cc:252] GetGpuDriverOverlayInfo: Failed to retrieve video device
+[4492:4396:1228/143539.314:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:275] SharedImageManager::ProduceSkia: Trying to produce a Skia representation from an incompatible backing: CompoundImageBacking
+[4492:4396:1228/143539.314:ERROR:gpu\command_buffer\service\raster_decoder.cc:1900] [.RendererRasterWorker-0x5a6c003acf00]GL ERROR :GL_INVALID_VALUE : CopySharedImage: unknown mailbox
+
+
+taken by Barq Download: True

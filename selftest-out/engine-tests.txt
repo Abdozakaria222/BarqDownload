@@ -1,0 +1,59 @@
+===== test_engine.py
+PASS segmented 8 conns  (err=None ms=628 segs=8)
+PASS segmented sha
+PASS resumable detected
+PASS 8 conns faster than 1 (<4.5s)  (628ms)
+PASS stop works  (dl=10027008)
+PASS resume finished  (None)
+PASS resume sha
+PASS dynamic split  (segs=6)
+PASS counter == size  (20000000)
+PASS no-range  (None)
+PASS chunked unknown size  (None size=3000000)
+PASS limiter 1MB/s  (2861ms)
+PASS redirect  (None http://127.0.0.1:55907/files/small.bin)
+PASS disposition utf8  ('ملف تجربة.bin')
+PASS last-modified  (1445412480.0)
+PASS 404  (HttpError('HTTP 404 Not Found'))
+PASS batch
+PASS letters
+PASS name from url
+PASS gdrive
+PASS ef2
+PASS magnet
+PASS category
+PASS hms
+PASS connections change at once  (up=6 segs=6 err=None)
+PASS pieces of 1 MB  (requests=21 err=None)
+PASS extra headers  ({'Host': '127.0.0.1:55907', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'Accept': '*/*', 'Accept-Encoding': 'identity', 'Accept-Language': 'ar,en;q=0.8', 'Connection': 'close', 'X-Barq-Test': 'yes', 'Sec-Fetch-Mode': 'navigate'})
+PASS speed meter  (speed=1000000 eta=90)
+PASS time left stays  (eta=94)
+ALL PASSED
+===== test_manager.py
+PASS category from name  ( C:\Users\RUNNER~1\AppData\Local\Temp\barqdata\dl)
+PASS done  (done None)
+PASS file sha  (C:\Users\RUNNER~1\AppData\Local\Temp\barqdata\dl\big.bin)
+PASS no part left
+PASS named done  (done None)
+PASS content-disposition name  (ملف تجربة.bin)
+PASS duplicate name numbered  (big (2).bin)
+PASS queued status
+PASS one at a time  ([('started', 4), ('finished', 4), ('started', 5), ('finished', 5), ('started', 6), ('finished', 6)])
+PASS queue finished
+PASS queue_done event
+PASS stopped -> paused  (paused)
+PASS part kept  (C:\Users\RUNNER~1\AppData\Local\Temp\barqdata\dl\stopme.bin.part)
+PASS resumed done
+PASS checksum error  (The downloaded file is damaged: its checksum is not the one it should have. Click Redownload.)
+PASS checksum ok
+PASS 404 friendly  (The file is not on the server (HTTP 404): the link may have expired or the file was removed. Use Refresh download address with a new link from its web page.)
+PASS html page error  (This address opens a web page, not a file. The link may have expired or need a login.)
+PASS move done file
+PASS second waits  (queued)
+PASS both finish  (('done', 'done'))
+PASS removed + file deleted
+PASS global limiter ~1MB/s  (2.9s)
+PASS saved list  (13 vs 13)
+PASS next start  (1798509600.0)
+ALL PASSED
+ALL TESTS PASSED

@@ -1,0 +1,9 @@
+{
+ "name": "com.barq.download",
+ "description": "Barq Download helper",
+ "path": "D:\\a\\BarqDownload\\BarqDownload\\windows\\dist\\BarqDownload\\BarqDownload.exe",
+ "type": "stdio",
+ "allowed_extensions": [
+  "barq-download@abdozakaria222.github.io"
+ ]
+}

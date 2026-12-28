@@ -1,0 +1,540 @@
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Parsing [Setup] section, line 34
+Parsing [Setup] section, line 35
+Parsing [Setup] section, line 36
+Parsing [Setup] section, line 37
+Parsing [Setup] section, line 38
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 42
+   Reading file: D:\a\BarqDownload\BarqDownload\windows\installer\Arabic.isl
+Parsing [Languages] section, line 43
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\French.isl
+Parsing [Languages] section, line 44
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Spanish.isl
+Parsing [Languages] section, line 45
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\German.isl
+Parsing [Languages] section, line 46
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\BrazilianPortuguese.isl
+Parsing [Languages] section, line 47
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+Parsing [Languages] section, line 48
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Russian.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 41
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 42
+   Reading file: D:\a\BarqDownload\BarqDownload\windows\installer\Arabic.isl
+Parsing [Languages] section, line 43
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\French.isl
+Parsing [Languages] section, line 44
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Spanish.isl
+Parsing [Languages] section, line 45
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\German.isl
+Parsing [Languages] section, line 46
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\BrazilianPortuguese.isl
+Parsing [Languages] section, line 47
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+Parsing [Languages] section, line 48
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Russian.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 77
+Parsing [Tasks] section, line 78
+Parsing [Tasks] section, line 79
+Parsing [Icons] section, line 90
+Parsing [Icons] section, line 91
+Parsing [Registry] section, line 94
+Parsing [Registry] section, line 95
+Parsing [Registry] section, line 96
+Parsing [InstallDelete] section, line 87
+Parsing [Run] section, line 99
+Parsing [Run] section, line 100
+Parsing [Run] section, line 101
+Parsing [UninstallRun] section, line 104
+Parsing [Files] section, line 82
+Parsing [Files] section, line 83
+Parsing [Files] section, line 84
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Using separate process for LZMA compression (islzma64.exe)
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\BarqDownload.exe
+   Verification successful
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension\icons\48.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\extension-firefox\icons\48.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\deno.exe
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\ffmpeg.exe
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\qjs.exe
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\current.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\yt-dlp.exe
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-console-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-datetime-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-debug-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-errorhandling-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-fibers-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-fibers-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-file-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-file-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-file-l2-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-handle-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-heap-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-interlocked-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-kernel32-legacy-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-libraryloader-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-localization-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-memory-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-namedpipe-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-processenvironment-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-processthreads-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-processthreads-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-profile-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-rtlsupport-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-string-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-synch-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-synch-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-sysinfo-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-sysinfo-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-timezone-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-core-util-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-conio-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-convert-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-environment-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-filesystem-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-heap-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-locale-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-math-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-process-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-runtime-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-stdio-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-string-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-time-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\api-ms-win-crt-utility-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\base_library.zip
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\libcrypto-3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\libffi-8.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\libssl-3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\pyexpat.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\python3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\python314.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\select.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\sqlite3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\THIRD_PARTY_LICENSES.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\ucrtbase.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\unicodedata.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\VCRUNTIME140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\VCRUNTIME140_1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_asyncio.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_brotli.cp314-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_bz2.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_cffi_backend.cp314-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_ctypes.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_decimal.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_elementtree.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_hashlib.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_lzma.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_multiprocessing.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_overlapped.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_queue.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_socket.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_sqlite3.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_ssl.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_uuid.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_wmi.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\_zstd.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\certifi\cacert.pem
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\certifi\py.typed
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\charset_normalizer\cd.cp314-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\charset_normalizer\md.cp314-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_ARC4.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_chacha20.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_pkcs1_decode.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_aes.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_aesni.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_arc2.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_blowfish.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_cast.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_cbc.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_cfb.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_ctr.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_des.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_des3.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_ecb.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_eksblowfish.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_ocb.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_raw_ofb.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Cipher\_Salsa20.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_BLAKE2b.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_BLAKE2s.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_ghash_clmul.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_ghash_portable.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_keccak.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_MD2.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_MD4.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_MD5.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_poly1305.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_RIPEMD160.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_SHA1.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_SHA224.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_SHA256.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_SHA384.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Hash\_SHA512.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Math\_modexp.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Protocol\_scrypt.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\PublicKey\_curve25519.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\PublicKey\_curve448.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\PublicKey\_ec_ws.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\PublicKey\_ed25519.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\PublicKey\_ed448.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Util\_cpuid_c.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\Cryptodome\Util\_strxor.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi\_wrapper.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\DELVEWHEEL
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\entry_points.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\INSTALLER
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\METADATA
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\RECORD
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\REQUESTED
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\top_level.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\WHEEL
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi-0.17.0.dist-info\licenses\LICENSE
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\curl_cffi.libs\libcurl-impersonate-ae864b926b0a86bfa3b18a664407a1ab.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets\speedups.cp314-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\entry_points.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\INSTALLER
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\METADATA
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\RECORD
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\REQUESTED
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\top_level.txt
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\WHEEL
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\websockets-17.4.dist-info\licenses\LICENSE
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\yt_dlp_ejs\yt\solver\core.min.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\tools\yt-dlp\_internal\yt_dlp_ejs\yt\solver\lib.min.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-console-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-datetime-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-debug-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-errorhandling-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-fibers-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-fibers-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-file-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-file-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-file-l2-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-handle-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-heap-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-interlocked-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-kernel32-legacy-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-libraryloader-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-localization-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-memory-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-namedpipe-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-processenvironment-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-processthreads-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-processthreads-l1-1-1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-profile-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-rtlsupport-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-string-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-synch-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-synch-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-sysinfo-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-sysinfo-l1-2-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-timezone-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-core-util-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-conio-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-convert-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-environment-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-filesystem-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-heap-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-locale-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-math-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-process-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-runtime-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-stdio-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-string-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-time-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\api-ms-win-crt-utility-l1-1-0.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\base_library.zip
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libcrypto-3-x64.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libcrypto-3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libffi-8.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libssl-3-x64.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libssl-3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\python3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\python312.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\select.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\ucrtbase.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\unicodedata.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\VCRUNTIME140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\VCRUNTIME140_1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\winsound.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_bz2.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_ctypes.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_decimal.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_hashlib.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_lzma.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_queue.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_socket.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\_ssl.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension\icons\48.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\extension-firefox\icons\48.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\libtorrent\__init__.cp312-win_amd64.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\MSVCP140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\MSVCP140_1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\MSVCP140_2.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\pyside6.abi3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\Qt6Core.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\Qt6Gui.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\Qt6Network.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\Qt6Svg.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\Qt6Widgets.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\QtCore.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\QtGui.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\QtNetwork.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\QtWidgets.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\VCRUNTIME140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\VCRUNTIME140_1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\generic\qtuiotouchplugin.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\iconengines\qsvgicon.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qgif.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qicns.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qico.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qjpeg.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qsvg.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qtga.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qtiff.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qwbmp.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\imageformats\qwebp.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\networkinformation\qnetworklistmanager.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\platforms\qdirect2d.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\platforms\qminimal.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\platforms\qoffscreen.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\platforms\qwindows.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\styles\qmodernwindowsstyle.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\tls\qcertonlybackend.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\tls\qopensslbackend.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\plugins\tls\qschannelbackend.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ar.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_bg.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ca.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_cs.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_da.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_de.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_en.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_es.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_fa.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_fi.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_fr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_gd.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_he.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_hr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_hu.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_it.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ja.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ka.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_kk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ko.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_lg.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_lv.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_nl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_nn.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_pl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_pt_BR.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_ru.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_sk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_sv.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_tr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_uk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_zh_CN.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qtbase_zh_TW.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ar.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_bg.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ca.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_cs.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_da.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_de.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_en.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_es.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_fa.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_fi.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_fr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_gd.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_gl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_he.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ar.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_bg.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ca.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_cs.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_da.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_de.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_en.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_es.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_fr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_gl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_hr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_hu.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_it.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ja.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ka.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_kk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ko.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_nl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_nn.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_pl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_pt_BR.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_ru.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_sk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_sl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_sv.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_tr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_uk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_zh_CN.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_help_zh_TW.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_hr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_hu.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_it.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ja.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ka.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_kk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ko.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_lg.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_lt.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_lv.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_nl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_nn.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_pl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_pt_BR.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_pt_PT.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_ru.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_sk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_sl.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_sv.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_tr.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_uk.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_zh_CN.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\PySide6\translations\qt_zh_TW.qm
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\shiboken6\MSVCP140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\shiboken6\Shiboken.pyd
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\shiboken6\shiboken6.abi3.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\shiboken6\VCRUNTIME140.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\dist\BarqDownload\_internal\shiboken6\VCRUNTIME140_1.dll
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\build\extension\icons\48.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\background.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\content.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\manifest.json
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\options.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\options.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\popup.html
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\popup.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\ytpage.js
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\icons\128.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\icons\16.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\icons\32.png
+   Compressing: D:\a\BarqDownload\BarqDownload\windows\installer\..\extension-firefox\icons\48.png
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (134.610 sec). Resulting Setup program filename is:
+D:\a\BarqDownload\BarqDownload\windows\dist\BarqDownload-Setup.exe
