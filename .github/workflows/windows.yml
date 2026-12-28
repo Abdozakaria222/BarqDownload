@@ -73,23 +73,41 @@ jobs:
         continue-on-error: true
         run: |
           $data = "$env:RUNNER_TEMP\exttest"; New-Item -ItemType Directory -Force -Path "$data\data", "$data\dl", "$data\www", "$data\chrome" | Out-Null
+          $log = "selftest-out/extension-test.txt"; "" | Set-Content $log
           $bytes = New-Object byte[] 3000000; (New-Object Random 7).NextBytes($bytes); [IO.File]::WriteAllBytes("$data\www\test-file.zip", $bytes)
           @{ show_info_for_browser = $false; show_tips = $false; main_dir = "$data\dl"; sort_by_category = $false; run_at_startup = $false; show_progress = 2 } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM "$data\data\settings.json"
+          # Chrome for Testing still takes --load-extension (the usual Chrome no longer does)
+          $chrome = $null
+          try {
+            $o = npx --yes @puppeteer/browsers install chrome@stable --path "$env:RUNNER_TEMP\cft" 2>&1 | Out-String
+            "browsers: $o" | Add-Content $log
+            $m = [regex]::Match($o, '(?m)^chrome@\S+\s+(.+chrome\.exe)\s*$'); if ($m.Success) { $chrome = $m.Groups[1].Value.Trim() }
+          } catch { "browsers: $_" | Add-Content $log }
+          if (-not $chrome -or -not (Test-Path $chrome)) { $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe" }
+          "chrome: $chrome $((Get-Item $chrome).VersionInfo.ProductVersion)" | Add-Content $log
           $web = Start-Process -FilePath python -ArgumentList '-m', 'http.server', '18777', '--bind', '127.0.0.1', '--directory', "$data\www" -PassThru -WindowStyle Hidden
           $env:BARQ_DATA = "$data\data"
           $app = Start-Process -FilePath dist/BarqDownload/BarqDownload.exe -ArgumentList '--background' -PassThru
           Start-Sleep 8
-          $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          $port = (Get-Content "$data\data\api.port" -ErrorAction SilentlyContinue | Out-String).Trim()
+          try { "ping: " + (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$port/ping" -TimeoutSec 10).Content | Add-Content $log } catch { "ping ($port): $_" | Add-Content $log }
+          "native host key: " + (Get-ItemProperty "HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.barq.download" -ErrorAction SilentlyContinue).'(default)' | Add-Content $log
           $ext = (Resolve-Path build/extension).Path
-          $c = Start-Process -FilePath $chrome -ArgumentList "--user-data-dir=$data\chrome", '--no-first-run', '--no-default-browser-check', '--disable-features=DisableLoadExtensionCommandLineSwitch', "--load-extension=$ext", 'about:blank' -PassThru
-          Start-Sleep 12
+          $args1 = @("--user-data-dir=$data\chrome", '--no-first-run', '--no-default-browser-check', '--enable-logging', '--v=0', '--disable-features=DisableLoadExtensionCommandLineSwitch', "--load-extension=$ext", 'about:blank')
+          $c = Start-Process -FilePath $chrome -ArgumentList $args1 -PassThru
+          Start-Sleep 15
           Start-Process -FilePath $chrome -ArgumentList "--user-data-dir=$data\chrome", 'http://127.0.0.1:18777/test-file.zip'
           $ok = $false
           for ($i = 0; $i -lt 60; $i++) { if (Test-Path "$data\dl\test-file.zip") { if ((Get-Item "$data\dl\test-file.zip").Length -eq 3000000) { $ok = $true; break } }; Start-Sleep 1 }
-          Get-ChildItem "$data\dl" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Tee-Object -FilePath selftest-out/extension-test.txt
-          Get-ChildItem "$data\chrome\Default\Downloads" -ErrorAction SilentlyContinue | Out-String | Add-Content selftest-out/extension-test.txt
-          Get-Content "$data\data\log.txt" -ErrorAction SilentlyContinue | Add-Content selftest-out/extension-test.txt
-          "taken by Barq Download: $ok" | Tee-Object -Append -FilePath selftest-out/extension-test.txt
+          "program folder:" | Add-Content $log; Get-ChildItem "$data\dl" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Add-Content $log
+          "Chrome downloads:" | Add-Content $log; Get-ChildItem "$env:USERPROFILE\Downloads" -ErrorAction SilentlyContinue | Format-Table Name, Length | Out-String | Add-Content $log
+          $pref = Get-Content "$data\chrome\Default\Secure Preferences", "$data\chrome\Default\Preferences" -Raw -ErrorAction SilentlyContinue | Out-String
+          "extension in the profile: " + $pref.Contains('fnjfdcdebjbcmcibjempegelfiaoaian') | Add-Content $log
+          "native host used: " + (Get-Content "$data\data\native_seen.json" -ErrorAction SilentlyContinue | Out-String) | Add-Content $log
+          "program log:" | Add-Content $log; Get-Content "$data\data\log.txt" -ErrorAction SilentlyContinue | Add-Content $log
+          "chrome log:" | Add-Content $log; Get-Content "$data\chrome\chrome_debug.log" -ErrorAction SilentlyContinue | Select-String -Pattern 'extension|native|messaging|fnjfdcdebjbcmcibjempegelfiaoaian|ERROR' | Select-Object -Last 40 | Out-String | Add-Content $log
+          "taken by Barq Download: $ok" | Add-Content $log
+          Get-Content $log
           Stop-Process -Id $c.Id -Force -ErrorAction SilentlyContinue; Get-Process chrome -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue; Stop-Process -Id $web.Id -Force -ErrorAction SilentlyContinue
           Remove-Item Env:BARQ_DATA
