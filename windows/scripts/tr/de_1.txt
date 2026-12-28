@@ -1,0 +1,184 @@
+0	Verbinde…
+1	Diese Adresse öffnet eine Webseite, keine Datei. Der Link ist vielleicht abgelaufen oder braucht eine Anmeldung.
+2	Teile werden zusammengefügt…
+3	Datei wird geprüft
+4	Datei wird in ihren Ordner verschoben
+5	Der Server hatte Probleme und kann diese Datei nicht fortsetzen, darum beginnt sie von vorn.
+6	Der Server antwortete mit einem Fehler (HTTP {}).
+7	Das Laufwerk des Download-Ordners ist durch BitLocker gesperrt. Entsperren Sie es in Windows oder wählen Sie einen anderen Ordner (Rechtsklick auf den Download > Eigenschaften).
+8	Die sichere Verbindung zum Server konnte nicht geprüft werden: {}
+9	Keine Internetverbindung - es geht von selbst weiter, wenn sie zurück ist…
+10	Der Server antwortet nicht mehr (Zeitüberschreitung). Klicken Sie auf Fortsetzen, um es erneut zu versuchen.
+11	Die heruntergeladenen Daten sind weg: ihre temporäre Datei wurde während des Downloads gelöscht (ein Virenscanner oder ein Reinigungsprogramm?). Klicken Sie auf Neu herunterladen; passiert es wieder, erlauben Sie den Download-Ordner im Virenscanner.
+12	Ordner {} konnte nicht erstellt werden: {}
+13	Die Datei konnte nicht verschoben werden:\n\n{}
+14	Die heruntergeladene Datei ist beschädigt: ihre Prüfsumme stimmt nicht. Klicken Sie auf Neu herunterladen.
+15	Die Datei ist nicht auf dem Server (HTTP {}): der Link ist vielleicht abgelaufen oder die Datei wurde entfernt. Nutzen Sie „Download-Adresse erneuern“ mit einem neuen Link von ihrer Seite.
+16	Der Server verlangt eine Anmeldung (HTTP {}): nutzen Sie „Autorisierung verwenden“ in den Eigenschaften oder Optionen > Website-Anmeldungen.
+17	Der Server hat Barq Download abgelehnt (HTTP 403, er lässt nur den Browser herein). Öffnen Sie die Seite im Browser und klicken Sie den Link erneut, damit er mit der Anmeldung der Website kommt.
+18	Der Server lehnt gerade ab (zu viele Anfragen, HTTP 429). Versuchen Sie es in ein paar Minuten erneut.
+19	Der Server kann den Rest dieser Datei nicht liefern (HTTP 416). Klicken Sie auf Neu herunterladen.
+20	Nicht genug freier Platz auf dem Laufwerk {}: die Datei braucht noch {}, frei sind nur {}. Wählen Sie einen Ordner auf einem anderen Laufwerk (Rechtsklick auf den Download > Verschieben / Umbenennen) oder schaffen Sie Platz, und klicken Sie dann auf Fortsetzen.
+21	Daten werden empfangen…
+22	Wartet
+23	Fertig
+24	Die Datei hat sich auf dem Server seit Beginn des Downloads geändert, darum würden ihre Teile nicht zusammenpassen. Klicken Sie auf Neu herunterladen.
+25	Der Download hat vor dem Ende aufgehört. Klicken Sie auf Fortsetzen, um weiterzumachen.
+26	Das ist weder ein Magnet-Link noch eine .torrent-Datei
+27	Diese .torrent-Datei kann nicht gelesen werden: {}
+28	Dieser Torrent läuft schon (vielleicht teilt er noch seine Dateien). Warten Sie etwas oder beenden Sie Barq Download und öffnen Sie es erneut.
+29	Dateiliste wird geholt…
+30	Dieser Torrent hat Dateinamen, die aus seinem Ordner hinausführen; er wurde gestoppt, um Ihre anderen Dateien zu schützen.
+31	An andere gesendet: {} (Verhältnis {})
+32	Suche nach Leuten, die diesen Torrent teilen…
+33	Download von {} Leuten ({} davon haben die ganze Datei)
+34	Niemand teilt diesen Torrent gerade. Die Suche geht weiter und er startet von selbst, sobald ihn jemand teilt. Bleibt es so, hat der Torrent keine Teilenden mehr, oder Ihr Internetanbieter oder Ihre Firewall blockiert Torrents.
+35	Verbunden mit Leuten, die noch nichts senden (sie haben die fehlenden Teile nicht oder sind beschäftigt). Barq Download sucht weiter nach anderen, die die Datei haben.
+36	Keine Verbindung zum FTP-Server möglich: {}
+37	Der FTP-Server hat Benutzername oder Passwort nicht angenommen - nutzen Sie „Autorisierung verwenden“ oder Optionen > Website-Anmeldungen.
+38	Der FTP-Server bietet keine sichere Verbindung (ftps).
+39	Beste Qualität (MP4)
+42	1080p Full HD
+43	720p HD
+44	480p SD
+45	360p SD
+46	Nur Audio (M4A)
+47	Audio MP3
+48	Bild und Ton werden zusammengefügt
+50	MP3-Datei wird erstellt
+51	M4A-Datei wird erstellt
+52	MP4-Datei wird erstellt
+53	Teil wird ausgeschnitten
+54	Mit Barq Download herunterladen
+55	Alle Links mit Barq Download herunterladen
+56	Dieses Video herunterladen
+57	Einen Teil davon herunterladen…
+58	Ganzes Video
+59	Ein Teil davon
+60	Video wird angesehen… (einige Sekunden)
+61	Unter dieser Adresse wurde kein Video gefunden.
+62	Schließen
+63	Herunterladen
+64	Barq Download läuft nicht: der Browser lädt selbst herunter.
+65	Verbunden
+66	Pausiert
+67	Add-in pausieren
+68	Add-in einschalten
+69	Barq Download öffnen
+70	Einstellungen
+71	Größe der Video-Schaltfläche
+72	Schaltfläche im Vollbild ausblenden
+73	Aussehen der Schaltfläche
+74	Auf dieser Website ausblenden
+75	Videostream (HLS)
+76	Dieses Video wird von seiner Website geschützt (DRM): kein Download-Programm kann es speichern. Es kann nur auf der Website angesehen werden.
+77	Nicht mit Barq Download verbunden
+78	Verbinden
+79	Die Playlist herunterladen
+80	Barq Download wiederherstellen
+81	Neuen Download hinzufügen…
+82	Alle Downloads fortsetzen
+83	Alle Downloads stoppen
+84	Geschwindigkeitsbegrenzer
+85	Zeitplaner…
+86	Optionen…
+87	Über
+88	Beenden
+89	Alle {} fertig
+90	{} fertig, {} konnten nicht heruntergeladen werden
+91	Tastenkürzel
+92	Neuigkeiten
+93	Neue Warteschlange
+94	Name der Warteschlange
+95	„{}“ noch einmal von vorn herunterladen?
+96	Diese {} Dateien noch einmal von vorn herunterladen?
+97	Die heruntergeladenen Dateien auch von der Festplatte löschen (Vorsicht)
+98	Diese Frage nicht mehr anzeigen
+99	Alle fertigen Downloads aus der Liste entfernen?\n(Die Dateien bleiben auf der Festplatte.)
+100	Exportieren
+101	Importieren
+102	Verbindung zwischen den Browsern und Barq Download:
+103	Das Programm antwortet dem Add-in
+104	Der Browser-Helfer ist vorhanden
+105	Barq Download ist geöffnet, antwortet aber nicht. Schließen und neu starten?
+106	Ja
+107	Nein
+108	Barq Download startet jetzt neu, um seine Fenster in der Richtung der neuen Sprache zu zeigen. Die Downloads gehen nach dem Öffnen weiter.\n\nJetzt neu starten?
+109	Diese Kategorie gehört zu Barq Download und kann nicht gelöscht werden (ihre Dateitypen können Sie in Eigenschaften ändern).
+110	Die Kategorie „{}“ löschen?\nIhre Dateien bleiben, wo sie sind, und kommen in die Kategorie ihres Dateityps.
+111	Die Hauptwarteschlange kann nicht gelöscht werden.
+112	Die Warteschlange „{}“ löschen?\nIhre Dateien kommen in die Hauptwarteschlange.
+113	Nur Videos und Tondateien können während des Downloads abgespielt werden.
+114	Noch nichts abzuspielen: warten Sie, bis ein Teil der Datei heruntergeladen ist, und versuchen Sie es erneut.
+115	Diese {} Downloads aus der Download-Liste entfernen?\n\nNur die Listeneinträge werden entfernt: die heruntergeladenen Dateien bleiben auf Ihrem Computer.\n(Teile unfertiger Downloads werden aufgeräumt.)
+116	SHA-256 von {}:\n\n{}\n\n(in die Zwischenablage kopiert)
+117	{} Download(s) wurden zur Hauptwarteschlange hinzugefügt.\nStarten Sie sie mit Warteschlange starten oder einzeln mit Fortsetzen.
+118	In dieser Datei wurden keine Download-Adressen gefunden.
+119	Alles funktioniert.
+120	Version {} wird heruntergeladen…
+121	Eine neue Version wird vorbereitet. Sie wird von selbst installiert, wenn sie fertig ist.
+122	Barq Download {}\n\nDer Video-Downloader (yt-dlp) ist aktuell.\n\n{}
+123	Die Datei konnte nicht gelesen werden: {}
+124	Dieses Video kommt in vielen kleinen Stücken, die am Ende zusammengefügt werden: es kann abgespielt werden, wenn der Download fertig ist.
+125	Der Player konnte nicht geöffnet werden: {}
+126	„{}“ aus der Download-Liste entfernen?\n\nNur der Listeneintrag wird entfernt: die Datei bleibt auf Ihrem Computer.
+127	Den unfertigen Download „{}“ löschen?\nDie teilweise heruntergeladenen Daten werden entfernt.
+128	Downloads löschen
+129	Download löschen
+130	Die Liste konnte nicht gespeichert werden: {}
+131	Sein üblicher Port ist von einem anderen Programm oder von Windows belegt: das Add-in nutzt den eigenen Port des Programms (nichts zu tun).
+132	{} kennt den Helfer
+133	Ein Add-in hat in den letzten 15 Minuten mit dem Programm gesprochen
+134	Kein Add-in hat sich zuletzt gemeldet: öffnen Sie den Browser, prüfen Sie, dass das Barq-Download-Add-in eingeschaltet ist (Erweiterungsseite), klicken Sie dann einen Download-Link und testen Sie erneut.
+135	Version {} wird installiert…
+136	Barq Download schließt sich jetzt und öffnet sich wieder, wenn es installiert ist.
+137	Das Update konnte nicht gestartet werden:\n\n{}
+138	yt-dlp konnte nicht aktualisiert werden:\n\n{}
+139	Barq Download wurde von selbst auf Version {} aktualisiert.
+140	Download-Fortschritt anzeigen
+141	Download-Manager
+142	Konnte nicht nach Updates suchen
+143	Barq Download ist aktuell
+144	Version {} ist die neueste Version.
+145	Version {} ist verfügbar
+146	Diese Kopie wurde nicht mit dem Setup installiert und kann sich daher nicht selbst aktualisieren.
+147	Das Update konnte nicht geholt werden
+148	...über den Browser-Helfer
+149	Das Download-Limit von {} MB alle {} Stunden wurde erreicht, darum wurden die Downloads gestoppt.\nSie gehen von selbst weiter, wenn das Limit es wieder erlaubt (Optionen > Verbindung).
+150	Einige Sprachen wurden vorerst abgelehnt (zu viele Anfragen): {}. Versuchen Sie sie in ein paar Minuten erneut.
+151	Ein Browser-Add-in möchte sich mit Barq Download verbinden (um ihm die Downloads und Videos des Browsers zu schicken).\n\nSagen Sie nur Ja, wenn Sie das Barq-Download-Add-in gerade in Ihrem Browser installiert oder aktualisiert haben.
+152	Einen Browser verbinden?
+153	OK
+154	Durchsuchen…
+155	Wählen Sie einen Download-Ordner (Speichern unter)
+156	Hell
+157	Dunkel
+158	Ozeanblau
+159	Mitternachtslila
+160	Waldgrün
+161	Schwarz
+162	Sonnenuntergang
+163	Türkisnacht
+164	Rosé
+165	Polarlicht-Glas
+166	Sanfter Ton
+167	Cyber-Neon
+168	Schalten Sie Optionen > Allgemein > Zwischenablage überwachen ein: wenn Sie irgendwo einen Download-Link kopieren, bietet Barq Download an, ihn herunterzuladen.
+169	Ein Download nutzt mehrere Verbindungen gleichzeitig. Einem Server, der mit vielen langsam wird, können Sie in Optionen > Verbindung > Ausnahmen weniger geben.
+170	Mit dem Zeitplaner kann eine Warteschlange nachts starten und der Computer sich ausschalten, wenn sie fertig ist.
+171	Downloads > Wenn alle Downloads fertig sind kann den Computer nach der letzten Datei herunterfahren, in den Energiesparmodus oder Ruhezustand versetzen.
+172	Schalten Sie den Geschwindigkeitsbegrenzer in der Symbolleiste ein, damit das Internet beim Herunterladen für anderes nutzbar bleibt.
+173	Rechtsklick auf eine Kategorie in der Seitenleiste > Eigenschaften, um ihre Dateitypen und ihren Speicherordner zu ändern.
+174	Weitere Spalten wie Hinzugefügt am, Speichern unter und Referrer zeigt Ansicht > Spalten.
+175	Aufgaben > Site-Grabber starten sammelt die Bilder, Videos oder Archive einer ganzen Website.
+176	Halten Sie im Browser Alt gedrückt, während Sie einen Link klicken, damit der Browser ihn selbst herunterlädt.
+177	Rechtsklick auf ein Video oder ein Lied > Während des Downloads abspielen, um schon vor dem Ende zu schauen oder zu hören.
+178	Die erste Version von Barq Download für Windows.
+179	Downloads in Teilen mit vielen Verbindungen, Fortsetzen, Warteschlangen, Zeitplaner und Geschwindigkeitsbegrenzer.
+180	Site-Grabber, Playlists, Teile von Videos, MP3-Dateien und Untertitel (mit yt-dlp und FFmpeg).
+181	Torrents: Magnet-Links und .torrent-Dateien, Auswahl der Dateien, Teilen nach dem Download.
+182	Die Browser-Erweiterung für Chrome, Edge, Brave, Opera, Vivaldi und Firefox.
+183	8 Sprachen und 13 Designs.
+185	einen Download hinzufügen (eine kopierte Adresse)
+187	mehrere Adressen hinzufügen
+189	den Download öffnen (sein Fenster oder die Datei)

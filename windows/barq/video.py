@@ -91,9 +91,12 @@ def _run_json(args, timeout=180):
     if r.returncode != 0 and not out.strip():
         raise VideoError(friendly_error(err))
     try:
-        return json.loads(out.strip().splitlines()[-1] if out.strip() else "{}")
+        data = json.loads(out.strip().splitlines()[-1] if out.strip() else "{}")
     except ValueError:
         raise VideoError(friendly_error(err or out))
+    if not isinstance(data, dict) or not data:
+        raise VideoError(friendly_error(err) if err.strip() else "No video was found at this address.")
+    return data
 
 
 def get_info(s, url, cookie_file=None, cookies=None, referer=None, user_agent=None):

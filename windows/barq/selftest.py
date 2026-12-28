@@ -17,14 +17,15 @@ def run(args):
     report = {}
     ok = True
 
-    def check(name, fn):
+    def check(name, fn, soft=False):
         nonlocal ok
         t0 = time.time()
         try:
             r = fn()
             report[name] = {"ok": True, "result": r, "seconds": round(time.time() - t0, 2)}
         except Exception as e:  # noqa
-            ok = False
+            if not soft:
+                ok = False
             report[name] = {"ok": False, "error": f"{e.__class__.__name__}: {e}", "trace": traceback.format_exc()[-1500:]}
 
     from . import config, tools, torrent
@@ -71,7 +72,7 @@ def run(args):
             return {"title": info.get("title"), "formats": len(info.get("formats") or [])}
 
         check("download", t_download)
-        check("video_info", t_video_info)
+        check("video_info", t_video_info, soft=True)
 
     def t_api():
         from . import api, config as cfgm

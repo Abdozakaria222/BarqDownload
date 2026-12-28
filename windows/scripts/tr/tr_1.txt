@@ -1,0 +1,184 @@
+0	Bağlanıyor…
+1	Bu adres bir dosya değil, bir web sayfası açıyor. Bağlantının süresi dolmuş ya da giriş gerekiyor olabilir.
+2	Parçalar birleştiriliyor…
+3	Dosya denetleniyor
+4	Dosya klasörüne taşınıyor
+5	Sunucu sorun yaşadı ve bu dosyaya devam edemiyor, bu yüzden indirme baştan başlıyor.
+6	Sunucu bir hatayla yanıt verdi (HTTP {}).
+7	İndirme klasörünün sürücüsü BitLocker ile kilitli. Kilidi Windows'ta açın ya da başka bir klasör seçin (indirmeye sağ tıklayın > Özellikler).
+8	Sunucuyla güvenli bağlantı doğrulanamadı: {}
+9	İnternet bağlantısı yok - geri geldiğinde kendiliğinden devam eder…
+10	Sunucu yanıt vermeyi bıraktı (zaman aşımı). Yeniden denemek için Devam et'e tıklayın.
+11	İndirilen veriler kayboldu: geçici dosyası indirme sırasında silindi (bir antivirüs ya da temizlik programı mı?). Yeniden indir'e tıklayın; tekrar olursa indirme klasörüne antivirüste izin verin.
+12	{} klasörü oluşturulamadı: {}
+13	Dosya taşınamadı:\n\n{}
+14	İndirilen dosya bozuk: sağlama toplamı olması gereken değil. Yeniden indir'e tıklayın.
+15	Dosya sunucuda yok (HTTP {}): bağlantının süresi dolmuş ya da dosya kaldırılmış olabilir. Sayfasından yeni bir bağlantıyla «İndirme adresini yenile»yi kullanın.
+16	Sunucu giriş istiyor (HTTP {}): Özellikler'de «Yetkilendirme kullan»ı ya da Seçenekler > Site girişleri'ni kullanın.
+17	Sunucu Barq Download'ı reddetti (HTTP 403, yalnızca tarayıcıyı içeri alıyor). Sayfayı tarayıcıda açın ve bağlantıya yeniden tıklayın; böylece sitenin girişiyle gelir.
+18	Sunucu şu an reddediyor (çok fazla istek, HTTP 429). Birkaç dakika sonra yeniden deneyin.
+19	Sunucu bu dosyanın kalanını veremiyor (HTTP 416). Yeniden indir'e tıklayın.
+20	{} diskinde yeterli boş alan yok: dosyanın {} daha alana ihtiyacı var, yalnızca {} boş. Başka bir diskte klasör seçin (indirmeye sağ tıklayın > Taşı / Yeniden adlandır) ya da yer açın, sonra Devam et'e tıklayın.
+21	Veri alınıyor…
+22	Bekliyor
+23	Bitti
+24	İndirme başladığından beri dosya sunucuda değişti, bu yüzden parçaları birbirine uymaz. Yeniden indir'e tıklayın.
+25	İndirme bitmeden durdu. Sürdürmek için Devam et'e tıklayın.
+26	Bu bir magnet bağlantısı ya da .torrent dosyası değil
+27	Bu .torrent dosyası okunamıyor: {}
+28	Bu torrent zaten çalışıyor (dosyalarını hâlâ paylaşıyor olabilir). Biraz bekleyin ya da Barq Download'dan çıkıp yeniden açın.
+29	Dosya listesi alınıyor…
+30	Bu torrentte klasörünün dışına çıkan dosya adları var, bu yüzden diğer dosyalarınızı korumak için durduruldu.
+31	Başkalarına gönderilen: {} (oran {})
+32	Bu torrenti paylaşan kişiler aranıyor…
+33	{} kişiden indiriliyor ({} kişide dosyanın tamamı var)
+34	Şu anda bu torrenti kimse paylaşmıyor. Aramaya devam eder ve biri paylaşır paylaşmaz kendiliğinden başlar. Böyle kalırsa torrentin paylaşanı kalmamıştır ya da internet sağlayıcınız veya güvenlik duvarınız torrentleri engelliyordur.
+35	Henüz bir şey göndermeyen kişilere bağlı (eksik parçalar onlarda yok ya da meşguller). Barq Download dosyaya sahip başkalarını aramaya devam ediyor.
+36	FTP sunucusuna bağlanılamadı: {}
+37	FTP sunucusu kullanıcı adını ya da parolayı kabul etmedi - «Yetkilendirme kullan»ı ya da Seçenekler > Site girişleri'ni kullanın.
+38	FTP sunucusu güvenli bağlantı (ftps) sunmuyor.
+39	En iyi kalite (MP4)
+42	1080p Full HD
+43	720p HD
+44	480p SD
+45	360p SD
+46	Yalnızca ses (M4A)
+47	Ses MP3
+48	Görüntü ve ses birleştiriliyor
+50	MP3 dosyası oluşturuluyor
+51	M4A dosyası oluşturuluyor
+52	MP4 dosyası oluşturuluyor
+53	Parça kesiliyor
+54	Barq Download ile indir
+55	Tüm bağlantıları Barq Download ile indir
+56	Bu videoyu indir
+57	Bir parçasını indir…
+58	Videonun tamamı
+59	Bir parçası
+60	Videoya bakılıyor… (birkaç saniye)
+61	Bu adreste video bulunamadı.
+62	Kapat
+63	İndir
+64	Barq Download çalışmıyor: tarayıcı kendisi indiriyor.
+65	Bağlı
+66	Duraklatıldı
+67	Eklentiyi duraklat
+68	Eklentiyi aç
+69	Barq Download'ı aç
+70	Ayarlar
+71	Video düğmesinin boyutu
+72	Tam ekranda düğmeyi gizle
+73	Düğmenin görünümü
+74	Bu sitede gizle
+75	Video akışı (HLS)
+76	Bu video sitesi tarafından korunuyor (DRM): hiçbir indirme programı onu kaydedemez. Yalnızca sitede izlenebilir.
+77	Barq Download'a bağlı değil
+78	Bağlan
+79	Oynatma listesini indir
+80	Barq Download'ı geri getir
+81	Yeni indirme ekle…
+82	Tüm indirmelere devam et
+83	Tüm indirmeleri durdur
+84	Hız sınırlayıcı
+85	Zamanlayıcı…
+86	Seçenekler…
+87	Hakkında
+88	Çıkış
+89	{} indirmenin tümü bitti
+90	{} bitti, {} indirilemedi
+91	Klavye kısayolları
+92	Yenilikler
+93	Yeni kuyruk
+94	Kuyruğun adı
+95	«{}» baştan yeniden indirilsin mi?
+96	Bu {} dosya baştan yeniden indirilsin mi?
+97	İndirilen dosyaları diskten de sil (dikkat)
+98	Bu soruyu bir daha gösterme
+99	Biten tüm indirmeler listeden kaldırılsın mı?\n(Dosyalar diskte kalır.)
+100	Dışa aktar
+101	İçe aktar
+102	Tarayıcılar ile Barq Download arasındaki bağlantı:
+103	Program eklentiye yanıt veriyor
+104	Tarayıcı yardımcısı yerinde
+105	Barq Download açık ama yanıt vermiyor. Kapatılıp yeniden başlatılsın mı?
+106	Evet
+107	Hayır
+108	Barq Download, pencerelerini yeni dilin yönünde göstermek için şimdi yeniden başlayacak. İndirmeler açıldıktan sonra devam eder.\n\nŞimdi yeniden başlatılsın mı?
+109	Bu kategori Barq Download ile gelir ve silinemez (dosya türlerini Özellikler'den değiştirebilirsiniz).
+110	«{}» kategorisi silinsin mi?\nDosyaları oldukları yerde kalır ve dosya türlerinin kategorisine geçer.
+111	Ana indirme kuyruğu silinemez.
+112	«{}» kuyruğu silinsin mi?\nDosyaları ana indirme kuyruğuna geçer.
+113	Yalnızca videolar ve ses dosyaları indirilirken oynatılabilir.
+114	Henüz oynatılacak bir şey yok: dosyanın bir kısmı inene kadar bekleyip yeniden deneyin.
+115	Bu {} indirme, indirme listesinden kaldırılsın mı?\n\nYalnızca liste kayıtları kaldırılır: indirilen dosyalar bilgisayarınızda kalır.\n(Bitmemiş indirmelerin parçaları temizlenir.)
+116	{} dosyasının SHA-256 değeri:\n\n{}\n\n(panoya kopyalandı)
+117	{} indirme ana indirme kuyruğuna eklendi.\nKuyruğu başlat ile ya da tek tek Devam et ile başlatın.
+118	Bu dosyada indirme adresi bulunamadı.
+119	Her şey çalışıyor.
+120	{} sürümü indiriliyor…
+121	Yeni bir sürüm hazırlanıyor. Hazır olduğunda kendiliğinden kurulur.
+122	Barq Download {}\n\nVideo indirici (yt-dlp) güncel.\n\n{}
+123	Dosya okunamadı: {}
+124	Bu video sonunda birleştirilen birçok küçük parça hâlinde geliyor: indirme bitince oynatılabilir.
+125	Oynatıcı açılamadı: {}
+126	«{}» indirme listesinden kaldırılsın mı?\n\nYalnızca liste kaydı kaldırılır: dosya bilgisayarınızda kalır.
+127	Bitmemiş «{}» indirmesi silinsin mi?\nKısmen indirilen veriler kaldırılacak.
+128	İndirmeleri sil
+129	İndirmeyi sil
+130	Liste kaydedilemedi: {}
+131	Her zamanki bağlantı noktasını başka bir program ya da Windows kullanıyor: eklenti programın kendi bağlantı noktasını kullanıyor (yapılacak bir şey yok).
+132	{} yardımcıyı tanıyor
+133	Son 15 dakikada bir eklenti programla konuştu
+134	Son zamanlarda hiçbir eklenti konuşmadı: tarayıcıyı açın, Barq Download eklentisinin açık olduğundan emin olun (Uzantılar sayfası), sonra bir indirme bağlantısına tıklayıp yeniden test edin.
+135	{} sürümü kuruluyor…
+136	Barq Download şimdi kapanıyor ve kurulunca yeniden açılacak.
+137	Güncelleme başlatılamadı:\n\n{}
+138	yt-dlp güncellenemedi:\n\n{}
+139	Barq Download kendiliğinden {} sürümüne güncellendi.
+140	İndirme ilerlemesini göster
+141	indirme yöneticisi
+142	Güncellemeler denetlenemedi
+143	Barq Download güncel
+144	{} sürümü en yeni sürüm.
+145	{} sürümü mevcut
+146	Bu kopya kurulumla yüklenmediği için kendini güncelleyemez.
+147	Güncelleme alınamadı
+148	...tarayıcı yardımcısı üzerinden
+149	Her {1} saatte {0} MB indirme sınırına ulaşıldı, bu yüzden indirmeler durduruldu.\nSınır yeniden izin verdiğinde kendiliğinden devam ederler (Seçenekler > Bağlantı).
+150	Bazı diller şimdilik reddedildi (çok fazla istek): {}. Birkaç dakika sonra yeniden deneyin.
+151	Bir tarayıcı eklentisi Barq Download'a bağlanmak istiyor (tarayıcının indirmelerini ve videolarını ona göndermek için).\n\nYalnızca tarayıcınıza Barq Download eklentisini yeni kurduysanız ya da güncellediyseniz evet deyin.
+152	Bir tarayıcı bağlansın mı?
+153	Tamam
+154	Gözat…
+155	Bir indirme klasörü seçin (Kaydetme yeri)
+156	Açık
+157	Koyu
+158	Okyanus mavisi
+159	Gece moru
+160	Orman yeşili
+161	Siyah
+162	Gün batımı
+163	Turkuaz gece
+164	Gül
+165	Kutup ışığı cam
+166	Yumuşak kil
+167	Siber neon
+168	Seçenekler > Genel > Panoyu izle'yi açın: herhangi bir yerde bir indirme bağlantısı kopyaladığınızda Barq Download onu indirmeyi önerir.
+169	Bir indirme aynı anda birkaç bağlantı kullanır. Çok bağlantıyla yavaşlayan bir sunucuya Seçenekler > Bağlantı > İstisnalar'dan daha azı verilebilir.
+170	Zamanlayıcı ile bir kuyruk gece başlayabilir ve bitince bilgisayar kapanabilir.
+171	İndirmeler > Tüm indirmeler bitince, son dosyadan sonra bilgisayarı kapatabilir, uykuya ya da hazırda bekletmeye alabilir.
+172	İndirirken internetin başka işler için kullanılabilir kalması için araç çubuğundaki hız sınırlayıcıyı açın.
+173	Dosya türlerini ve kaydettiği klasörü değiştirmek için kenar çubuğundaki bir kategoriye sağ tıklayın > Özellikler.
+174	Eklenme tarihi, Kaydetme yeri ve Yönlendiren gibi daha fazla sütun Görünüm > Sütunlar ile gösterilir.
+175	Görevler > Site yakalayıcıyı çalıştır, bütün bir web sitesinin resimlerini, videolarını ya da arşivlerini toplar.
+176	Tarayıcıda bir bağlantıya tıklarken Alt'ı basılı tutun; tarayıcı onu kendisi indirir.
+177	Bitmeden izlemeye ya da dinlemeye başlamak için bir videoya ya da şarkıya sağ tıklayın > İndirirken oynat.
+178	Windows için Barq Download'ın ilk sürümü.
+179	Birçok bağlantıyla parça parça indirme, devam etme, kuyruklar, zamanlayıcı ve hız sınırlayıcı.
+180	Site yakalayıcı, oynatma listeleri, video parçaları, MP3 dosyaları ve altyazılar (yt-dlp ve FFmpeg ile).
+181	Torrentler: magnet bağlantıları ve .torrent dosyaları, dosya seçimi, indirmeden sonra paylaşma.
+182	Chrome, Edge, Brave, Opera, Vivaldi ve Firefox için tarayıcı uzantısı.
+183	8 dil ve 13 görünüm.
+185	indirme ekle (kopyalanmış bir adres)
+187	birkaç adres ekle
+189	indirmeyi aç (penceresini ya da dosyayı)
