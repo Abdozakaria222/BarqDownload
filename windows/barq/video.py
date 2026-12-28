@@ -261,7 +261,7 @@ class VideoJob:
         a += ["--no-playlist", "--no-simulate", "--continue", "--part",
               "--retries", "infinite", "--fragment-retries", "infinite", "--retry-sleep", "exp=1:20",
               "--socket-timeout", "30", "--concurrent-fragments", str(max(1, min(16, it.connections))),
-              "--progress-template", PROGRESS, "--print", "after_move:BARQFILE|%(filepath)s",
+              "--progress", "--progress-template", PROGRESS, "--print", "after_move:BARQFILE|%(filepath)s",
               "--print", "video:BARQINFO|%(filesize,filesize_approx)s|%(format_id)s|%(ext)s",
               "--windows-filenames", "-o", out]
         if it.v_start is not None and it.v_start >= 0 and it.v_end and it.v_end > 0:

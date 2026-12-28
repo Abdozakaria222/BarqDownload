@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 
@@ -107,7 +108,13 @@ def run(args):
                            **tools.popen_flags())
         if r.returncode != 0 or not os.path.exists(clip):
             raise IOError("ffmpeg could not make the test video: " + r.stderr.decode("utf-8", "replace")[-300:])
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=www)
+        served = []
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, fmt, *a):  # the program has no console, so keep the log here
+                served.append(fmt % a)
+
+        handler = functools.partial(Handler, directory=www)
         httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{httpd.server_address[1]}"
@@ -127,10 +134,9 @@ def run(args):
                 if it.status != model.DONE or not os.path.exists(path):
                     from .i18n import tx
                     job = m.jobs.get(it.id)
-                    info = ""
+                    info = "\nserved: " + repr(served[-10:])
                     if job is not None:
-                        info = "\ncmd: " + " ".join(job.cmd or []) + "\nout:\n" + "\n".join(list(job.lines)[-25:])
-                        job.stop()
+                        info += _video_diag(job, it)
                     raise IOError(f"{name}: {it.status} {tx(it.error)} phase={it.phase} done={it.downloaded}/{it.size}{info}")
                 results[name] = os.path.getsize(path)
             it = m.new_item(f"{base}/clip.mp4", file_name="plain.mp4")
@@ -176,6 +182,45 @@ def run(args):
     print(json.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk != "trace"}) for k, v in report.items()},
                      indent=1, default=str))
     return 0 if ok else 1
+
+
+def _video_diag(job, it):
+    """What a video download that does not finish is doing (for the build report)."""
+    from . import tools
+    lines = ["", "cmd: " + subprocess.list2cmdline(job.cmd or [])]
+    p = job.proc
+    lines.append("process: none (not started)" if p is None else f"process: pid {p.pid}, exit code {p.poll()}")
+    for t in threading.enumerate():
+        if t.name == f"video-{it.id}":
+            frame = sys._current_frames().get(t.ident)
+            if frame is not None:
+                lines.append("thread:\n" + "".join(traceback.format_stack(frame)[-6:]))
+    lines.append("out:\n" + "\n".join(list(job.lines)[-25:]))
+    if os.name == "nt":
+        try:
+            r = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, timeout=20, **tools.popen_flags())
+            names = ("yt-dlp", "ffmpeg", "qjs", "BarqDownload")
+            lines.append("tasks:\n" + "\n".join(x for x in r.stdout.decode("mbcs", "replace").splitlines()
+                                                 if any(n.lower() in x.lower() for n in names)))
+        except Exception as e:  # noqa
+            lines.append(f"tasks: {e}")
+    job.stop()
+    cmd = list(job.cmd or [])
+    if cmd:
+        cmd.insert(1, "-v")
+        if "-o" in cmd:
+            i = cmd.index("-o") + 1
+            cmd[i] = os.path.join(os.path.dirname(cmd[i]), "diag.%(ext)s")
+        try:
+            r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                               timeout=45, **tools.popen_flags())
+            text = r.stdout.decode("utf-8", "replace")
+            lines.append(f"verbose run (exit {r.returncode}):")
+        except subprocess.TimeoutExpired as e:
+            text = (e.stdout or b"").decode("utf-8", "replace")
+            lines.append("verbose run (still running after 45 s):")
+        lines.append("\n".join(text.splitlines()[-40:]))
+    return "\n".join(lines)
 
 
 def shots(out):
