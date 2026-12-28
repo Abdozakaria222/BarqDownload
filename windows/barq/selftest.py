@@ -126,7 +126,12 @@ def run(args):
                 path = os.path.join(it.dir, it.file_name)
                 if it.status != model.DONE or not os.path.exists(path):
                     from .i18n import tx
-                    raise IOError(f"{name}: {it.status} {tx(it.error)}")
+                    job = m.jobs.get(it.id)
+                    info = ""
+                    if job is not None:
+                        info = "\ncmd: " + " ".join(job.cmd or []) + "\nout:\n" + "\n".join(list(job.lines)[-25:])
+                        job.stop()
+                    raise IOError(f"{name}: {it.status} {tx(it.error)} phase={it.phase} done={it.downloaded}/{it.size}{info}")
                 results[name] = os.path.getsize(path)
             it = m.new_item(f"{base}/clip.mp4", file_name="plain.mp4")
             m.add(it, start=True)

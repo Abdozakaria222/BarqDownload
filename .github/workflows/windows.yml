@@ -58,6 +58,7 @@ jobs:
             --distpath dist --workpath build/pyi main.py 2>&1 | Tee-Object -FilePath selftest-out/pyinstaller.txt
           if (!(Test-Path dist/BarqDownload/BarqDownload.exe)) { throw "no exe" }
           Copy-Item -Recurse build/tools dist/BarqDownload/tools
+          Remove-Item dist/BarqDownload/_internal/PySide6/opengl32sw.dll -ErrorAction SilentlyContinue
           Copy-Item build/pyi/BarqDownload/warn-BarqDownload.txt selftest-out/ -ErrorAction SilentlyContinue
           "{0:N1} MB" -f ((Get-ChildItem dist/BarqDownload -Recurse | Measure-Object Length -Sum).Sum / 1MB)
           Get-ChildItem dist/BarqDownload -Recurse -File | Sort-Object Length -Descending | Select-Object -First 30 | ForEach-Object { "{0,10:N0} KB  {1}" -f ($_.Length / 1KB), $_.FullName.Substring($PWD.Path.Length) } | Tee-Object -FilePath selftest-out/largest-files.txt

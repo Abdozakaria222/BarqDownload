@@ -235,6 +235,9 @@ class VideoJob:
         self.stopped = False
         self.final_path = None
         self.errors = []
+        import collections
+        self.lines = collections.deque(maxlen=60)
+        self.cmd = None
         self._parts_done = 0
         self._cur_fmt = None
         self._part_sizes = {}
@@ -282,6 +285,7 @@ class VideoJob:
     def _run(self):
         it = self.item
         cmd = self._cmd()
+        self.cmd = cmd
         kw = dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         kw.update(tools.popen_flags())
         if os.name != "nt":
@@ -293,6 +297,7 @@ class VideoJob:
         it.segments = [seg]
         for raw in self.proc.stdout:
             line = raw.decode("utf-8", "replace").rstrip()
+            self.lines.append(line)
             self._line(line, seg)
         rc = self.proc.wait()
         seg.active = False
