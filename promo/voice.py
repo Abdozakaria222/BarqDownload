@@ -7,7 +7,7 @@ import wave
 from piper import PiperVoice
 
 model, text_file, out = sys.argv[1], sys.argv[2], sys.argv[3]
-speed = float(os.environ.get("LENGTH_SCALE", "0.92"))
+speed = float(os.environ.get("LENGTH_SCALE", "0.8"))
 os.makedirs(out, exist_ok=True)
 voice = PiperVoice.load(model)
 lines = [x.strip() for x in open(text_file, encoding="utf-8") if x.strip() and not x.startswith("#")]

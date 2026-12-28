@@ -1,5 +1,5 @@
 """Pictures of the Android app for the promo, on the emulator of GitHub Actions: it adds a few real downloads
-and takes pictures of the list, the details of a download, the browser and the settings, in Arabic."""
+and takes pictures of the list, the details of a download, the menus and the settings, in Arabic (light and dark)."""
 import os
 import re
 import subprocess
@@ -50,17 +50,45 @@ def nodes(save=None):
     return out
 
 
-def tap(pattern, wait=10, save=None):
+def find(pattern, ns=None):
+    for text, desc, b in (ns if ns is not None else nodes()):
+        if re.search(pattern, text) or re.search(pattern, desc):
+            return text or desc, b
+    return None
+
+
+def tap_at(b):
+    adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+
+
+def tap(pattern, wait=8, save=None):
     end = time.time() + wait
     while time.time() < end:
-        for text, desc, b in nodes(save):
-            if re.search(pattern, text) or re.search(pattern, desc):
-                adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
-                say("tap", pattern, "->", text or desc)
-                return True
-        time.sleep(1)
+        hit = find(pattern, nodes(save))
+        if hit:
+            tap_at(hit[1])
+            say("tap", pattern, "->", hit[0])
+            return True
+        time.sleep(0.8)
     say("not found", pattern)
     return False
+
+
+def dismiss():
+    """Closes the "download complete" window (and asks it not to come back)."""
+    for _ in range(4):
+        ns = nodes()
+        if not find(r"^اكتمل التحميل$|^Download complete$", ns):
+            return
+        box = find(r"لا تظهر هذا مرة أخرى|Don't show this again", ns)
+        if box:
+            tap_at(box[1])
+            time.sleep(0.4)
+        close = find(r"^(إغلاق|Close)$", nodes())
+        if close:
+            tap_at(close[1])
+            say("closed the complete window")
+        time.sleep(0.8)
 
 
 def share(url):
@@ -68,47 +96,142 @@ def share(url):
         "--es", "android.intent.extra.TEXT", url, "-n", APP)
 
 
-adb("shell", "am", "start", "-n", APP)
-time.sleep(8)
-nodes("01-start")
+def back():
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.5)
+
+
+def demo(command, **kw):
+    args = ["shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", command]
+    for k, v in kw.items():
+        args += ["-e", k, v]
+    adb(*args)
+
+
+def drawer_tap(pattern):
+    """Opens the side menu, scrolls it until the entry shows, and taps it."""
+    if not tap(r"^القائمة$|^Menu$", wait=5):
+        return False
+    time.sleep(1.2)
+    for _ in range(5):
+        hit = find(pattern)
+        if hit and 150 < hit[1][1] and hit[1][3] < 2120:
+            tap_at(hit[1])
+            say("tap", pattern, "->", hit[0])
+            time.sleep(2.5)
+            return True
+        adb("shell", "input", "swipe", "600", "1800", "600", "800", "500")
+        time.sleep(1)
+    say("not found", pattern)
+    back()
+    return False
+
+
+def app():
+    adb("shell", "am", "start", "-n", APP)
+    time.sleep(3)
+
+
+# a clean status bar for the pictures
+adb("shell", "settings", "put", "global", "sysui_demo_allowed", "1")
+demo("enter")
+demo("clock", hhmm="1200")
+demo("battery", level="100", plugged="false")
+demo("network", wifi="show", level="4")
+demo("network", mobile="show", datatype="none", level="4")
+demo("notifications", visible="false")
+
+app()
+time.sleep(5)
 shot("01-start")
 urls = [
-    "https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_1080p_h264.mov",
+    "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     "https://github.com/Abdozakaria222/BarqDownload/releases/download/windows/BarqDownload-Setup.exe",
-    "https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv",
-    "https://github.com/Abdozakaria222/BarqDownload/releases/download/latest/BarqDownload-arm64-v8a.apk",
+    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
 ]
 for i, u in enumerate(urls):
     share(u)
-    time.sleep(4)
-    if i == 0:
-        nodes("02-add")
+    time.sleep(2.5)
+    if i == 1:
         shot("02-add")
-    tap(r"^(بدء التحميل|Start Download)$", wait=12)
-    time.sleep(2)
-for k in range(3):
-    time.sleep(3)
+        nodes("02-add")
+    tap(r"^(بدء التحميل|Start Download)$", wait=10)
+    time.sleep(0.8)
+for k in range(4):
+    time.sleep(1.5)
+    dismiss()
     shot(f"03-list-{k}")
 nodes("03-list")
-if tap(r"big_buck_bunny|Sintel", wait=6):
-    time.sleep(3)
-    nodes("04-details")
+hit = find(r"TearsOfSteel|BigBuckBunny|ffmpeg")
+if hit:
+    tap_at(hit[1])
+    time.sleep(2.5)
+    dismiss()
     shot("04-details")
-    time.sleep(3)
-    shot("04-details-b")
-    adb("shell", "input", "keyevent", "4")
+    nodes("04-details")
     time.sleep(2)
+    shot("04-details-b")
+    back()
+
+# the downloads go on after leaving the app: the notifications
+adb("shell", "input", "keyevent", "3")
+time.sleep(2)
+adb("shell", "cmd", "statusbar", "expand-notifications")
+time.sleep(2.5)
+shot("05-notifications")
+nodes("05-notifications")
+adb("shell", "cmd", "statusbar", "collapse")
+time.sleep(1)
+app()
+dismiss()
+
 adb("shell", "cmd", "uimode", "night", "yes")
 time.sleep(5)
-shot("05-list-dark")
+dismiss()
+shot("06-list-dark")
+if tap(r"^القائمة$|^Menu$", wait=5):
+    time.sleep(1.5)
+    shot("07-drawer-dark")
+    back()
 adb("shell", "cmd", "uimode", "night", "no")
 time.sleep(5)
-for name, pattern in (("06-browser", r"المتصفح|Browser"), ("07-settings", r"الإعدادات|الخيارات|Settings|Options")):
-    if tap(pattern, wait=6, save=name + "-before"):
-        time.sleep(4)
-        nodes(name)
+dismiss()
+shot("08-list-light")
+if tap(r"^القائمة$|^Menu$", wait=5):
+    time.sleep(1.5)
+    shot("09-drawer")
+    nodes("09-drawer")
+    back()
+for name, pattern in (("10-settings", r"^(الخيارات|Options)$"), ("11-grabber", r"^(جامع الملفات من المواقع|Site Grabber)$"),
+                      ("12-queues", r"^(تعديل القائمة / الجدولة…|Edit queue / schedule…)$")):
+    if drawer_tap(pattern):
+        dismiss()
         shot(name)
-        adb("shell", "input", "keyevent", "4")
-        time.sleep(2)
-nodes("08-end")
-shot("08-end")
+        nodes(name)
+        if name == "10-settings":
+            adb("shell", "input", "swipe", "540", "1800", "540", "700", "500")
+            time.sleep(1.2)
+            shot(name + "-b")
+        back()
+        app()
+        dismiss()
+
+# the browser of the app, on a page with a video
+for k, page in enumerate(("https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+                          "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")):
+    adb("shell", "am", "start", "-n", "com.abdo.barq/.ui.BrowserActivity", "--es", "url", page)
+    time.sleep(14)
+    shot(f"13-browser-{k}")
+    nodes(f"13-browser-{k}")
+    if tap(r"تحميل هذا الفيديو|Download this video", wait=4):
+        time.sleep(2.5)
+        shot(f"13-browser-{k}-media")
+        nodes(f"13-browser-{k}-media")
+        back()
+    back()
+    back()
+app()
+dismiss()
+shot("14-end")

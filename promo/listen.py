@@ -18,8 +18,21 @@ def plain(t):
 
 
 report = []
+def audio16k(path):
+    """The WAV as 16 kHz numbers for Whisper (no PyAV needed)."""
+    import wave
+    import numpy as np
+    with wave.open(path, "rb") as wf:
+        rate, n, ch = wf.getframerate(), wf.getnframes(), wf.getnchannels()
+        a = np.frombuffer(wf.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
+    if ch > 1:
+        a = a.reshape(-1, ch).mean(axis=1)
+    t = np.arange(0, len(a) / rate, 1 / 16000.0)
+    return np.interp(t, np.arange(len(a)) / rate, a).astype(np.float32)
+
+
 for x in lines:
-    segs, _ = model.transcribe(os.path.join(out, x["file"]), language="ar", beam_size=5)
+    segs, _ = model.transcribe(audio16k(os.path.join(out, x["file"])), language="ar", beam_size=5)
     heard = " ".join(s.text.strip() for s in segs)
     want, got = plain(x["text"]), plain(heard)
     found = sum(1 for w in want if w in got)
