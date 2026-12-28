@@ -235,6 +235,19 @@ def dark_titlebar(hwnd, dark):
         pass
 
 
+def client_size(hwnd):
+    """The size Windows gives the inside of a window (pixels of the screen), or None."""
+    if not IS_WIN or not hwnd:
+        return None
+    try:
+        r = wintypes.RECT()
+        if ctypes.windll.user32.GetClientRect(wintypes.HWND(int(hwnd)), ctypes.byref(r)):
+            return r.right - r.left, r.bottom - r.top
+    except Exception:
+        pass
+    return None
+
+
 def mark_of_web(path, url, referer=None):
     """Mark a downloaded file as coming from the internet, so Windows warns before opening an unsafe file."""
     if not IS_WIN:

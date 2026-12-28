@@ -346,7 +346,7 @@ def shots(out):
     """Pictures of the main window and the other windows."""
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
-    from . import config, i18n, model
+    from . import config, i18n, model, winsys
     shots_dir = os.path.join(out, "shots")
     os.makedirs(shots_dir, exist_ok=True)
     qapp = QApplication.instance() or QApplication(["barq"])
@@ -419,6 +419,23 @@ def shots(out):
             p = os.path.join(shots_dir, f"{lang}-{name}.png")
             w.grab().save(p)
             made.append(os.path.basename(p))
+            if name.startswith("progress"):
+                # Windows must give the window the size the program gave it, also after the details are shown
+                # and hidden again (else the bottom of the window shows an old picture: the buttons twice)
+                for step in ("shown", "details", "hidden"):
+                    if step != "shown":
+                        w.toggle_details()
+                    pump(qapp, 0.8)
+                    got = winsys.client_size(int(w.winId()))
+                    dpr = w.devicePixelRatioF()
+                    want = (round(w.width() * dpr), round(w.height() * dpr))
+                    if got is not None and (abs(got[0] - want[0]) > 2 or abs(got[1] - want[1]) > 2):
+                        raise IOError(f"{name} ({step}): Windows gives {got}, the program draws {want}")
+                    if got is not None and step == "hidden" and lang == "en":
+                        scr = w.screen() or qapp.primaryScreen()
+                        fg = w.frameGeometry()
+                        scr.grabWindow(0, fg.x(), fg.y(), fg.width(), fg.height()).save(
+                            os.path.join(shots_dir, f"screen-{name}.png"))
             w.hide()
         for it in list(app.m.items.values()):
             it.status = model.PAUSED if it.status == model.RUNNING else it.status

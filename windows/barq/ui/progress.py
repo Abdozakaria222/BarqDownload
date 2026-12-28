@@ -3,10 +3,10 @@ it completes, and for torrents the files, the people and the trackers."""
 import math
 import os
 
-from PySide6.QtCore import QEvent, QRectF, Qt, QTimer
+from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QFormLayout, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
-                               QLineEdit, QProgressBar, QPushButton, QRadioButton, QSizePolicy, QSpinBox, QTabWidget,
+                               QLineEdit, QProgressBar, QPushButton, QRadioButton, QSpinBox, QTabWidget,
                                QTableWidget, QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .. import util
@@ -158,6 +158,7 @@ class ProgressWindow(common.Dialog):
         self.table.setMinimumHeight(120)
         dl.addWidget(self.table)
         sl.addWidget(self.details)
+        sl.addStretch(1)
         self.tabs.addTab(st, tr("Download status"))
         # ---- torrent
         if it.kind == TORRENT:
@@ -186,12 +187,16 @@ class ProgressWindow(common.Dialog):
         cl = QVBoxLayout(cw)
         cl.addWidget(QLabel(tr("When this download completes:")))
         self.done_group = QButtonGroup(self)
-        for value, text in ((0, "Do nothing (keep the computer on)"), (1, "Shut down the computer"), (2, "Sleep"),
-                            (3, "Exit Barq Download"), (4, "Hibernate")):
+        choices = QGridLayout()
+        choices.setContentsMargins(0, 0, 0, 0)
+        for value, text, r, col in ((0, "Do nothing (keep the computer on)", 0, 0), (3, "Exit Barq Download", 1, 0),
+                                    (1, "Shut down the computer", 0, 1), (2, "Sleep", 1, 1), (4, "Hibernate", 2, 1)):
             rb = QRadioButton(tr(text))
             rb.setChecked(int(it.on_complete or 0) == value)
             self.done_group.addButton(rb, value)
-            cl.addWidget(rb)
+            choices.addWidget(rb, r, col)
+        choices.setColumnStretch(2, 1)
+        cl.addLayout(choices)
         self.done_group.idToggled.connect(self.completion_changed)
         self.force = QCheckBox(tr("Force programs to close when shutting down"))
         self.force.setChecked(bool(it.force_close))
@@ -223,8 +228,6 @@ class ProgressWindow(common.Dialog):
         saved = list(app.s.progress_size or [])
         self._width = int(saved[0]) if len(saved) > 0 and saved[0] else 0
         self._details_h = int(saved[1]) if len(saved) > 1 and saved[1] else 0
-        self.tabs.currentChanged.connect(self._tab_changed)
-        self._fit_tabs()
         self.set_details(bool(app.s.progress_details))
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
@@ -418,72 +421,64 @@ class ProgressWindow(common.Dialog):
 
     # ------------------------------------------------------------ size: only as tall as what it shows
 
-    def _fit_tabs(self):
-        """The tabs take the size of the one shown (not of the biggest), so the window stays small."""
-        cur = self.tabs.currentIndex()
-        for i in range(self.tabs.count()):
-            pol = QSizePolicy.Preferred if i == cur else QSizePolicy.Ignored
-            self.tabs.widget(i).setSizePolicy(pol, pol)
-        self.tabs.updateGeometry()
-
-    def _tab_changed(self, _index):
-        self._fit_tabs()
-        self._ask_fit()
-
-    def _ask_fit(self):
-        # done when the change reached the window's own layout (the inner layouts tell it one after the other)
-        self._want_fit = True
-        QTimer.singleShot(150, self._fit_if_wanted)
-
-    def _fit_if_wanted(self):
-        self._want_fit = False
-        if self.isVisible():
-            self._fit_height()
-
-    def showEvent(self, e):
-        super().showEvent(e)
-        self._ask_fit()  # once more when it is on the screen, with the fonts of Windows
-
-    def event(self, e):
-        r = super().event(e)
-        if e.type() == QEvent.LayoutRequest and getattr(self, "_want_fit", False):
-            self._want_fit = False
-            self._fit_height()
-        return r
-
-    def _fit_height(self):
-        """Small with the details hidden; with them, the height the user gave (the width the user gave stays)."""
-        page = self.tabs.currentWidget()
+    def _apply_height(self):
+        """Without the details the window is exactly as tall as what it shows (and Windows keeps it so); with them
+        it opens at the height the user gave it last time, and can be made taller. The width the user gave stays.
+        The size is set before the window is on the screen: Windows can refuse a new size while it opens a window,
+        and then the bottom of the window kept an old picture (the buttons twice)."""
+        self.ensurePolished()
+        page = self.tabs.widget(0)
         if page is not None and page.layout() is not None:
             page.layout().invalidate()
             page.layout().activate()
-        self.tabs.updateGeometry()  # the window's layout keeps the old size of the tabs until told
+        self.tabs.updateGeometry()
         lay = self.layout()
         lay.invalidate()
         lay.activate()
-        h = self.minimumSizeHint().height()  # (the size hint of tabs counts every tab, the smallest size only the one shown)
-        if self.details.isVisible() and self.tabs.currentIndex() == 0:
-            h = max(h, self._details_h)
+        w = max(self.minimumWidth(), self._width or (self.width() if self.isVisible() else self.sizeHint().width()))
         self._fitting = True
         try:
-            self.setMinimumHeight(0)
-            self.resize(max(self.minimumWidth(), self._width or self.width()), h)
+            if self.details.isVisible():
+                low = self.minimumSizeHint().height()
+                self.setMinimumHeight(low)
+                self.setMaximumHeight(16777215)
+                self.resize(w, max(self.sizeHint().height(), self._details_h, low))
+            else:
+                h = self.sizeHint().height()
+                self.setFixedHeight(h)
+                self.resize(w, h)
         finally:
             self._fitting = False
+        if self.isVisible():
+            QTimer.singleShot(300, self._match_screen)
+
+    def _match_screen(self):
+        """If Windows kept another size than the one the program gave, it is asked again (else part of the window
+        would show an old picture)."""
+        win = self.windowHandle()
+        if win is None or not self.isVisible():
+            return
+        if win.width() != self.width() or win.height() != self.height():
+            win.resize(self.width(), self.height())
+            self.update()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        QTimer.singleShot(500, self._match_screen)
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
         if self._fitting or not self.isVisible():
             return
         self._width = self.width()
-        if self.details.isVisible() and self.tabs.currentIndex() == 0:
+        if self.details.isVisible():
             self._details_h = self.height()
         self.app.s.progress_size = [self._width, self._details_h]
 
     def set_details(self, on):
         self.details.setVisible(on)
         self.more.setText(tr("<< Hide details") if on else tr("Show details >>"))
-        self._ask_fit()
+        self._apply_height()
 
     def toggle_details(self):
         on = not self.details.isVisible()
