@@ -50,7 +50,7 @@ for e, i in seq:
     cur += 1 if e == 'started' else -1; mx = max(mx, cur)
 check('one at a time', mx == 1 and len(seq) == 6, seq)
 check('queue finished', wait(lambda: all(x.status == model.DONE for x in its)) and wait(lambda: not q.running, 5))
-check('queue_done event', any(e == 'queue_done' for e, a in bus.ev))
+check('queue_done event', wait(lambda: any(e == 'queue_done' for e, a in bus.ev), 10))
 # stop and resume
 it4 = m.new_item(f'{BASE}/files/big.bin', file_name='stopme.bin'); it4.connections = 2; m.add(it4, start=True)
 time.sleep(1.0); m.stop(it4)

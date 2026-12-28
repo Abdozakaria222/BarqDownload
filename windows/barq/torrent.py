@@ -6,6 +6,7 @@ import threading
 import time
 
 from . import config, util
+from .i18n import N_, UserError
 
 try:
     import libtorrent as lt
@@ -40,17 +41,17 @@ def parse_source(text):
         try:
             atp = lt.parse_magnet_uri(t)
         except Exception:
-            raise ValueError("This is not a magnet link or a .torrent file")
+            raise UserError("This is not a magnet link or a .torrent file")
         return atp, None
     if os.path.isfile(t):
         try:
             ti = lt.torrent_info(t)
         except Exception as e:  # noqa
-            raise ValueError(f"This .torrent file can't be read: {e}")
+            raise UserError("This .torrent file can't be read: {}", e)
         atp = lt.add_torrent_params()
         atp.ti = ti
         return atp, ti
-    raise ValueError("This is not a magnet link or a .torrent file")
+    raise UserError("This is not a magnet link or a .torrent file")
 
 
 def safe_paths(ti):
@@ -177,7 +178,7 @@ class Engine:
                 h = self.handles[hx]
                 if h.status().has_metadata:
                     return h.torrent_file()
-                raise IOError("This torrent is already running (it may still be sharing its files). Wait a little, or exit Barq Download and open it again.")
+                raise UserError("This torrent is already running (it may still be sharing its files). Wait a little, or exit Barq Download and open it again.")
         atp.save_path = tempfile.gettempdir()
         atp.trackers = list(atp.trackers) + [t for t in util.PUBLIC_TRACKERS if t not in atp.trackers]
         atp.flags = (atp.flags | lt.torrent_flags.upload_mode) & ~lt.torrent_flags.auto_managed & ~lt.torrent_flags.paused
@@ -298,7 +299,7 @@ class TorrentJob:
         hx = str(atp.info_hashes.v1) if hasattr(atp, "info_hashes") and atp.info_hashes.has_v1() else None
         with self.e.lock:
             if hx and hx in self.e.handles:
-                raise IOError("This torrent is already running (it may still be sharing its files). Wait a little, or exit Barq Download and open it again.")
+                raise UserError("This torrent is already running (it may still be sharing its files). Wait a little, or exit Barq Download and open it again.")
             self.h = h = ses.add_torrent(atp)
             hx = _hex(h)
             self.e.handles[hx] = h
@@ -323,7 +324,7 @@ class TorrentJob:
                 ti = h.torrent_file()
                 if ti is not None:
                     if not safe_paths(ti):
-                        raise IOError("This torrent has file names that lead out of its folder, so it was stopped to keep your other files safe.")
+                        raise UserError("This torrent has file names that lead out of its folder, so it was stopped to keep your other files safe.")
                     meta_done = True
                     it.torrent_file = save_torrent_file(ti, hx) or it.torrent_file
                     if not it.name_locked or not it.file_name:
@@ -343,9 +344,9 @@ class TorrentJob:
             it.eta = int((st.total_wanted - st.total_wanted_done) / st.download_rate) if st.download_rate > 0 and st.has_metadata else -1
             state = str(st.state).split(".")[-1]
             if not st.has_metadata:
-                self.on_phase("Getting the file list…")
+                self.on_phase(N_("Getting the file list…"))
             elif state in ("checking_files", "checking_resume_data"):
-                self.on_phase("Checking the file")
+                self.on_phase(N_("Checking the file"))
             elif st.is_finished or (st.total_wanted > 0 and st.total_wanted_done >= st.total_wanted):
                 if not it.seeding:
                     it.seeding = True
@@ -359,22 +360,22 @@ class TorrentJob:
                     it.seeding = False
                     self.on_done(os.path.join(it.dir, it.file_name))
                     return
-                self.on_phase(f"Sent to others: {util.fmt_size(st.all_time_upload)} (ratio {ratio:.2f})")
+                self.on_phase([N_("Sent to others: {} (ratio {})"), [util.fmt_size(st.all_time_upload), f"{ratio:.2f}"]])
             elif st.num_peers == 0:
                 self.zero_since = None
-                self.on_phase("Looking for people who share this torrent…")
+                self.on_phase(N_("Looking for people who share this torrent…"))
             elif st.download_rate == 0:
                 self.zero_since = self.zero_since or time.time()
                 if time.time() - self.zero_since > 60:
                     if st.num_seeds == 0 and st.list_seeds == 0:
-                        self.on_phase("Nobody shares this torrent right now. It keeps looking and starts by itself as soon as someone does. If it stays like this, the torrent has no sharers left, or your internet provider or firewall blocks torrents.")
+                        self.on_phase(N_("Nobody shares this torrent right now. It keeps looking and starts by itself as soon as someone does. If it stays like this, the torrent has no sharers left, or your internet provider or firewall blocks torrents."))
                     else:
-                        self.on_phase("Connected to people who send nothing yet (they don't have the missing pieces, or they are busy). Barq Download keeps looking for others who have the file.")
+                        self.on_phase(N_("Connected to people who send nothing yet (they don't have the missing pieces, or they are busy). Barq Download keeps looking for others who have the file."))
                 else:
-                    self.on_phase(f"Downloading from {st.num_peers} people ({st.num_seeds} of them have the whole file)")
+                    self.on_phase([N_("Downloading from {} people ({} of them have the whole file)"), [st.num_peers, st.num_seeds]])
             else:
                 self.zero_since = None
-                self.on_phase(f"Downloading from {st.num_peers} people ({st.num_seeds} of them have the whole file)")
+                self.on_phase([N_("Downloading from {} people ({} of them have the whole file)"), [st.num_peers, st.num_seeds]])
             it.seconds_downloading += 1
             if time.time() - last_resume > 120 and h.need_save_resume_data():
                 h.save_resume_data(lt.save_resume_flags_t.save_info_dict)

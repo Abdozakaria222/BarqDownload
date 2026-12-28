@@ -8,7 +8,7 @@ from PySide6.QtGui import QColor, QDrag, QFont, QPainter, QPainterPath, QPen, QP
 from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QStyle, QStyledItemDelegate, QStyleOptionViewItem, QTableView
 
 from .. import util
-from ..i18n import ltr, tr
+from ..i18n import ltr, tr, tx
 from ..model import DONE, ERROR, PAUSED, QUEUED, RUNNING, TORRENT, VIDEO, WAITING
 from . import icons, theme
 
@@ -26,22 +26,31 @@ def fmt_date(t):
     return time.strftime("%Y-%m-%d %H:%M", time.localtime(t))
 
 
+QUICK_PHASES = {"Joining the parts…", "Checking the file", "Joining the picture and the sound", "Making the MP4 file",
+                "Making the MP3 file", "Making the M4A file", "Moving the file to its folder", "Cutting the part",
+                "Connecting…", "Getting the file list…"}
+
+
+def phase_key(ph):
+    return ph[0] if isinstance(ph, (list, tuple)) else (ph or "")
+
+
 def status_text(it):
     pct = ltr(f"{it.progress * 100:.1f}%") if it.size and it.size > 0 else ""
+    ph = it.phase
+    key = phase_key(ph)
     if it.status == RUNNING:
         if it.kind == TORRENT and it.seeding:
             return tr("Torrent: {} peers", it.peers)
-        if it.phase and (not it.speed or it.phase in ("Joining the parts…", "Checking the file", "Joining the picture and the sound",
-                                                      "Making the MP4 file", "Making the MP3 file", "Moving the file to its folder")):
-            ph = it.phase
-            if "/" in ph and ph.endswith("parts"):
-                return tr("{}/{} parts", *ph.split(" ")[0].split("/")) + (f"  {pct}" if pct else "")
-            return tr(ph) if len(ph) < 60 else (pct or tr("Downloading"))
+        if key == "{}/{} parts":
+            return tx(ph) + (f"  {pct}" if pct else "")
+        if key in QUICK_PHASES and (not it.speed or key not in ("Connecting…", "Getting the file list…")):
+            return tr(key)
         return pct or tr("Downloading")
     if it.status == PAUSED:
         return tr("Paused") + (f" · {pct}" if pct and it.downloaded else "")
     if it.status in (QUEUED, WAITING):
-        if it.phase and it.phase.startswith("No internet"):
+        if key.startswith("No internet"):
             return tr("Waiting for connection…")
         return tr("Queued")
     if it.status == DONE:
@@ -90,9 +99,9 @@ class ListModel(QAbstractTableModel):
             return icons.icon(icons.file_icon_name(util.ext_of(it.file_name), it.kind))
         if role == Qt.ToolTipRole:
             if key == "status" and it.error:
-                return it.error
-            if key == "status" and it.phase and len(it.phase) >= 60:
-                return tr(it.phase)
+                return tx(it.error)
+            if key == "status" and it.phase and phase_key(it.phase) not in QUICK_PHASES:
+                return tx(it.phase)
             if key == "name":
                 return os.path.join(it.dir, it.file_name)
         if role == Qt.TextAlignmentRole and key in ("size", "eta", "rate", "q"):

@@ -6,13 +6,14 @@ import threading
 import time
 
 from . import net, util
+from .i18n import N_, UserError
 from .model import Segment
 
 MIN_SEGMENT = 256 * 1024
 MIN_SPLIT = 1024 * 1024
 BUF = 64 * 1024
 
-RECEIVING, WAITING, FINISHED = "Receiving data…", "Waiting", "Finished"
+RECEIVING, WAITING, FINISHED = N_("Receiving data…"), N_("Waiting"), N_("Finished")
 
 
 class SegmentedDownloader:
@@ -76,7 +77,7 @@ class SegmentedDownloader:
             return
         had_progress = any(s.downloaded > 0 for s in it.segments)
         if had_progress and it.size > 0 and info.size > 0 and info.size != it.size:
-            raise IOError(f"The file on the server changed (size {it.size} → {info.size}). Use Redownload.")
+            raise UserError("The file on the server changed since the download began, so its parts would not fit together. Click Redownload.")
         it.resumable = info.resumable
         if info.size > 0:
             it.size = info.size
@@ -135,7 +136,7 @@ class SegmentedDownloader:
                     f.truncate(size)
             self.on_done()
         else:
-            self.on_fail(IOError("The download stopped before the end"))
+            self.on_fail(UserError("The download stopped before the end. Click Resume to go on."))
 
     def _spawn(self):
         with self._seg_lock:

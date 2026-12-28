@@ -10,6 +10,7 @@ import threading
 import time
 
 from . import tools, util
+from .i18n import N_
 from .model import Segment
 
 QUALITIES = [
@@ -282,7 +283,7 @@ class VideoJob:
         kw.update(tools.popen_flags())
         if os.name != "nt":
             kw["start_new_session"] = True
-        self.on_phase("Connecting…")
+        self.on_phase(N_("Connecting…"))
         self.proc = subprocess.Popen(cmd, **kw)
         seg = Segment(0, -1, 0)
         seg.active = True
@@ -331,9 +332,9 @@ class VideoJob:
             seg.downloaded = it.downloaded
             seg.state = "Receiving data…"
             if fc and fc > 1:
-                it.phase = f"{int(fi or 0)}/{int(fc)} parts"
+                it.phase = [N_("{}/{} parts"), [int(fi or 0), int(fc)]]
             elif "+" in (it.v_format or ""):
-                it.phase = "video + audio"
+                it.phase = None
             else:
                 it.phase = None
             self.on_phase(None)
@@ -350,15 +351,15 @@ class VideoJob:
             self.final_path = line.split("|", 1)[1].strip()
             return
         if line.startswith("[Merger]"):
-            self.on_phase("Joining the picture and the sound")
+            self.on_phase(N_("Joining the picture and the sound"))
         elif line.startswith("[ExtractAudio]"):
-            self.on_phase("Making the MP3 file" if (it.v_quality == "mp3") else "Making the M4A file")
+            self.on_phase(N_("Making the MP3 file") if (it.v_quality == "mp3") else N_("Making the M4A file"))
         elif line.startswith("[VideoConvertor]") or line.startswith("[VideoRemuxer]") or line.startswith("[FixupM3u8]"):
-            self.on_phase("Making the MP4 file")
+            self.on_phase(N_("Making the MP4 file"))
         elif line.startswith("[MoveFiles]"):
-            self.on_phase("Moving the file to its folder")
+            self.on_phase(N_("Moving the file to its folder"))
         elif "download-sections" in line or line.startswith("[download] Downloading section") or "[ffmpeg]" in line and it.v_start >= 0:
-            self.on_phase("Cutting the part")
+            self.on_phase(N_("Cutting the part"))
         elif line.startswith("ERROR:") or line.startswith("WARNING: [") and "Unable" in line:
             self.errors.append(line)
 

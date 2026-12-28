@@ -57,3 +57,29 @@ def ltr(text):
     if text and _lang in RTL:
         return "\u2066" + text + "\u2069"
     return text
+
+
+def N_(text):
+    """Marks a text to be translated where it is shown (tr(variable))."""
+    return text
+
+
+def tx(value):
+    """A message kept as [template, [values]] (or a plain text) in the language of the program."""
+    if not value:
+        return ""
+    if isinstance(value, (list, tuple)) and len(value) == 2 and isinstance(value[0], str):
+        return tr(value[0], *list(value[1] or []))
+    return tr(str(value))
+
+
+class UserError(IOError):
+    """An error with a text for the user: template + values, translated when shown."""
+
+    def __init__(self, template, *values):
+        super().__init__(template.format(*values) if values else template)
+        self.template = template
+        self.values = list(values)
+
+    def message(self):
+        return [self.template, [str(v) for v in self.values]]

@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QFormLayout, QGridLayout
                                QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .. import util
-from ..i18n import ltr, tr
+from ..i18n import ltr, tr, tx
 from ..model import DONE, ERROR, HTTP, PAUSED, QUEUED, RUNNING, TORRENT
 from . import common, theme
 from .listview import status_text
@@ -434,9 +434,9 @@ class ProgressWindow(common.Dialog):
         self.l_url.setText(ltr(it.url if len(it.url) <= 90 else it.url[:60] + "…" + it.url[-28:]))
         text = status_text(it)
         if it.error:
-            text = f"{text} – {it.error}"
-        elif it.phase and len(it.phase) >= 60:
-            text = tr(it.phase)
+            text = f"{text} – {tx(it.error)}"
+        elif it.phase and it.status == RUNNING and (isinstance(it.phase, list) or len(str(it.phase)) >= 40):
+            text = tx(it.phase)
         self.l_status.setText(text)
         self.l_size.setText(ltr(util.fmt_size(it.size)) if it.size and it.size > 0 else tr("Unknown size"))
         self.l_done.setText(ltr(f"{util.fmt_size(it.downloaded)}" + (f" ({pct:.2f}%)" if it.size and it.size > 0 else "")))

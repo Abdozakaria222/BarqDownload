@@ -532,7 +532,7 @@ class App:
             return
         path = None
         if it.kind == VIDEO:
-            if it.phase and "parts" in (it.phase or ""):
+            if isinstance(it.phase, list) and "parts" in str(it.phase[0]):
                 common.info(self.win, tr("This video comes in many small pieces that are joined at the end: it can be played when the download is done."))
                 return
             stem = os.path.join(it.dir, util.base_of(it.file_name))
@@ -557,8 +557,6 @@ class App:
     def resume(self, it):
         if it.status == DONE:
             return
-        if it.status == ERROR and "Redownload" in (it.error or ""):
-            pass
         self.m.start(it)
         self.show_progress(it)
 

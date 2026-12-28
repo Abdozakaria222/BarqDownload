@@ -8,6 +8,7 @@ import time
 import urllib.parse
 
 from . import net
+from .i18n import UserError
 from .model import Segment
 
 
@@ -69,7 +70,7 @@ class FtpDownloader:
             except ftplib.all_errors:
                 tls = False
                 if secure:
-                    raise IOError("the FTP server does not offer a secure connection (ftps)")
+                    raise UserError("The FTP server does not offer a secure connection (ftps).")
             if not tls:
                 ftp.close()
                 ftp = ftplib.FTP(timeout=self.cfg.timeout)
@@ -77,11 +78,11 @@ class FtpDownloader:
         except (OSError, ftplib.all_errors) as e:
             if isinstance(e, IOError) and "secure" in str(e):
                 raise
-            raise IOError(f"could not connect to the FTP server: {e}")
+            raise UserError("Could not connect to the FTP server: {}", e)
         try:
             ftp.login(user, pw)
         except ftplib.error_perm:
-            raise IOError('the FTP server did not accept the user name or password - use "Use authorization" or Options > Site Logins')
+            raise UserError('The FTP server did not accept the user name or password - use "Use authorization" or Options > Site Logins.')
         ftp.voidcmd("TYPE I")
         self.ftp = ftp
         return ftp, urllib.parse.unquote(u.path or "/")
@@ -113,7 +114,7 @@ class FtpDownloader:
                     size = -1
                 size = size if size is not None else -1
                 if it.downloaded > 0 and it.size > 0 and size > 0 and size != it.size:
-                    raise IOError(f"The file on the server changed (size {it.size} → {size}). Use Redownload.")
+                    raise UserError("The file on the server changed since the download began, so its parts would not fit together. Click Redownload.")
                 if size > 0:
                     it.size = size
                 it.resumable = True
@@ -160,7 +161,7 @@ class FtpDownloader:
                     self.on_stop()
                     return
                 attempt += 1
-                if attempt > self.retries or "user name or password" in str(e) or "secure connection" in str(e):
+                if attempt > self.retries or isinstance(e, UserError):
                     raise
                 end = time.monotonic() + min(30, 1.5 * attempt)
                 while time.monotonic() < end and not self.stopped:

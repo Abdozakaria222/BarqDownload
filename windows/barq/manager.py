@@ -9,6 +9,7 @@ import time
 
 from . import config, net, torrent, util, video, winsys
 from .ftp_dl import FtpDownloader
+from .i18n import N_, UserError
 from .http_dl import SegmentedDownloader
 from .limiter import Quota, RateLimiter
 from .model import DONE, ERROR, FTP, HTTP, PAUSED, QUEUED, RUNNING, TORRENT, VIDEO, WAITING, Item, Queue
@@ -392,7 +393,7 @@ class Manager:
                 return False
             it.status = RUNNING
             it.error = None
-            it.phase = "Connecting…"
+            it.phase = N_("Connecting…")
             it.speed = 0
             it.eta = -1
             it.last_try = time.time()
@@ -406,15 +407,15 @@ class Manager:
     def _check_before_start(self, it):
         if it.kind in (HTTP, FTP):
             if it.downloaded > 0 and it.part_path and not os.path.exists(it.part_path):
-                return ("The downloaded data is gone: its temporary file was removed while it downloaded (an antivirus or "
-                        "a cleaning program?). Click Redownload; if it happens again, allow the download folder in the antivirus.")
+                return [N_("The downloaded data is gone: its temporary file was removed while it downloaded (an antivirus or "
+                           "a cleaning program?). Click Redownload; if it happens again, allow the download folder in the antivirus."), []]
         try:
             os.makedirs(it.dir, exist_ok=True)
         except OSError as e:
             if winsys.is_bitlocker_error(e):
-                return ("The drive of the download folder is locked by BitLocker. Unlock it in Windows, or choose another "
-                        "folder (right-click the download > Properties).")
-            return f"Could not create the folder {it.dir}: {e.strerror or e}"
+                return [N_("The drive of the download folder is locked by BitLocker. Unlock it in Windows, or choose another "
+                           "folder (right-click the download > Properties)."), []]
+            return [N_("Could not create the folder {}: {}"), [it.dir, str(e.strerror or e)]]
         if it.size and it.size > 0 and it.kind in (HTTP, FTP):
             try:
                 free = shutil.disk_usage(it.dir).free
@@ -423,9 +424,9 @@ class Manager:
                     need = it.size
                 if need > free + 1024 * 1024:
                     drive = os.path.splitdrive(os.path.abspath(it.dir))[0] or "/"
-                    return (f"Not enough free space on the disk {drive}: the file needs {util.fmt_size(need)} more, only "
-                            f"{util.fmt_size(free)} is free. Choose a folder on another disk (right-click the download > "
-                            f"Move / Rename), or free some space, then click Resume.")
+                    return [N_("Not enough free space on the disk {}: the file needs {} more, only {} is free. Choose a folder "
+                               "on another disk (right-click the download > Move / Rename), or free some space, then click Resume."),
+                            [drive, util.fmt_size(need), util.fmt_size(free)]]
             except OSError:
                 pass
         return None
@@ -521,7 +522,7 @@ class Manager:
     def _on_probe(self, it, info):
         if info.content_type == "text/html" and util.ext_of(it.file_name) not in ("html", "htm", "php", "asp", "aspx", "") \
                 and it.downloaded == 0:
-            raise IOError("This address opens a web page, not a file. The link may have expired or need a login.")
+            raise UserError("This address opens a web page, not a file. The link may have expired or need a login.")
         if it.downloaded == 0:
             name = it.file_name
             if info.file_name and not it.name_locked:
@@ -554,15 +555,15 @@ class Manager:
                     it.file_name = util.unique_name(it.dir, it.file_name, lambda n: any(
                         x is not it and x.dir == it.dir and x.file_name == n for x in self.items.values()))
                     final = os.path.join(it.dir, it.file_name)
-            it.phase = "Joining the parts…"
+            it.phase = N_("Joining the parts…")
             self.bus.emit("progress", it)
             if os.path.splitdrive(os.path.abspath(part))[0].lower() == os.path.splitdrive(os.path.abspath(final))[0].lower():
                 os.replace(part, final)
             else:
-                it.phase = "Moving the file to its folder"
+                it.phase = N_("Moving the file to its folder")
                 shutil.move(part, final)
         except OSError as e:
-            self._on_fail(it, IOError(f"Could not move the file:\n\n{e}"))
+            self._on_fail(it, UserError("Could not move the file:\n\n{}", e))
             return
         it.part_path = ""
         self._on_file_done(it, final)
@@ -580,14 +581,14 @@ class Manager:
         except OSError:
             pass
         if it.checksum and path and os.path.isfile(path):
-            it.phase = "Checking the file"
+            it.phase = N_("Checking the file")
             self.bus.emit("progress", it)
             try:
                 got = util.file_hash(path, util.algo_for(it.checksum))
             except OSError:
                 got = ""
             if got.lower() != it.checksum.strip().lower():
-                self._on_fail(it, IOError("The downloaded file is damaged: its checksum is not the one it should have. Click Redownload."))
+                self._on_fail(it, UserError("The downloaded file is damaged: its checksum is not the one it should have. Click Redownload."))
                 return
         if path and os.path.isfile(path):
             if self.s.server_date and it.server_time:
@@ -627,37 +628,43 @@ class Manager:
             self.bus.emit("message", "warn", "subtitles", ", ".join(refused))
 
     def friendly(self, e):
+        """The text for the user: [template, [values]] (translated when it is shown)."""
+        if isinstance(e, UserError):
+            return e.message()
         if isinstance(e, net.NotResumable):
-            return "The server had trouble and can't resume this file, so it starts again from the beginning."
+            return [N_("The server had trouble and can't resume this file, so it starts again from the beginning."), []]
         if isinstance(e, net.HttpError):
-            if e.code == 404 or e.code == 410:
-                return (f"The file is not on the server (HTTP {e.code}): the link may have expired or the file was removed. "
-                        f"Use Refresh download address with a new link from its web page.")
+            if e.code in (404, 410):
+                return [N_("The file is not on the server (HTTP {}): the link may have expired or the file was removed. "
+                           "Use Refresh download address with a new link from its web page."), [e.code]]
             if e.code in (401, 407):
-                return f"The server asks for a login (HTTP {e.code}): use \"Use authorization\" in Properties, or Options > Site Logins."
+                return [N_("The server asks for a login (HTTP {}): use \"Use authorization\" in Properties, or Options > Site Logins."), [e.code]]
             if e.code == 403:
-                return ("The server refused Barq Download (HTTP 403, it lets only the browser in). Open the page in the browser "
-                        "and click the link again, so it comes with the site's sign-in.")
+                return [N_("The server refused Barq Download (HTTP 403, it lets only the browser in). Open the page in the browser "
+                           "and click the link again, so it comes with the site's sign-in."), []]
             if e.code == 429:
-                return "The server is refusing for a moment (too many requests, HTTP 429). Try again in a few minutes."
+                return [N_("The server is refusing for a moment (too many requests, HTTP 429). Try again in a few minutes."), []]
             if e.code == 416:
-                return "The server can't give the rest of this file (HTTP 416). Click Redownload."
-            return f"The server answered with an error (HTTP {e.code})."
+                return [N_("The server can't give the rest of this file (HTTP 416). Click Redownload."), []]
+            return [N_("The server answered with an error (HTTP {})."), [e.code]]
         if isinstance(e, OSError) and winsys.is_bitlocker_error(e):
-            return ("The drive of the download folder is locked by BitLocker. Unlock it in Windows, or choose another "
-                    "folder (right-click the download > Properties).")
+            return [N_("The drive of the download folder is locked by BitLocker. Unlock it in Windows, or choose another "
+                       "folder (right-click the download > Properties)."), []]
+        if isinstance(e, video.VideoError):
+            return [str(e), []]
         text = str(e) or e.__class__.__name__
         low = text.lower()
         if "certificate" in low:
-            return f"The secure connection to the server could not be checked: {text}"
+            return [N_("The secure connection to the server could not be checked: {}"), [text]]
         if any(w in low for w in ("getaddrinfo", "name or service", "nodename", "11001", "temporary failure in name")):
-            return "No internet connection - it will continue by itself when it is back…"
+            return [N_("No internet connection - it will continue by itself when it is back…"), []]
         if "timed out" in low:
-            return "The server stopped answering (timed out). Click Resume to try again."
-        return text
+            return [N_("The server stopped answering (timed out). Click Resume to try again."), []]
+        return [text, []]
 
     def _on_fail(self, it, e):
         msg = self.friendly(e)
+        text = msg[0]
         if isinstance(e, net.NotResumable) and it.kind == HTTP:
             it.force_single = True
             it.segments = []
@@ -671,7 +678,7 @@ class Manager:
             self.touch(it)
             threading.Timer(3, lambda: self.start(it)).start()
             return
-        if "No internet connection" in msg and it.kind in (HTTP, FTP, VIDEO):
+        if text.startswith("No internet connection") and it.kind in (HTTP, FTP, VIDEO):
             with self.lock:
                 self.jobs.pop(it.id, None)
             it.status = QUEUED
@@ -744,7 +751,7 @@ class Manager:
                         self.bus.emit("countdown", q.when_done, False)
             for it in list(self.items.values()):
                 if it.status == QUEUED and it.id not in self.jobs and (it.queue_id is None or not self.queue(it.queue_id).running) \
-                        and not (it.phase or "").startswith("No internet"):
+                        and not str(it.phase or "").startswith("No internet") and not (isinstance(it.phase, list) and str(it.phase[0]).startswith("No internet")):
                     if it.queue_id is None and self._slot_free(it):
                         self.start(it)
 

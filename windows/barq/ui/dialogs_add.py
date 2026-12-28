@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QFormLayout, 
                                QWidget)
 
 from .. import net, util
-from ..i18n import tr
+from ..i18n import tr, tx
 from ..model import DONE, TORRENT, VIDEO
 from . import common
 
@@ -240,7 +240,7 @@ class AddUrlDialog(common.Dialog):
         except RuntimeError:
             return
         if err is not None:
-            msg = self.m.friendly(err)
+            msg = tx(self.m.friendly(err))
             if isinstance(err, net.HttpError) and err.code == 403 and self.pending is not None:
                 self.app.tray_message(tr("The server refused Barq Download (it lets only the browser in). The link was opened in the browser, which hands it back with the site's sign-in; if the site still refuses, the browser downloads it itself."))
                 self.with_browser()
