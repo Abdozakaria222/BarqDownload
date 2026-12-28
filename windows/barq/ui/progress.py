@@ -3,17 +3,17 @@ it completes, and for torrents the files, the people and the trackers."""
 import math
 import os
 
-from PySide6.QtCore import QRectF, Qt, QTimer
+from PySide6.QtCore import QEvent, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QFormLayout, QGridLayout, QHBoxLayout, QHeaderView, QLabel,
-                               QLineEdit, QProgressBar, QPushButton, QRadioButton, QSpinBox, QTabWidget, QTableWidget,
-                               QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+                               QLineEdit, QProgressBar, QPushButton, QRadioButton, QSizePolicy, QSpinBox, QTabWidget,
+                               QTableWidget, QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .. import util
-from ..i18n import ltr, tr, tx
-from ..model import DONE, ERROR, HTTP, PAUSED, QUEUED, RUNNING, TORRENT
+from ..i18n import is_rtl, ltr, tr, tx
+from ..model import DONE, ERROR, PAUSED, QUEUED, RUNNING, TORRENT
 from . import common, theme
-from .listview import status_text
+from .listview import QUICK_PHASES, phase_key, status_text
 
 
 class SegmentsBar(QWidget):
@@ -32,7 +32,7 @@ class SegmentsBar(QWidget):
         r = self.rect().adjusted(0, 0, -1, -1)
         p.fillRect(r, QColor(c.get("bar_bg", "#e1e6ef")) if not c.get("bar_bg", "").startswith("rgba") else QColor(255, 255, 255, 40))
         it = self.it
-        size = it.size
+        size = it.seg_size or it.size
         if size and size > 0:
             col = QColor(c.get("bar", "#2c6be0"))
             for s in list(it.segments):
@@ -116,6 +116,10 @@ class ProgressWindow(common.Dialog):
         self.l_rate = QLabel()
         self.l_eta = QLabel()
         self.l_resume = QLabel()
+        # numbers and addresses read left to right, but in Arabic they sit next to their names like the rest
+        side = Qt.AlignAbsolute | (Qt.AlignRight if is_rtl() else Qt.AlignLeft) | Qt.AlignVCenter
+        for lab in (self.l_url, self.l_status, self.l_size, self.l_done, self.l_rate, self.l_eta, self.l_resume):
+            lab.setAlignment(side)
         grid.addRow(tr("Address"), self.l_url)
         grid.addRow(tr("Status"), self.l_status)
         grid.addRow(tr("File size"), self.l_size)
@@ -214,12 +218,18 @@ class ProgressWindow(common.Dialog):
         self.pause.clicked.connect(self.pause_resume)
         row.addWidget(self.pause)
         lay.addLayout(row)
+        self.setMinimumWidth(560)
+        self._fitting = False
+        saved = list(app.s.progress_size or [])
+        self._width = int(saved[0]) if len(saved) > 0 and saved[0] else 0
+        self._details_h = int(saved[1]) if len(saved) > 1 and saved[1] else 0
+        self.tabs.currentChanged.connect(self._tab_changed)
+        self._fit_tabs()
         self.set_details(bool(app.s.progress_details))
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.timer.start(500)
         self.refresh()
-        self.setMinimumWidth(560)
 
     # ------------------------------------------------------------ torrent tabs
 
@@ -406,10 +416,70 @@ class ProgressWindow(common.Dialog):
         self.it.show_complete = self.show_complete.isChecked()
         self.app.m.touch(self.it)
 
+    # ------------------------------------------------------------ size: only as tall as what it shows
+
+    def _fit_tabs(self):
+        """The tabs take the size of the one shown (not of the biggest), so the window stays small."""
+        cur = self.tabs.currentIndex()
+        for i in range(self.tabs.count()):
+            pol = QSizePolicy.Preferred if i == cur else QSizePolicy.Ignored
+            self.tabs.widget(i).setSizePolicy(pol, pol)
+        self.tabs.updateGeometry()
+
+    def _tab_changed(self, _index):
+        self._fit_tabs()
+        self._ask_fit()
+
+    def _ask_fit(self):
+        # done when the change reached the window's own layout (the inner layouts tell it one after the other)
+        self._want_fit = True
+        QTimer.singleShot(150, self._fit_if_wanted)
+
+    def _fit_if_wanted(self):
+        if getattr(self, "_want_fit", False):
+            self._want_fit = False
+            self._fit_height()
+
+    def event(self, e):
+        r = super().event(e)
+        if e.type() == QEvent.LayoutRequest and getattr(self, "_want_fit", False):
+            self._want_fit = False
+            self._fit_height()
+        return r
+
+    def _fit_height(self):
+        """Small with the details hidden; with them, the height the user gave (the width the user gave stays)."""
+        page = self.tabs.currentWidget()
+        if page is not None and page.layout() is not None:
+            page.layout().invalidate()
+            page.layout().activate()
+        self.tabs.updateGeometry()  # the window's layout keeps the old size of the tabs until told
+        lay = self.layout()
+        lay.invalidate()
+        lay.activate()
+        h = self.minimumSizeHint().height()  # (the size hint of tabs counts every tab, the smallest size only the one shown)
+        if self.details.isVisible() and self.tabs.currentIndex() == 0:
+            h = max(h, self._details_h)
+        self._fitting = True
+        try:
+            self.setMinimumHeight(0)
+            self.resize(max(self.minimumWidth(), self._width or self.width()), h)
+        finally:
+            self._fitting = False
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self._fitting or not self.isVisible():
+            return
+        self._width = self.width()
+        if self.details.isVisible() and self.tabs.currentIndex() == 0:
+            self._details_h = self.height()
+        self.app.s.progress_size = [self._width, self._details_h]
+
     def set_details(self, on):
         self.details.setVisible(on)
         self.more.setText(tr("<< Hide details") if on else tr("Show details >>"))
-        self.adjustSize()
+        self._ask_fit()
 
     def toggle_details(self):
         on = not self.details.isVisible()
@@ -433,10 +503,14 @@ class ProgressWindow(common.Dialog):
         self.setWindowTitle((f"{pct:.0f}% " if it.size and it.size > 0 and it.status != DONE else "") + it.file_name)
         self.l_url.setText(ltr(it.url if len(it.url) <= 90 else it.url[:60] + "…" + it.url[-28:]))
         text = status_text(it)
+        key = phase_key(it.phase)
         if it.error:
             text = f"{text} – {tx(it.error)}"
         elif it.phase and it.status == RUNNING and (isinstance(it.phase, list) or len(str(it.phase)) >= 40):
             text = tx(it.phase)
+        elif it.status == RUNNING and it.kind != TORRENT and (not key or (key not in QUICK_PHASES) or
+                                                              (key == "Connecting…" and it.speed)):
+            text = tr("Receiving data…")
         self.l_status.setText(text)
         self.l_size.setText(ltr(util.fmt_size(it.size)) if it.size and it.size > 0 else tr("Unknown size"))
         self.l_done.setText(ltr(f"{util.fmt_size(it.downloaded)}" + (f" ({pct:.2f}%)" if it.size and it.size > 0 else "")))
@@ -452,7 +526,7 @@ class ProgressWindow(common.Dialog):
         self.pause.setText(tr("Pause") if running else tr("Resume"))
         self.pause.setEnabled(it.status != DONE)
         self.segbar.update()
-        if self.details.isVisible() and it.kind == HTTP:
+        if self.details.isVisible() and it.kind != TORRENT:
             segs = list(it.segments)
             self.table.setRowCount(len(segs))
             for r, s in enumerate(segs):

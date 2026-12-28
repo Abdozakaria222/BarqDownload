@@ -80,13 +80,17 @@ class NetConfig:
 
 
 class Req:
-    def __init__(self, url, referer=None, cookies=None, user_agent=None, user=None, password=None):
+    def __init__(self, url, referer=None, cookies=None, user_agent=None, user=None, password=None, headers=None):
         self.url = url
         self.referer = referer
         self.cookies = cookies
         self.user_agent = user_agent
         self.user = user
         self.password = password
+        self.headers = headers or {}  # more headers a site asks for (the video streams yt-dlp found)
+
+
+_OWN_HEADERS = {"accept-encoding", "connection", "range", "host", "content-length", "cookie", "referer", "user-agent"}
 
 
 _ctx = None
@@ -233,6 +237,9 @@ def open_url(req, cfg, range_=None, method="GET", url=None, extra_headers=None, 
             "Accept-Language": "ar,en;q=0.8",
             "Connection": "close",
         }
+        for k, v in (getattr(req, "headers", None) or {}).items():
+            if v is not None and k.lower() not in _OWN_HEADERS:
+                headers[k] = str(v)
         if referer:
             headers["Referer"] = referer
         if jar:

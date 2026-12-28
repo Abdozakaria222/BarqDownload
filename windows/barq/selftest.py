@@ -121,9 +121,42 @@ def run(args):
             raise IOError("ffmpeg could not make the test video: " + r.stderr.decode("utf-8", "replace")[-300:])
         served = []
 
+        class Part:
+            def __init__(self, f, n):
+                self.f, self.left = f, n
+
+            def read(self, size=-1):
+                if self.left <= 0:
+                    return b""
+                data = self.f.read(self.left if size is None or size < 0 else min(size, self.left))
+                self.left -= len(data)
+                return data
+
+            def close(self):
+                self.f.close()
+
         class Handler(http.server.SimpleHTTPRequestHandler):
             def log_message(self, fmt, *a):  # the program has no console, so keep the log here
                 served.append(fmt % a)
+
+            def send_head(self):  # with ranges, like the servers of the video sites
+                import re
+                path = self.translate_path(self.path)
+                m = re.match(r"bytes=(\d+)-(\d*)", self.headers.get("Range") or "")
+                if not m or not os.path.isfile(path):
+                    return super().send_head()
+                size = os.path.getsize(path)
+                a = int(m.group(1))
+                b = min(int(m.group(2)) if m.group(2) else size - 1, size - 1)
+                f = open(path, "rb")
+                f.seek(a)
+                self.send_response(206)
+                self.send_header("Content-Type", self.guess_type(path))
+                self.send_header("Content-Range", f"bytes {a}-{b}/{size}")
+                self.send_header("Content-Length", str(b - a + 1))
+                self.send_header("Accept-Ranges", "bytes")
+                self.end_headers()
+                return Part(f, b - a + 1)
 
         handler = functools.partial(Handler, directory=www)
         httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -160,8 +193,8 @@ def run(args):
             end = time.time() + 180
             while time.time() < end and it.status not in (model.DONE, model.ERROR):
                 job = m.jobs.get(it.id)
-                if job is not None and job.cmd:
-                    cmd = job.cmd
+                if job is not None and (job.plan_cmd or job.cmd):
+                    cmd = job.plan_cmd or job.cmd
                 time.sleep(0.1)
             path = os.path.join(it.dir, it.file_name)
             if it.status != model.DONE or not os.path.exists(path):
@@ -170,6 +203,44 @@ def run(args):
             if not cmd or "--load-info-json" not in cmd:
                 raise IOError(f"v-ready.mp4 did not start from the information the button got: {cmd}")
             results["v-ready.mp4"] = os.path.getsize(path)
+            # A site with the picture and the sound apart (like YouTube): the program downloads both with its own
+            # connections (piece by piece), then FFmpeg joins them.
+            vpath, apath = os.path.join(www, "v-only.mp4"), os.path.join(www, "a-only.m4a")
+            for args in ([ff, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=25", "-t", "30",
+                          "-c:v", "libx264", "-preset", "veryfast", "-b:v", "1M", "-an", vpath],
+                         [ff, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=330:sample_rate=44100", "-t", "30",
+                          "-c:a", "aac", "-vn", apath]):
+                subprocess.run(args, capture_output=True, timeout=180, **tools.popen_flags())
+            page = f"{base}/watch-joined"
+            video.INFO.put(page, {
+                "id": "joined", "title": "Joined", "extractor": "generic", "extractor_key": "Generic", "webpage_url": page,
+                "duration": 30, "formats": [
+                    {"format_id": "v1", "url": f"{base}/v-only.mp4", "ext": "mp4", "protocol": "http", "vcodec": "avc1.64001f",
+                     "acodec": "none", "width": 640, "height": 360, "filesize": os.path.getsize(vpath),
+                     "http_headers": {"User-Agent": "BarqSelfTest"}, "downloader_options": {"http_chunk_size": 1048576}},
+                    {"format_id": "a1", "url": f"{base}/a-only.m4a", "ext": "m4a", "protocol": "http", "vcodec": "none",
+                     "acodec": "mp4a.40.2", "abr": 128, "filesize": os.path.getsize(apath), "http_headers": {"User-Agent": "BarqSelfTest"}}]})
+            it = m.new_item(page, kind=model.VIDEO, file_name="v-joined.mp4", v_quality="best")
+            it.connections = 8
+            m.add(it, start=True)
+            job = None
+            end = time.time() + 180
+            while time.time() < end and it.status not in (model.DONE, model.ERROR):
+                job = m.jobs.get(it.id) or job
+                time.sleep(0.05)
+            most = job.parts_used if job is not None else 0
+            path = os.path.join(it.dir, it.file_name)
+            if it.status != model.DONE or not os.path.exists(path):
+                from .i18n import tx
+                raise IOError(f"v-joined.mp4: {it.status} {tx(it.error)} phase={it.phase}")
+            r = subprocess.run([ff, "-hide_banner", "-i", path], capture_output=True, timeout=60, **tools.popen_flags())
+            streams = r.stderr.decode("utf-8", "replace")
+            if "Video:" not in streams or "Audio:" not in streams:
+                raise IOError("v-joined.mp4 is missing the picture or the sound: " + streams[-400:])
+            if most < 2 or not it.resumable:
+                raise IOError(f"v-joined.mp4 did not use several connections: {most} parts, resumable={it.resumable}")
+            results["v-joined.mp4"] = os.path.getsize(path)
+            results["v-joined connections"] = most
             it = m.new_item(f"{base}/clip.mp4", file_name="plain.mp4")
             m.add(it, start=True)
             end = time.time() + 60
@@ -324,6 +395,9 @@ def shots(out):
         pw = ProgressWindow(app, running)
         pw.set_details(True)
         windows.append(("progress", pw))
+        small = ProgressWindow(app, running)
+        small.set_details(False)
+        windows.append(("progress-small", small))
         opt = OptionsDialog(app)
         for i in range(opt.tabs.count()):
             opt.tabs.setCurrentIndex(i)

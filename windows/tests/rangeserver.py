@@ -22,6 +22,16 @@ class H(http.server.BaseHTTPRequestHandler):
         if path == '/page.html':
             html = b'<html><body><a href="files/small.bin">Small <b>file</b></a> <img src="/files/pic.jpg"> <a href="sub/next.html">next</a> https://cdn.example.com/v.mp4</body></html>'
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(html))); self.end_headers(); self.wfile.write(html); return
+        if path == '/echo':
+            import json
+            body = json.dumps({k: v for k, v in self.headers.items()}).encode()
+            self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+        if path.startswith('/count/'):
+            H.ranges = getattr(H, 'ranges', 0) + 1
+            path = '/files/' + path.split('/')[-1]
+        if path == '/ranges':
+            body = str(getattr(H, 'ranges', 0)).encode()
+            self.send_response(200); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
         if path == '/sub/next.html':
             html = b'<html><a href="../files/big.bin">big</a><a href="doc.pdf">doc</a></html>'
             self.send_response(200); self.send_header('Content-Type', 'text/html'); self.send_header('Content-Length', str(len(html))); self.end_headers(); self.wfile.write(html); return

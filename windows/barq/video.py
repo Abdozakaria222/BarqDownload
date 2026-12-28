@@ -9,8 +9,8 @@ import tempfile
 import threading
 import time
 
-from . import tools, util
-from .i18n import N_
+from . import model, net, tools, util
+from .i18n import N_, UserError
 from .model import Segment
 
 QUALITIES = [
@@ -178,6 +178,13 @@ class InfoCache:
         with self._lock:
             self._items.pop(self.key(url), None)
 
+    def put(self, url, info):
+        """Keeps what is known about a page (the self-test gives its own)."""
+        e = {"state": "done", "time": time.time(), "info": info, "error": None, "event": threading.Event()}
+        e["event"].set()
+        with self._lock:
+            self._items[self.key(url)] = e
+
 
 INFO = InfoCache()
 
@@ -298,11 +305,32 @@ def _num(v):
         return None
 
 
-class VideoJob:
-    """Downloads one video (or audio, or a part of a video) with yt-dlp."""
+def _cookie_header(text):
+    """The Cookie header from yt-dlp's "cookies" field of a format ("a=1; Domain=...; Path=/; b=2; ...")."""
+    attrs = {"domain", "path", "expires", "max-age", "secure", "httponly", "samesite", "comment", "version", "priority"}
+    out = []
+    for part in (text or "").split(";"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        if k.strip() and k.strip().lower() not in attrs:
+            out.append(f"{k.strip()}={v.strip()}")
+    return "; ".join(out) or None
 
-    def __init__(self, item, settings, rate_kbs, on_phase, on_done, on_fail, on_stop):
+
+class VideoJob:
+    """Downloads one video (or audio, or a part of a video). yt-dlp finds the picture and the sound; when they are
+    plain files, the program downloads them itself with all its connections (like any other file), then FFmpeg
+    joins them. Streams made of many small pieces (HLS, DASH) and parts of a video are left to yt-dlp."""
+    own_speed = True  # yt-dlp tells the speed; with the program's own connections the manager measures it
+
+    def __init__(self, item, settings, rate_kbs, on_phase, on_done, on_fail, on_stop, engine=None):
         self.item = item
+        self.engine = engine
+        self.dl = None
+        self.plan_info = None
+        self.plan_cmd = None
+        self.parts_used = 0
         self.s = settings
         self.rate_kbs = rate_kbs
         self.on_phase = on_phase
@@ -326,6 +354,16 @@ class VideoJob:
     def stop(self):
         self.stopped = True
         kill_tree(self.proc)
+        dl = self.dl
+        if dl is not None:
+            dl.stop()
+
+    def set_connections(self, n):
+        """The Connections box of the download's window: changes at once, even while it downloads."""
+        self.item.connections = max(1, min(64, int(n)))
+        dl = self.dl
+        if dl is not None:
+            dl.set_connections(n)
 
     def _info_file(self):
         """A file with what the browser's video button already found on this page (if it is still fresh): then
@@ -341,10 +379,13 @@ class VideoJob:
                 pass
         if self.stopped or e["state"] != "done" or not isinstance(e.get("info"), dict) or not e["info"].get("formats"):
             return None
-        path = os.path.join(tempfile.gettempdir(), f"barq-video-{it.id}.info.json")
+        return self._write_info(e["info"])
+
+    def _write_info(self, info):
+        path = os.path.join(tempfile.gettempdir(), f"barq-video-{self.item.id}.info.json")
         try:
             with open(path, "w", encoding="utf-8") as f:
-                json.dump(e["info"], f)
+                json.dump(info, f)
         except (OSError, TypeError, ValueError):
             return None
         return path
@@ -391,6 +432,19 @@ class VideoJob:
             self.on_stop()
             return
         try:
+            it = self.item
+            part_of_video = it.v_start is not None and it.v_start >= 0 and it.v_end and it.v_end > 0
+            plan = self._plan(info_file) if self.engine is not None and not part_of_video else None
+            if self.stopped:
+                self.on_stop()
+                return
+            if plan:
+                self.own_speed = False
+                if self._run_fast(plan) != "yt-dlp":
+                    return
+                self.own_speed = True
+            elif not info_file and self.plan_info:
+                info_file = self._write_info(self.plan_info)  # yt-dlp goes on from what it found just now
             self._run_ytdlp(info_file)
         finally:
             if info_file:
@@ -398,6 +452,287 @@ class VideoJob:
                     os.remove(info_file)
                 except OSError:
                     pass
+
+    # ------------------------------------------------------------ the program's own connections
+
+    def _capture(self, cmd, timeout):
+        """Runs yt-dlp or FFmpeg and waits (a stop ends it); returns (code, stdout, stderr)."""
+        kw = dict(stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL)
+        kw.update(tools.popen_flags())
+        if os.name != "nt":
+            kw["start_new_session"] = True
+        self.proc = p = subprocess.Popen(cmd, **kw)
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            kill_tree(p)
+            out, err = p.communicate()
+            return -1, out or b"", (err or b"") + b"\nERROR: timed out"
+        finally:
+            self.proc = None
+        return p.returncode, out or b"", err or b""
+
+    def _plan(self, info_file):
+        """The files yt-dlp chose (picture, sound) with their addresses, or None when they are not plain files."""
+        it = self.item
+        if it.v_streams and time.time() - (it.v_plan_time or 0) < 4 * 3600 and all(x.get("url") for x in it.v_streams):
+            return {"streams": it.v_streams}
+        exe = tools.ytdlp_path()
+        if not exe:
+            raise VideoError("yt-dlp is missing. Use Help > Check for updates (video downloader).")
+        args = [exe] + base_args(self.s, it) + format_args(it.v_quality, self.s.mp3_kbps) + ["--no-playlist", "-j"]
+        data = None
+        for src in ((["--load-info-json", info_file]) if info_file else None, [it.url]):
+            if src is None:
+                continue
+            if src[0] != "--load-info-json":
+                self.on_phase(N_("Looking at the video… (a few seconds)"))
+            self.plan_cmd = args + src
+            rc, out, err = self._capture(args + src, 240)
+            if self.stopped:
+                return None
+            lines = [x for x in out.decode("utf-8", "replace").splitlines() if x.strip().startswith("{")]
+            try:
+                data = json.loads(lines[-1]) if lines else None
+            except ValueError:
+                data = None
+            if isinstance(data, dict):
+                break
+            if src[0] == "--load-info-json":
+                INFO.drop(it.url)
+                continue
+            raise VideoError(friendly_error(err.decode("utf-8", "replace") or f"yt-dlp stopped (code {rc})"))
+        if not isinstance(data, dict):
+            return None
+        if data.get("_type") == "playlist" and data.get("entries"):
+            data = next((x for x in data["entries"] if x), None) or data
+        self.plan_info = data
+        fmts = data.get("requested_formats") or [data]
+        stem = util.base_of(it.file_name) or "video"
+        old = {x.get("fid"): x for x in (it.v_streams or [])}
+        streams = []
+        for f in fmts:
+            url = f.get("url")
+            if str(f.get("protocol") or "") not in ("http", "https") or not url or f.get("fragments"):
+                return None
+            fid = util.sanitize(str(f.get("format_id") or len(streams)))
+            ext = f.get("ext") or "mp4"
+            st = {"fid": fid, "ext": ext, "url": url, "headers": f.get("http_headers") or {}, "cookies": f.get("cookies") or "",
+                  "chunk": int((f.get("downloader_options") or {}).get("http_chunk_size") or 0),
+                  "size": int(f.get("filesize") or f.get("filesize_approx") or 0), "probed": False,
+                  "video": f.get("vcodec") not in (None, "none"), "audio": f.get("acodec") not in (None, "none"),
+                  "acodec": str(f.get("acodec") or ""), "done": False, "path": os.path.join(it.dir, f"{stem}.f{fid}.{ext}")}
+            o = old.get(fid)
+            if o and o.get("path") == st["path"]:
+                st.update(done=bool(o.get("done")), probed=bool(o.get("probed")), size=o.get("size") or st["size"])
+            streams.append(st)
+        if len(streams) > 2:
+            return None
+        for fid, o in old.items():  # a different choice this time: its old pieces are of no use
+            if fid not in {x["fid"] for x in streams}:
+                for path in (o.get("path"), (o.get("path") or "") + ".part"):
+                    try:
+                        if path and os.path.isfile(path):
+                            os.remove(path)
+                    except OSError:
+                        pass
+        it.v_streams = streams
+        it.v_plan_time = time.time()
+        it.v_format = "+".join(x["fid"] for x in streams)
+        if data.get("title") and not it.v_title:
+            it.v_title = data.get("title")
+        return {"streams": streams}
+
+    def _run_fast(self, plan):
+        """Downloads the files of the plan one after the other with all the connections, then joins them.
+        Returns "done", "stopped", "failed", or "yt-dlp" when the site refused the program's connections."""
+        it = self.item
+        streams = plan["streams"]
+        it.resumable = None
+        it.size = sum(max(0, x["size"]) for x in streams) or -1
+        for i, st in enumerate(streams):
+            if st["done"] and os.path.isfile(st["path"]):
+                continue
+            st["done"] = False
+            r = self._fetch(i, st, streams)
+            if r != "done":
+                return r
+        return self._join(streams)
+
+    def _fetch(self, i, st, streams):
+        from .http_dl import SegmentedDownloader
+        it = self.item
+        e = self.engine
+        sub = model.Item(f"{it.id}.{i}", model.HTTP, st["url"])
+        headers = dict(st.get("headers") or {})
+        sub.user_agent = headers.pop("User-Agent", None) or it.user_agent
+        sub.referer = headers.pop("Referer", None)
+        sub.cookies = _cookie_header(st.get("cookies"))
+        sub.headers = headers
+        sub.chunk_size = st.get("chunk") or 0
+        sub.connections = it.connections
+        part = st["path"] + ".part"
+        if it.v_stream_index == i and it.segments and st.get("probed") and os.path.isfile(part):
+            sub.segments = it.segments  # go on where it stopped
+            sub.size = st["size"]
+        else:
+            try:
+                if os.path.isfile(part):
+                    os.remove(part)
+            except OSError:
+                pass
+            sub.segments = []
+        it.v_stream_index = i
+        before = sum(max(0, x["size"]) for x in streams if x["done"])
+        result = {}
+
+        def on_probe(info):
+            if (info.content_type or "").startswith("text/html"):
+                raise UserError("This address opens a web page, not a file. The link may have expired or need a login.")
+            if info.size > 0:
+                st["size"] = info.size
+            st["probed"] = True
+            it.resumable = info.resumable
+            it.size = sum(max(0, x["size"]) for x in streams) or -1
+            it.phase = None
+
+        dl = SegmentedDownloader(sub, lambda: part, e["cfg"], e["retries"], e["limiter"], e["global_limiter"], e["quota"],
+                                 on_probe, lambda: result.setdefault("r", "done"), lambda err: result.setdefault("r", err),
+                                 lambda: result.setdefault("r", "stopped"))
+        self.dl = dl
+        if self.stopped:
+            dl.stop()
+        ended = threading.Event()
+
+        def mirror():  # the item shows the file being downloaded now
+            while not ended.wait(0.3):
+                it.segments = sub.segments
+                it.seg_size = sub.size if sub.size and sub.size > 0 else 0
+                it.downloaded = before + sub.downloaded
+                if it.size < it.downloaded:
+                    it.size = it.downloaded
+                self.on_phase(None)
+
+        threading.Thread(target=mirror, daemon=True, name=f"video-{it.id}-show").start()
+        try:
+            dl._run_safe()
+        finally:
+            ended.set()
+            self.dl = None
+        it.segments = sub.segments
+        it.downloaded = before + sub.downloaded
+        self.parts_used = max(self.parts_used, len(sub.segments))
+        r = result.get("r")
+        if r == "done":
+            try:
+                os.replace(part, st["path"])
+            except OSError as x:
+                self.on_fail(UserError("Could not move the file:\n\n{}", x))
+                return "failed"
+            st["done"] = True
+            it.segments = []
+            it.seg_size = 0
+            return "done"
+        if r == "stopped" or self.stopped:
+            self.on_stop()
+            return "stopped"
+        if isinstance(r, net.HttpError) and r.code in (401, 403, 410):
+            it.v_plan_time = 0  # these addresses do not work (any more): the next try asks the site again
+            if before == 0 and sub.downloaded == 0:
+                it.v_streams = None
+                it.segments = []
+                return "yt-dlp"
+        self.on_fail(r if isinstance(r, Exception) else VideoError(str(r)))
+        return "failed"
+
+    def _ffmpeg(self, args):
+        ff = tools.ffmpeg_path()
+        if not ff and self.engine is not None:
+            try:
+                ff = tools.ensure_ffmpeg(self.engine["cfg"])
+            except Exception:  # noqa
+                ff = None
+        if not ff:
+            return False, "FFmpeg is missing"
+        rc, _out, err = self._capture([ff, "-y", "-nostdin", "-loglevel", "error"] + args, None)
+        return rc == 0 and os.path.isfile(args[-1]) and os.path.getsize(args[-1]) > 0, err.decode("utf-8", "replace")
+
+    def _join(self, streams):
+        """The picture and the sound become one file (or the sound becomes MP3 / M4A)."""
+        it = self.item
+        q = it.v_quality or "best"
+        stem = util.base_of(it.file_name) or "video"
+        if q in ("mp3", "m4a"):
+            ext = q
+        elif len(streams) > 1:
+            ext = "mp4"
+        else:
+            ext = streams[0]["ext"]
+        name = f"{stem}.{ext}"
+        if os.path.exists(os.path.join(it.dir, name)) and not it.overwrite:
+            name = util.unique_name(it.dir, name)
+        final = os.path.join(it.dir, name)
+        tmp = os.path.join(it.dir, f"{stem}.temp.{ext}")
+        it.downloaded = it.size = sum(os.path.getsize(x["path"]) for x in streams if os.path.isfile(x["path"])) or it.size
+        it.segments = []
+        it.seg_size = 0
+        ok, err = True, ""
+        if q == "mp3":
+            self.on_phase(N_("Making the MP3 file"))
+            ok, err = self._ffmpeg(["-i", streams[0]["path"], "-vn", "-map", "0:a:0", "-c:a", "libmp3lame",
+                                    "-b:a", f"{int(self.s.mp3_kbps or 192)}k", tmp])
+        elif q == "m4a":
+            self.on_phase(N_("Making the M4A file"))
+            aac = streams[0]["acodec"].startswith("mp4a")
+            ok, err = self._ffmpeg(["-i", streams[0]["path"], "-vn", "-map", "0:a:0"] +
+                                   (["-c:a", "copy"] if aac else ["-c:a", "aac", "-b:a", "192k"]) + [tmp])
+        elif len(streams) > 1:
+            self.on_phase(N_("Joining the picture and the sound"))
+            v = next((x for x in streams if x["video"]), streams[0])
+            a = next(x for x in streams if x is not v)
+            base = ["-i", v["path"], "-i", a["path"], "-map", "0:v:0", "-map", "1:a:0"]
+            ok, err = self._ffmpeg(base + ["-c", "copy", "-movflags", "+faststart", tmp])
+            if not ok and not self.stopped:  # a sound MP4 cannot hold as it is: only the sound is made again
+                ok, err = self._ffmpeg(base + ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp])
+        else:
+            try:
+                os.replace(streams[0]["path"], tmp)
+            except OSError as x:
+                ok, err = False, str(x)
+        if self.stopped:
+            self.on_stop()
+            return "stopped"
+        if not ok:
+            try:
+                if os.path.isfile(tmp):
+                    os.remove(tmp)
+            except OSError:
+                pass
+            self.on_fail(VideoError("FFmpeg: " + (err.strip().splitlines() or ["?"])[-1][:300]))
+            return "failed"
+        try:
+            os.replace(tmp, final)
+        except OSError as x:
+            self.on_fail(UserError("Could not move the file:\n\n{}", x))
+            return "failed"
+        for x in streams:
+            try:
+                if os.path.isfile(x["path"]):
+                    os.remove(x["path"])
+            except OSError:
+                pass
+        it.v_streams = None
+        it.v_stream_index = 0
+        self.final_path = final
+        try:
+            it.size = it.downloaded = os.path.getsize(final)
+        except OSError:
+            pass
+        it.phase = None
+        self.on_done(final)
+        return "done"
+
+    # ------------------------------------------------------------ yt-dlp downloads it
 
     def _run_ytdlp(self, info_file):
         it = self.item

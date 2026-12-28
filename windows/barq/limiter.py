@@ -1,6 +1,34 @@
-"""Speed limits: a token bucket per download and one for everything, and the 'no more than X MB every Y hours' limit."""
+"""Speed limits: a token bucket per download and one for everything, and the 'no more than X MB every Y hours' limit;
+and the speed meter of a download."""
+import collections
 import threading
 import time
+
+
+class SpeedMeter:
+    """The speed of a download over the last seconds, and its time left. The time left follows a slower average,
+    so it stays steady and still shows when the speed drops for a moment."""
+
+    def __init__(self, window=3.0):
+        self.window = window
+        self.samples = collections.deque()
+        self.avg = 0.0
+
+    def add(self, now, total):
+        s = self.samples
+        if s and total < s[-1][1]:  # it started again from the beginning
+            s.clear()
+            self.avg = 0.0
+        s.append((now, total))
+        while len(s) > 2 and now - s[0][0] > self.window:
+            s.popleft()
+        t0, b0 = s[0]
+        speed = (total - b0) / (now - t0) if now > t0 else 0.0
+        self.avg = speed if self.avg <= 0 else self.avg + (speed - self.avg) * 0.15
+        return speed
+
+    def eta(self, remaining):
+        return int(remaining / self.avg) if self.avg > 1 and remaining > 0 else -1
 
 
 class RateLimiter:

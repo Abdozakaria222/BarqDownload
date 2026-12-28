@@ -76,5 +76,24 @@ d = http_dl.SegmentedDownloader(it, lambda: p, CFG, 3, RateLimiter(0), RateLimit
 d.start(); time.sleep(0.6); d.set_connections(6); time.sleep(0.4); n_up = d._active; d.set_connections(2); time.sleep(0.5)
 ev.wait(60)
 check('connections change at once', res.get('ok') and sha(p) == BIG and n_up >= 5, f"up={n_up} segs={len(it.segments)} err={res.get('err')}")
+# a connection asks for its part piece by piece when the site slows long requests down (YouTube)
+it = Item(21, HTTP, f'{BASE}/count/big.bin'); it.connections = 4; it.chunk_size = 1024 * 1024
+p = f'{OUT}/chunks.part'; r = run(it, p)
+import urllib.request
+asked = int(urllib.request.urlopen(f'{BASE}/ranges').read())
+check('pieces of 1 MB', r['done'] and sha(p) == BIG and asked >= 20, f"requests={asked} err={r['err']}")
+# headers a site asks for go with every request; the program keeps its own Accept-Encoding
+import json as _json
+rq = net.open_url(net.Req(f'{BASE}/echo', headers={'X-Barq-Test': 'yes', 'Accept-Encoding': 'gzip', 'Sec-Fetch-Mode': 'navigate'}), CFG)
+got = _json.loads(rq.read(65536)); rq.close()
+check('extra headers', got.get('X-Barq-Test') == 'yes' and got.get('Sec-Fetch-Mode') == 'navigate' and got.get('Accept-Encoding') == 'identity', str(got))
+# speed and time left
+from barq.limiter import SpeedMeter
+m = SpeedMeter()
+for t in range(0, 11):
+    sp = m.add(float(t), t * 1000000)
+check('speed meter', 990000 < sp < 1010000 and 89 <= m.eta(90000000) <= 91, f'speed={sp:.0f} eta={m.eta(90000000)}')
+sp = m.add(11.0, 10000000)  # a moment without data
+check('time left stays', m.eta(90000000) > 0, f'eta={m.eta(90000000)}')
 print('ALL PASSED' if fails == 0 else f'{fails} FAILED')
 sys.exit(1 if fails else 0)

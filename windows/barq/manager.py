@@ -11,7 +11,7 @@ from . import config, net, torrent, util, video, winsys
 from .ftp_dl import FtpDownloader
 from .i18n import N_, UserError
 from .http_dl import SegmentedDownloader
-from .limiter import Quota, RateLimiter
+from .limiter import Quota, RateLimiter, SpeedMeter
 from .model import DONE, ERROR, FTP, HTTP, PAUSED, QUEUED, RUNNING, TORRENT, VIDEO, WAITING, Item, Queue
 
 MAIN_QUEUE = 0
@@ -43,6 +43,7 @@ class Manager:
         self.queues = []
         self.categories = []
         self.global_limiter = RateLimiter(0)
+        self._meters = {}
         self.quota = Quota()
         self.quota.on_reached = lambda: self.bus.emit("message", "info", "quota")
         self.torrents = torrent.Engine(settings, self.log)
@@ -443,8 +444,10 @@ class Manager:
             return FtpDownloader(it, *args)
         if it.kind == VIDEO:
             rate = it.speed_limit if it.limiter_on and it.speed_limit else (self.global_limiter.rate // 1024)
+            engine = {"cfg": self.net, "retries": int(self.s.retries), "limiter": lim, "global_limiter": self.global_limiter,
+                      "quota": self.quota}
             return video.VideoJob(it, self.s, rate, lambda ph: self._on_phase(it, ph), lambda p: self._on_file_done(it, p),
-                                  lambda e: self._on_fail(it, e), lambda: self._on_stop(it))
+                                  lambda e: self._on_fail(it, e), lambda: self._on_stop(it), engine)
         if it.kind == TORRENT:
             return torrent.TorrentJob(it, self.torrents, self.s, lambda ph: self._on_phase(it, ph),
                                       lambda p: self._on_file_done(it, p), lambda e: self._on_fail(it, e),
@@ -482,6 +485,8 @@ class Manager:
                 time.sleep(0.05)
         self._delete_parts(it)
         it.segments = []
+        it.v_streams = None
+        it.v_stream_index = 0
         it.downloaded = 0
         it.size = -1
         it.status = PAUSED
@@ -774,10 +779,31 @@ class Manager:
         elif action == 3:
             self.bus.emit("exit")
 
+    def _measure_speeds(self):
+        """Speed and time left of the downloads made by the program's own connections (yt-dlp and torrents
+        tell theirs)."""
+        now = time.monotonic()
+        for iid, job in list(self.jobs.items()):
+            it = self.items.get(iid)
+            if it is None or getattr(job, "own_speed", False) or it.status != RUNNING:
+                continue
+            m = self._meters.get(iid)
+            if m is None:
+                m = self._meters[iid] = SpeedMeter()
+            it.speed = int(m.add(now, it.downloaded))
+            it.eta = m.eta(it.size - it.downloaded) if it.size and it.size > 0 else -1
+        for iid in list(self._meters):
+            if iid not in self.jobs:
+                self._meters.pop(iid, None)
+
     def _ticker(self):
         last_idle_check = 0
         while not self._closing:
             time.sleep(1)
+            try:
+                self._measure_speeds()
+            except Exception as e:  # noqa
+                self.log(f"speed: {e}")
             now = time.time()
             if self.s.limit_only_active and now - last_idle_check > 5:
                 last_idle_check = now

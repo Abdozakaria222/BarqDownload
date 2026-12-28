@@ -28,7 +28,7 @@ def fmt_date(t):
 
 QUICK_PHASES = {"Joining the parts…", "Checking the file", "Joining the picture and the sound", "Making the MP4 file",
                 "Making the MP3 file", "Making the M4A file", "Moving the file to its folder", "Cutting the part",
-                "Connecting…", "Getting the file list…"}
+                "Connecting…", "Getting the file list…", "Looking at the video… (a few seconds)"}
 
 
 def phase_key(ph):

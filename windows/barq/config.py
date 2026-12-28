@@ -252,6 +252,7 @@ DEFAULTS = {
     "window_state": "",
     "splitter": [],
     "progress_details": False,
+    "progress_size": [],
     "tip_index": 0,
     "last_version": "",
     "api_key": "",

@@ -41,6 +41,7 @@ _SAVED = (
     "retry_count", "v_quality", "v_title", "v_subs", "v_start", "v_end", "v_exact", "v_number", "v_format",
     "info_hash", "torrent_file", "first_last", "file_priorities", "extra_trackers", "seconds_downloading",
     "part_path", "group", "group_limit", "v_audio_url", "cookie_file", "post_data", "seed_until",
+    "v_streams", "v_plan_time", "v_stream_index",
 )
 
 
@@ -102,10 +103,14 @@ class Item:
         self.group = 0               # downloads added together (playlist, batch)
         self.group_limit = 0         # files of the group at the same time (0 = no limit)
         self.v_audio_url = None
+        self.v_streams = None        # the picture and the sound of a video, downloaded with the program's own connections
+        self.v_plan_time = 0
+        self.v_stream_index = 0
         self.cookie_file = None
         self.post_data = None
         self.seed_until = 0
         # runtime only
+        self.seg_size = 0            # size of the file the parts belong to, when it is not the whole download (videos)
         self.speed = 0
         self.eta = -1
         self.phase = None

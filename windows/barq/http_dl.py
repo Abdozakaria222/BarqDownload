@@ -53,7 +53,8 @@ class SegmentedDownloader:
 
     def _req(self, url=None):
         it = self.item
-        return net.Req(url or self.url, it.referer, it.cookies, it.user_agent, it.auth_user, it.auth_pass)
+        return net.Req(url or self.url, it.referer, it.cookies, it.user_agent, it.auth_user, it.auth_pass,
+                       getattr(it, "headers", None))
 
     def _run_safe(self):
         try:
@@ -248,11 +249,15 @@ class SegmentedDownloader:
         attempt = 0
         buf = bytearray(BUF)
         view = memoryview(buf)
+        # Some servers slow down a request that asks for too much at once (YouTube does after about 10 MB):
+        # then each connection asks for its part piece by piece.
+        chunk = int(getattr(it, "chunk_size", 0) or 0) if can_split else 0
         while not self.stopped:
             if seg.done:
                 return
             start = seg.pos
-            rng = f"bytes={start}-{seg.end}" if can_split else (f"bytes={start}-" if start > 0 else None)
+            last = seg.end if not chunk else min(seg.end, start + chunk - 1)
+            rng = f"bytes={start}-{last}" if can_split else (f"bytes={start}-" if start > 0 else None)
             r = None
             seg.state = WAITING
             try:
@@ -270,7 +275,8 @@ class SegmentedDownloader:
                 seg.state = RECEIVING
                 eof = False
                 while not self.stopped:
-                    want = min(BUF, seg.end - seg.pos + 1) if seg.end >= 0 else BUF
+                    upto = min(seg.end, last) if chunk else seg.end
+                    want = min(BUF, upto - seg.pos + 1) if seg.end >= 0 else BUF
                     if want <= 0:
                         break
                     n = r.readinto(view[:want])
@@ -298,6 +304,8 @@ class SegmentedDownloader:
                     attempt = 0
                 if self.stopped or seg.done:
                     return
+                if chunk and seg.pos > last:
+                    continue  # this piece is in: ask for the next one
                 if eof and seg.end < 0:
                     with seg.lock:
                         if seg.downloaded > 0:

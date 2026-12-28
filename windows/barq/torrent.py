@@ -238,6 +238,8 @@ class Engine:
 
 
 class TorrentJob:
+    own_speed = True  # libtorrent tells the speed
+
     def __init__(self, item, engine, settings, on_phase, on_done, on_fail, on_stop, on_meta):
         self.item = item
         self.e = engine
