@@ -5,6 +5,7 @@ ROOTD = os.path.join(tempfile.gettempdir(), 'barqdata')
 os.environ['BARQ_DATA'] = os.path.join(ROOTD, 'data')
 shutil.rmtree(ROOTD, ignore_errors=True)
 from barq import config, manager, model
+from barq.i18n import tx
 BASE = os.environ.get('BARQ_TEST_BASE', 'http://127.0.0.1:18080')
 fails = 0
 def check(n, ok, d=''):
@@ -60,15 +61,15 @@ m.start(it4)
 check('resumed done', wait(lambda: it4.status == model.DONE) and sha(os.path.join(it4.dir, it4.file_name)) == BIG)
 # checksum wrong
 it5 = m.new_item(f'{BASE}/files/small.bin', file_name='bad.bin', checksum='0'*64); m.add(it5, start=True)
-check('checksum error', wait(lambda: it5.status == model.ERROR) and 'checksum' in (it5.error or ''), it5.error)
+check('checksum error', wait(lambda: it5.status == model.ERROR) and 'checksum' in tx(it5.error), tx(it5.error))
 it6 = m.new_item(f'{BASE}/files/small.bin', file_name='good.bin', checksum=SMALL); m.add(it6, start=True)
 check('checksum ok', wait(lambda: it6.status == model.DONE), it6.error)
 # 404 message
 it7 = m.new_item(f'{BASE}/files/nothere.bin'); m.add(it7, start=True)
-check('404 friendly', wait(lambda: it7.status == model.ERROR) and '404' in (it7.error or ''), it7.error)
+check('404 friendly', wait(lambda: it7.status == model.ERROR) and '404' in tx(it7.error), tx(it7.error))
 # web page instead of file
 it8 = m.new_item(f'{BASE}/page.html', file_name='thing.zip'); m.add(it8, start=True)
-check('html page error', wait(lambda: it8.status == model.ERROR) and 'web page' in (it8.error or ''), it8.error)
+check('html page error', wait(lambda: it8.status == model.ERROR) and 'web page' in tx(it8.error), tx(it8.error))
 # move / rename
 err = m.move_rename(it6, os.path.join(ROOTD, 'dl', 'moved'), 'renamed.bin')
 check('move done file', err is None and os.path.exists(os.path.join(ROOTD, 'dl', 'moved', 'renamed.bin')), err)
