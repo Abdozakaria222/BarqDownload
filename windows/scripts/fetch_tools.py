@@ -13,9 +13,21 @@ UA = {"User-Agent": "BarqDownload-build"}
 
 
 def get(url, limit=700 * 1024 * 1024):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return r.read(limit)
+    headers = dict(UA)
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = "Bearer " + token
+    last = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read(limit)
+        except Exception as e:  # noqa
+            last = e
+            import time
+            time.sleep(5 * (attempt + 1))
+    raise last
 
 
 def main():

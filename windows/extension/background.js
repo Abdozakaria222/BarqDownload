@@ -4,8 +4,8 @@
    (native messaging) gives, or that the program gives once after you allow it. */
 "use strict";
 
-const api = typeof browser !== "undefined" ? browser : chrome;
-const IS_FIREFOX = typeof browser !== "undefined" && !!api.runtime.getBrowserInfo;
+const api = chrome;  // Chrome, Edge, Brave, Opera, Vivaldi and Firefox all answer to chrome.* with callbacks
+const IS_FIREFOX = typeof browser !== "undefined" && !!browser.runtime && !!browser.runtime.getBrowserInfo;
 const HOST = "com.barq.download";
 const DEFAULT_PORT = 9616;
 const BROWSER = IS_FIREFOX ? "Firefox" : (navigator.userAgent.includes("Edg/") ? "Edge" :
@@ -259,7 +259,10 @@ if (api.downloads.onDeterminingFilename && !IS_FIREFOX) {
   api.downloads.onCreated.addListener(item => {
     shouldTake(item).then(st => {
       if (!st) return;
-      api.downloads.cancel(item.id).then(() => api.downloads.erase({id: item.id})).catch(() => {});
+      api.downloads.cancel(item.id, () => {
+        void api.runtime.lastError;
+        api.downloads.erase({id: item.id}, () => void api.runtime.lastError);
+      });
       send(item, st);
     });
   });

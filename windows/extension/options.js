@@ -1,5 +1,5 @@
 "use strict";
-const api = typeof browser !== "undefined" ? browser : chrome;
+const api = chrome;  // Chrome, Edge, Brave, Opera, Vivaldi and Firefox all answer to chrome.* with callbacks
 const $ = id => document.getElementById(id);
 function send(msg) { return new Promise(res => api.runtime.sendMessage(msg, r => { void api.runtime.lastError; res(r || {}); })); }
 (async () => {

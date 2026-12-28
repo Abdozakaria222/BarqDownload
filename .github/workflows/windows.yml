@@ -26,9 +26,9 @@ jobs:
       BARQ_VERSION: 1.0.${{ github.run_number }}
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -45,6 +45,8 @@ jobs:
         run: python scripts/prepare.py $env:BARQ_VERSION
 
       - name: Get yt-dlp, FFmpeg and QuickJS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_tools.py build/tools
 
       - name: Build the program (PyInstaller)

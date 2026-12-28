@@ -3,7 +3,7 @@
   "use strict";
   if (window.__barqDownload) return;
   window.__barqDownload = true;
-  const api = typeof browser !== "undefined" ? browser : chrome;
+  const api = chrome;  // Chrome, Edge, Brave, Opera, Vivaldi and Firefox all answer to chrome.* with callbacks
   let conf = null;
   let keys = {browser: "Alt", force: "None"};
 
