@@ -1,0 +1,177 @@
+192	dosyayı yeniden adlandır / taşı
+196	dosyayı aç
+198	klasörünü aç
+200	adresi kopyala
+203	listede gezin (Shift ile: seç)
+205	tümünü seç
+207	bul, sonrakini bul
+209	bu liste
+210	bilgisayarı kapatmak
+211	bilgisayarı uyku moduna almak
+212	bilgisayarı hazırda bekletmeye almak
+213	Aç
+214	Birlikte aç…
+215	Klasörü aç
+216	Klasör yolunu kopyala
+217	Bağlantıyı test et
+218	Eklentiyi onar
+219	Sıfırla
+220	İptal
+221	Şimdi
+222	Durdur
+223	Sonrakini bul
+224	Beklemeyi bırak
+225	Sonraki ipucu
+226	ör. Kurslar
+227	Kategori adı
+228	mp4 mkv avi (boşlukla ayrılmış)
+229	Dosya türleri
+230	udemy.com *.coursera.org (isteğe bağlı)
+231	Siteler
+232	Dosyaları şuraya kaydet
+233	Sütunlar
+234	İndirme tamamlandı
+235	Dosya başarıyla indirildi
+236	Adres
+237	Dosya boyutu
+238	Kaydedildiği yer
+239	Bunu bir daha gösterme
+240	Tüm indirmeler bitti.
+241	Barq Download {1} saniye içinde {0} üzere.
+242	Dosya bul
+243	Aranan
+244	Dosya adı
+245	Adres, yönlendiren ve kaynak web sayfası
+246	Büyük/küçük harf eşleşsin
+247	Tam metin eşleşsin
+248	Dosya özellikleri – {}
+249	Sayfayı aç
+250	MD5 / SHA-1 / SHA-256 (isteğe bağlı)
+251	Sonuç: {}
+252	Yetkilendirme kullan (sunucu girişi)
+253	Kullanıcı
+254	Parola
+255	İndirme adresini yenile
+256	Tarayıcıdan yeni adres bekleniyor…
+257	Bunu kullan
+258	Kaydetme yeri
+259	Barq Download hakkında
+260	Günün ipucu
+261	Biliyor muydunuz…
+262	Başlangıçta ipuçlarını göster
+263	İpucu {} / {}
+264	Barq Download'daki yenilikler
+265	Resmin görünürlüğü
+266	Pencere saydamlığı
+267	Metin boyutu
+268	Varsayılan (Segoe UI)
+269	Yazı tipi
+270	Arka plan resmi
+271	Barq Download'ı tarayıcınıza ekleyin
+272	Eklentinin dosyaları yerine kondu. Bir dakika içinde kendiliğinden yeniden başlar (ya da tarayıcının uzantılar sayfasında onun Yeniden yükle düğmesine tıklayın).
+273	Güncellemeleri denetle
+274	Güncellemeler denetleniyor…
+275	Bu, {} sürümü.
+276	Kategori özellikleri
+277	Kategori ekle
+278	otomatik (Downloads\{})
+279	Bu uzantılara sahip ya da bu sitelerden gelen dosyalar bu kategoriye konur ve onun klasörüne kaydedilir.
+280	Kategoriyi sil
+281	Kategoriye bir ad verin
+282	İndirme listesinde bu sütunları göster:
+283	Aranacak yer
+284	Bulunamadı
+285	Bu bir sağlama toplamı değil: MD5, SHA-1, SHA-256, SHA-384 ya da SHA-512 değerini yapıştırın
+286	1. Bu dosyayı aldığınız web sayfasını açın.
+287	2. İndirme bağlantısına yeniden tıklayın: yeni adres kendiliğinden buraya gelir.
+288	Ya da yeni adresi buraya yapıştırın:
+289	Lütfen geçerli bir http://, https:// ya da ftp:// adresi girin
+290	Sürüm {}
+291	Barq Download'ı yalnızca resmî sayfasından indirin.
+292	yok (temanın renkleri)
+293	Tarayıcınıza tıklayın:
+294	Neredeyse bitti:
+295	Firefox eklenti hata ayıklama sayfasını açtı.\n1. «Geçici eklenti yükle…» düğmesine tıklayın.\n2. Klasör yolunu yapıştırın (Ctrl+V, zaten kopyalandı) ve içindeki «manifest.json» dosyasını açın.\n\nFirefox bu şekilde yüklenen eklentileri kapanınca kaldırır. Kalıcı olması için Firefox imzalı bir eklenti ister: Firefox Developer Edition ve ESR, about:config'te xpinstall.signatures.required false yapılınca onu tutabilir.
+296	{} uzantılar sayfasını açtı.\n1. «Geliştirici modu»nu açın (o sayfadaki bir anahtar).\n2. «Paketlenmemiş öğe yükle»ye tıklayın.\n3. Klasör yolunu yapıştırın (Ctrl+V – zaten kopyalandı) ve «Klasör seç»e tıklayın.\n\nHepsi bu: Barq Download simgesi adres çubuğunun yanında görünür.
+297	Bu adda bir kategori zaten var
+298	Bilinmeyen boyut
+299	Taşı / Yeniden adlandır…
+300	Resmî indirme sayfası (GitHub)
+301	Görünüm ayarları…
+302	Bu bilgisayarda kurulu değil
+303	Oynatma listesi indir
+304	Listeyi al
+305	Oynatma listesinin videoları burada görünür.
+306	Tümünü işaretle
+307	Tüm işaretleri kaldır
+308	En eskiler önce
+309	Kalite
+310	Dosyaları numaralandır
+311	Altyazılar da
+312	Şimdi başlat
+313	Video listesi alınıyor… (birkaç saniye)
+314	{1} videodan {0} tanesi işaretli
+315	Bir videonun parçasını indir
+316	Videoyu al
+317	Kalite:
+318	Başlangıç
+319	Hızlı kesim (önerilir)
+320	Tam kesim
+321	Parçanın önizlemesi
+322	Parçayı indir
+323	Önizleme hazırlanıyor…
+324	{} parçası listeye eklendi.
+325	Bir oynatma listesinin adresini yapıştırın:
+326	Başlık
+327	Süre
+328	Aynı anda dosya
+329	Oynatma listesi adresini yapıştırın (https://…/playlist?list=…)
+330	Liste alınamadı: {}
+331	Bu adreste video bulunamadı.
+332	{} video
+333	Önce istediğiniz videoları işaretleyin
+334	Videoların kaydedileceği yeri seçin
+335	Videonun adresini yapıştırın (sayfası ya da videoya veya akışa bir bağlantı):
+336	Bitiş:
+337	Süre:
+338	Kesim:
+339	Saniyeler sürer ve kaliteyi olduğu gibi korur (hiçbir şey yeniden oluşturulmaz). Bir video yalnızca tam bir karede başlayabilir, bu yüzden parça seçtiğiniz zamandan bir iki saniye önce başlayabilir.
+340	Seçtiğiniz saniyede tam olarak başlar ve biter. Parçanın görüntüsü yeniden oluşturulur, bu yüzden daha uzun sürer (yaklaşık parçanın süresi kadar) ve kalite biraz değişebilir.
+341	Videonun adresini yapıştırın (https://…).
+342	Video alınamadı: {}
+343	Bitiş, başlangıçtan sonra olmalı.
+344	Başlangıç videonun sonundan sonra.
+345	Parça en az yarım saniye olmalı.
+346	Önizleme hazırlanamadı: {}
+347	Videonun süresi: {}
+348	Bu videonun süresi bilinmiyor: zamanları yazın.
+349	Bu bilgisayarda bu tür dosyayı oynatan bir program yok.
+351	Tüm indirmeler
+352	Bitmemiş
+353	Toplu indirme ekle…
+354	Panodan toplu indirme ekle
+355	Site yakalayıcıyı çalıştır…
+356	Oynatma listesi indir…
+357	Bir videonun parçasını indir…
+358	Torrent / magnet bağlantısı ekle…
+359	İndirme klasörünü aç
+360	Şimdi indir
+361	İndirmeyi durdur
+362	Yeniden indir
+363	İndirme adresini yenile…
+364	Adresi kopyala
+365	Dosyayı denetle (SHA-256)
+366	Özellikler
+367	Kaldır
+368	Tümünü seç
+369	Tümüne devam et
+370	Tümünü durdur
+371	Biten tümünü sil
+372	Bul…   Ctrl+F
+373	Sonrakini bul   F3
+374	Aç
+375	Kapat
+376	Ayarlar…
+377	Kategorileri göster
+378	Büyük düğmeler
+379	Küçük düğmeler

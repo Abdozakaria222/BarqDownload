@@ -1,0 +1,190 @@
+380	Añadir URL
+381	Descargar un archivo desde una dirección que escriba o pegue (Ctrl+N).
+382	Añadir lote
+383	Descargar muchos enlaces a la vez, o archivos numerados de una dirección (Ctrl+B).
+384	Reanudar
+385	Seguir las descargas seleccionadas desde donde se detuvieron.
+386	Pausar las descargas seleccionadas; se pueden reanudar más tarde.
+387	Detener todo
+388	Pausar todas las descargas en marcha.
+389	Quitar de la lista las descargas seleccionadas. Los archivos se quedan en su equipo.
+390	Borrar hechas
+391	Quitar de la lista todas las descargas terminadas. Los archivos se quedan en su equipo.
+392	Opciones
+393	Todos los ajustes del programa.
+394	Programador
+395	Iniciar o detener colas a las horas que elija.
+396	Limitador: no
+397	Limitar la velocidad de descarga para que Internet siga sirviendo para otras cosas.
+398	Capturador
+399	Reunir los archivos de un sitio web: imágenes, vídeos, archivos comprimidos…
+400	Lista
+401	Descargar todos o algunos vídeos de una lista de reproducción.
+402	Torrent
+403	Descargar un archivo .torrent o un enlace magnet.
+404	Iniciar cola
+405	Iniciar los archivos de una cola, uno tras otro.
+406	Detener cola
+407	Detener los archivos de una cola.
+408	Categorías
+409	Tareas
+410	A un archivo de lista de descargas (.ef2)…
+411	A un archivo de texto…
+412	Desde un archivo de lista de descargas (.ef2)…
+413	Desde un archivo de texto…
+414	Archivo
+415	Descargas
+416	Cuando terminen todas las descargas
+417	Ver
+418	Ordenar archivos
+419	Barra de herramientas
+420	Columnas…
+421	Idioma
+422	Tema
+423	Ayuda
+424	Añadir Barq Download a mi navegador…
+425	Consejo del día…
+426	Buscar actualizaciones (descargador de vídeos)
+427	Filtrar la lista…
+428	Colas
+429	Nada coincide con «{}».
+430	No hay descargas aquí.
+431	Mover a la cola
+432	Cola principal
+433	Añadir categoría…
+434	{} descargando  ·  {}/s
+435	Listo  ·  {} archivos en la lista
+436	Limitador de velocidad: sí ({} KB/s)
+437	Limitador de velocidad: no
+438	Quitar de la cola
+439	Limitador: sí
+440	{} (en marcha)
+441	Editar cola / programación…
+442	Nueva cola…
+443	Borrar cola
+444	Propiedades…
+445	Reproducir
+446	Mostrar progreso
+447	Reproducir mientras se descarga
+448	Reanudar descarga
+449	Iniciar cola
+450	Detener cola
+451	No hacer nada (dejar el equipo encendido)
+452	Apagar el equipo
+453	Suspender
+454	Salir de Barq Download
+455	Hibernar
+456	Estado
+457	Descargado
+458	Velocidad
+459	Tiempo restante
+460	Se puede reanudar
+461	Estado de la descarga
+462	Usar el limitador de velocidad para esta descarga
+463	Forzar el cierre de los programas al apagar
+464	Mostrar la ventana «Descarga completa»
+465	Opciones al terminar
+466	Junto al reloj
+467	Pausa
+468	Archivos
+469	Personas
+470	Añadir tracker
+471	Trackers
+472	Enviado a otros
+473	Primeras y últimas piezas primero
+474	Volver a comprobar los archivos
+475	Copiar el enlace magnet
+476	Información
+477	El torrent sigue con los archivos marcados.
+478	Tracker añadido.
+479	Posiciones de inicio y progreso de descarga por conexión
+480	Conexiones
+481	Velocidad máxima de descarga (KB/s)
+482	Los cambios se aplican enseguida, incluso mientras se descarga.
+483	Cuando termine esta descarga:
+484	Tiene 30 segundos para cancelar antes de que el equipo se apague, se suspenda o hiberne.
+485	Nombre del archivo
+486	Tamaño
+487	Programa
+488	Marque al menos un archivo
+489	Esta no es una dirección de tracker (udp://, http:// o https://).
+490	Cada pieza del disco se comprueba de nuevo y luego sigue.
+491	Se copió el enlace magnet.
+492	No se pudo crear el enlace magnet.
+493	<< Ocultar detalles
+494	Mostrar detalles >>
+495	Desconocido
+496	Páginas web
+497	Imágenes
+498	Vídeos
+499	Música
+500	Comprimidos / programas
+501	Documentos
+502	Otros
+503	Todos los tipos
+504	Todos los archivos (no páginas web)
+505	Todas las imágenes
+506	Todos los vídeos
+507	Toda la música / audio
+508	Comprimidos y programas
+509	Documentos (PDF, Office)
+510	Tipos de archivo personalizados
+511	Descargar marcados
+512	Filtrar por nombre o dirección…
+513	Usar los textos de los enlaces como descripciones
+514	Guardar todo en
+515	Cola
+516	Iniciar la cola ahora
+517	{} archivo(s) marcado(s)
+518	{} archivo(s) añadido(s) a la cola
+519	Capturador de sitios
+520	Página inicial
+521	jpg png mp4 (tipos personalizados)
+522	Obtener
+523	También otros sitios
+524	No subir a carpetas superiores
+525	Empezar a explorar
+526	Escriba una página inicial y pulse «Empezar a explorar».
+527	Explorando…
+528	Preguntando al servidor por los enlaces: quedan {}
+529	{} de {} páginas exploradas  ·  {} archivos encontrados
+530	Descargar todos los enlaces
+531	Mostrar
+532	Tipo
+533	Texto del enlace
+534	automático (según el tipo de archivo)
+535	Marque primero los archivos que quiera
+536	Niveles a explorar
+537	Páginas a la vez
+538	Algunas páginas crean sus enlaces solo en el navegador (con scripts o como texto). Para ellas: abra la página en el navegador y use clic derecho > «Descargar todos los enlaces con Barq Download».
+539	Escriba la dirección de la página inicial (http:// o https://)
+540	  ·  terminado
+541	  ·  {} páginas rechazadas por el sitio
+542	No hay enlaces en esta página.
+543	Esta página crea sus enlaces en el navegador: ábrala allí y use clic derecho > «Descargar todos los enlaces con Barq Download».
+544	No hacer nada
+545	Iniciar la cola automáticamente
+546	Todos los días
+547	Una vez el (AAAA-MM-DD)
+548	Despertar el equipo de la suspensión para iniciarla
+549	Iniciar la cola cuando se abra Barq Download
+550	Detener la cola a las
+551	Programación
+552	Subir
+553	Bajar
+554	Número de reintentos por archivo si la descarga falla
+555	Guardar todos los archivos de esta cola en
+556	Abrir cada archivo cuando termine de descargarse
+557	Archivos de la cola
+558	Aplicar
+559	Hora de inicio (HH:MM)
+560	Cuando termine la cola
+561	Para Suspender puede que tenga que permitir los temporizadores de reactivación en las opciones de energía de Windows, para que el equipo pueda despertar para el siguiente inicio
+562	Los archivos se descargan en este orden. Añada archivos con clic derecho > Mover a la cola, Añadir lote o «Descargar más tarde».
+563	Dé un nombre a la cola
+564	La hora de inicio debe tener la forma 02:30
+565	La hora de parada debe tener la forma 08:00
+566	La fecha debe tener la forma 2026-12-31
+567	Añadir
+568	{} archivos\n\nPrimero:  {}
+569	Información del archivo

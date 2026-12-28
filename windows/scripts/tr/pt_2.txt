@@ -1,0 +1,177 @@
+192	renomear / mover o arquivo
+196	abrir o arquivo
+198	abrir a pasta dele
+200	copiar o endereço
+203	mover-se na lista (com Shift: selecionar)
+205	selecionar tudo
+207	localizar, localizar o próximo
+209	esta lista
+210	desligar o computador
+211	suspender o computador
+212	hibernar o computador
+213	Abrir
+214	Abrir com…
+215	Abrir pasta
+216	Copiar o caminho da pasta
+217	Testar a ligação
+218	Reparar o complemento
+219	Restaurar
+220	Cancelar
+221	Agora
+222	Parar
+223	Localizar próximo
+224	Parar de esperar
+225	Próxima dica
+226	ex.: Cursos
+227	Nome da categoria
+228	mp4 mkv avi (separados por espaços)
+229	Tipos de arquivo
+230	udemy.com *.coursera.org (opcional)
+231	Sites
+232	Salvar os arquivos em
+233	Colunas
+234	Download concluído
+235	O arquivo foi baixado com sucesso
+236	Endereço
+237	Tamanho do arquivo
+238	Salvo como
+239	Não mostrar de novo
+240	Todos os downloads terminaram.
+241	O Barq Download vai {} em {} segundos.
+242	Localizar arquivo
+243	Localizar
+244	Nome do arquivo
+245	Endereço, referência e página de origem
+246	Diferenciar maiúsculas
+247	Texto inteiro
+248	Propriedades do arquivo – {}
+249	Abrir a página
+250	MD5 / SHA-1 / SHA-256 (opcional)
+251	Resultado: {}
+252	Usar autorização (login no servidor)
+253	Usuário
+254	Senha
+255	Atualizar o endereço do download
+256	Aguardando o novo endereço do navegador…
+257	Usar
+258	Salvar em
+259	Sobre o Barq Download
+260	Dica do dia
+261	Você sabia…
+262	Mostrar dicas ao iniciar
+263	Dica {} de {}
+264	Novidades do Barq Download
+265	Visibilidade da imagem
+266	Opacidade da janela
+267	Tamanho do texto
+268	Padrão (Segoe UI)
+269	Fonte
+270	Imagem de fundo
+271	Adicionar o Barq Download ao seu navegador
+272	Os arquivos do complemento foram recolocados. Ele reinicia sozinho em até um minuto (ou clique em Recarregar nele na página de extensões do navegador).
+273	Procurar atualizações
+274	Procurando atualizações…
+275	Esta é a versão {}.
+276	Propriedades da categoria
+277	Adicionar categoria
+278	automático (Downloads\{})
+279	Arquivos com estas extensões, ou destes sites, vão para esta categoria e são salvos na pasta dela.
+280	Apagar categoria
+281	Dê um nome à categoria
+282	Mostrar estas colunas na lista de downloads:
+283	Localizar em
+284	Não encontrado
+285	Isto não é uma soma de verificação: cole o valor MD5, SHA-1, SHA-256, SHA-384 ou SHA-512
+286	1. Abra a página da web de onde veio este arquivo.
+287	2. Clique no link de download dele de novo: o novo endereço chega aqui sozinho.
+288	Ou cole o novo endereço aqui:
+289	Digite um endereço http://, https:// ou ftp:// válido
+290	Versão {}
+291	Baixe o Barq Download somente da página oficial.
+292	nenhuma (as cores do tema)
+293	Clique no seu navegador:
+294	Quase pronto:
+295	O Firefox abriu a página de depuração de complementos.\n1. Clique em «Carregar extensão temporária…».\n2. Cole o caminho da pasta (Ctrl+V, ele já está copiado) e abra o arquivo «manifest.json» dentro dela.\n\nO Firefox remove os complementos carregados assim quando fecha. Para mantê-lo, o Firefox precisa de um complemento assinado: o Firefox Developer Edition e o ESR podem mantê-lo depois de definir xpinstall.signatures.required como false em about:config.
+296	O {} abriu a página de extensões.\n1. Ligue o «Modo do desenvolvedor» (um botão nessa página).\n2. Clique em «Carregar sem compactação».\n3. Cole o caminho da pasta (Ctrl+V – ele já está copiado) e clique em «Selecionar pasta».\n\nPronto: o ícone do Barq Download aparece ao lado da barra de endereços.
+297	Já existe uma categoria com este nome
+298	Tamanho desconhecido
+299	Mover / Renomear…
+300	Página oficial de download (GitHub)
+301	Aparência…
+302	Não instalado neste computador
+303	Baixar uma playlist
+304	Obter a lista
+305	Os vídeos da playlist aparecem aqui.
+306	Marcar tudo
+307	Desmarcar tudo
+308	Mais antigos primeiro
+309	Qualidade
+310	Numerar os arquivos
+311	Legendas também
+312	Começar agora
+313	Obtendo a lista de vídeos… (alguns segundos)
+314	{} de {} vídeos marcados
+315	Baixar uma parte de um vídeo
+316	Obter o vídeo
+317	Qualidade:
+318	De
+319	Corte rápido (recomendado)
+320	Corte exato
+321	Prévia da parte
+322	Baixar a parte
+323	Preparando a prévia…
+324	A parte {} foi adicionada à lista.
+325	Cole o endereço de uma playlist:
+326	Título
+327	Duração
+328	Arquivos ao mesmo tempo
+329	Cole o endereço da playlist (https://…/playlist?list=…)
+330	Não foi possível obter a lista: {}
+331	Nenhum vídeo foi encontrado neste endereço.
+332	{} vídeos
+333	Marque primeiro os vídeos que você quer
+334	Escolha onde salvar os vídeos
+335	Cole o endereço do vídeo (a página dele, ou um link para o vídeo ou a transmissão):
+336	Até:
+337	Duração:
+338	Corte:
+339	Leva segundos e mantém a qualidade exatamente igual (nada é refeito). Um vídeo só pode começar numa imagem inteira, por isso a parte pode começar um ou dois segundos antes do tempo escolhido.
+340	Começa e termina exatamente no segundo escolhido. A imagem da parte é refeita, por isso demora mais (mais ou menos o tempo que a parte dura) e a qualidade pode mudar um pouco.
+341	Cole o endereço do vídeo (https://…).
+342	Não foi possível obter o vídeo: {}
+343	O fim precisa vir depois do início.
+344	O início está depois do fim do vídeo.
+345	A parte precisa ter pelo menos meio segundo.
+346	Não foi possível preparar a prévia: {}
+347	Duração do vídeo: {}
+348	A duração deste vídeo não é conhecida: digite os tempos.
+349	Nenhum programa deste computador reproduz este tipo de arquivo.
+351	Todos os downloads
+352	Não concluídos
+353	Adicionar download em lote…
+354	Adicionar download em lote da área de transferência
+355	Executar o capturador de sites…
+356	Baixar uma playlist…
+357	Baixar uma parte de um vídeo…
+358	Adicionar um torrent / link magnet…
+359	Abrir a pasta de downloads
+360	Baixar agora
+361	Parar o download
+362	Baixar de novo
+363	Atualizar o endereço do download…
+364	Copiar o endereço
+365	Verificar o arquivo (SHA-256)
+366	Propriedades
+367	Remover
+368	Selecionar tudo
+369	Retomar tudo
+370	Parar tudo
+371	Apagar todos os concluídos
+372	Localizar…   Ctrl+F
+373	Localizar próximo   F3
+374	Ligar
+375	Desligar
+376	Configurações…
+377	Mostrar categorias
+378	Botões grandes
+379	Botões pequenos

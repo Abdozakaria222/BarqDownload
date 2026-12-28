@@ -1,0 +1,177 @@
+192	die Datei umbenennen / verschieben
+196	die Datei öffnen
+198	ihren Ordner öffnen
+200	die Adresse kopieren
+203	in der Liste bewegen (mit Umschalt: auswählen)
+205	alles auswählen
+207	suchen, weitersuchen
+209	diese Liste
+210	den Computer herunterfahren
+211	den Computer in den Energiesparmodus versetzen
+212	den Computer in den Ruhezustand versetzen
+213	Öffnen
+214	Öffnen mit…
+215	Ordner öffnen
+216	Ordnerpfad kopieren
+217	Verbindung testen
+218	Add-in reparieren
+219	Zurücksetzen
+220	Abbrechen
+221	Jetzt
+222	Stopp
+223	Weitersuchen
+224	Nicht mehr warten
+225	Nächster Tipp
+226	z. B. Kurse
+227	Name der Kategorie
+228	mp4 mkv avi (durch Leerzeichen getrennt)
+229	Dateitypen
+230	udemy.com *.coursera.org (optional)
+231	Websites
+232	Dateien speichern in
+233	Spalten
+234	Download abgeschlossen
+235	Die Datei wurde erfolgreich heruntergeladen
+236	Adresse
+237	Dateigröße
+238	Gespeichert als
+239	Nicht mehr anzeigen
+240	Alle Downloads sind fertig.
+241	Barq Download wird in {1} Sekunden {0}.
+242	Datei suchen
+243	Suchen nach
+244	Dateiname
+245	Adresse, Referrer und Ursprungsseite
+246	Groß-/Kleinschreibung beachten
+247	Ganze Zeichenfolge
+248	Dateieigenschaften – {}
+249	Seite öffnen
+250	MD5 / SHA-1 / SHA-256 (optional)
+251	Ergebnis: {}
+252	Autorisierung verwenden (Server-Anmeldung)
+253	Benutzer
+254	Passwort
+255	Download-Adresse erneuern
+256	Warte auf die neue Adresse aus dem Browser…
+257	Verwenden
+258	Speichern unter
+259	Über Barq Download
+260	Tipp des Tages
+261	Wussten Sie schon…
+262	Tipps beim Start anzeigen
+263	Tipp {} von {}
+264	Neues in Barq Download
+265	Sichtbarkeit des Bildes
+266	Fenster-Deckkraft
+267	Textgröße
+268	Standard (Segoe UI)
+269	Schriftart
+270	Hintergrundbild
+271	Barq Download zu Ihrem Browser hinzufügen
+272	Die Dateien des Add-ins wurden zurückgelegt. Es startet innerhalb einer Minute von selbst neu (oder klicken Sie auf der Erweiterungsseite des Browsers bei ihm auf Neu laden).
+273	Nach Updates suchen
+274	Suche nach Updates…
+275	Dies ist Version {}.
+276	Eigenschaften der Kategorie
+277	Kategorie hinzufügen
+278	automatisch (Downloads\{})
+279	Dateien mit diesen Endungen oder von diesen Websites kommen in diese Kategorie und werden in ihrem Ordner gespeichert.
+280	Kategorie löschen
+281	Geben Sie der Kategorie einen Namen
+282	Diese Spalten in der Download-Liste zeigen:
+283	Suchen in
+284	Nicht gefunden
+285	Das ist keine Prüfsumme: fügen Sie ihren MD5-, SHA-1-, SHA-256-, SHA-384- oder SHA-512-Wert ein
+286	1. Öffnen Sie die Webseite, von der diese Datei stammt.
+287	2. Klicken Sie ihren Download-Link erneut: die neue Adresse kommt von selbst hierher.
+288	Oder fügen Sie die neue Adresse hier ein:
+289	Bitte geben Sie eine gültige http://-, https://- oder ftp://-Adresse ein
+290	Version {}
+291	Laden Sie Barq Download nur von seiner offiziellen Seite herunter.
+292	keines (die Farben des Designs)
+293	Klicken Sie auf Ihren Browser:
+294	Fast fertig:
+295	Firefox hat seine Add-on-Debugging-Seite geöffnet.\n1. Klicken Sie auf „Temporäres Add-on laden…“.\n2. Fügen Sie den Ordnerpfad ein (Strg+V, er ist schon kopiert) und öffnen Sie darin die Datei „manifest.json“.\n\nFirefox entfernt so geladene Add-ons beim Schließen. Um es zu behalten, braucht Firefox ein signiertes Add-on: Firefox Developer Edition und ESR können es behalten, wenn Sie in about:config xpinstall.signatures.required auf false setzen.
+296	{} hat seine Erweiterungsseite geöffnet.\n1. Schalten Sie den „Entwicklermodus“ ein (ein Schalter auf dieser Seite).\n2. Klicken Sie auf „Entpackte Erweiterung laden“.\n3. Fügen Sie den Ordnerpfad ein (Strg+V – er ist schon kopiert) und klicken Sie auf „Ordner auswählen“.\n\nDas ist alles: das Barq-Download-Symbol erscheint neben der Adressleiste.
+297	Es gibt schon eine Kategorie mit diesem Namen
+298	Unbekannte Größe
+299	Verschieben / Umbenennen…
+300	Offizielle Download-Seite (GitHub)
+301	Darstellung…
+302	Nicht auf diesem Computer installiert
+303	Eine Playlist herunterladen
+304	Liste holen
+305	Die Videos der Playlist erscheinen hier.
+306	Alle markieren
+307	Alle abwählen
+308	Älteste zuerst
+309	Qualität
+310	Dateien nummerieren
+311	Auch Untertitel
+312	Jetzt starten
+313	Liste der Videos wird geholt… (einige Sekunden)
+314	{} von {} Videos markiert
+315	Einen Teil eines Videos herunterladen
+316	Video holen
+317	Qualität:
+318	Von
+319	Schneller Schnitt (empfohlen)
+320	Genauer Schnitt
+321	Vorschau des Teils
+322	Teil herunterladen
+323	Vorschau wird vorbereitet…
+324	Der Teil {} wurde zur Liste hinzugefügt.
+325	Fügen Sie die Adresse einer Playlist ein:
+326	Titel
+327	Länge
+328	Dateien gleichzeitig
+329	Fügen Sie die Playlist-Adresse ein (https://…/playlist?list=…)
+330	Die Liste konnte nicht geholt werden: {}
+331	Unter dieser Adresse wurden keine Videos gefunden.
+332	{} Videos
+333	Markieren Sie zuerst die gewünschten Videos
+334	Wählen Sie, wo die Videos gespeichert werden
+335	Fügen Sie die Adresse des Videos ein (seine Seite oder einen Link zum Video oder Stream):
+336	Bis:
+337	Länge:
+338	Schnitt:
+339	Dauert Sekunden und behält die Qualität genau bei (nichts wird neu erstellt). Ein Video kann nur bei einem ganzen Bild beginnen, darum kann der Teil ein, zwei Sekunden vor der gewählten Zeit anfangen.
+340	Beginnt und endet genau in der gewählten Sekunde. Das Bild des Teils wird neu erstellt, darum dauert es länger (etwa so lange, wie der Teil läuft), und die Qualität kann sich etwas ändern.
+341	Fügen Sie die Adresse des Videos ein (https://…).
+342	Das Video konnte nicht geholt werden: {}
+343	Das Ende muss nach dem Anfang kommen.
+344	Der Anfang liegt nach dem Ende des Videos.
+345	Der Teil muss mindestens eine halbe Sekunde lang sein.
+346	Die Vorschau konnte nicht vorbereitet werden: {}
+347	Länge des Videos: {}
+348	Die Länge dieses Videos ist unbekannt: geben Sie die Zeiten ein.
+349	Kein Programm auf diesem Computer spielt diese Art von Datei ab.
+351	Alle Downloads
+352	Unfertige
+353	Sammel-Download hinzufügen…
+354	Sammel-Download aus der Zwischenablage hinzufügen
+355	Site-Grabber starten…
+356	Eine Playlist herunterladen…
+357	Einen Teil eines Videos herunterladen…
+358	Torrent / Magnet-Link hinzufügen…
+359	Download-Ordner öffnen
+360	Jetzt herunterladen
+361	Download stoppen
+362	Neu herunterladen
+363	Download-Adresse erneuern…
+364	Adresse kopieren
+365	Datei prüfen (SHA-256)
+366	Eigenschaften
+367	Entfernen
+368	Alles auswählen
+369	Alle fortsetzen
+370	Alle stoppen
+371	Alle fertigen löschen
+372	Suchen…   Strg+F
+373	Weitersuchen   F3
+374	Einschalten
+375	Ausschalten
+376	Einstellungen…
+377	Kategorien anzeigen
+378	Große Schaltflächen
+379	Kleine Schaltflächen

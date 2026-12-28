@@ -1,0 +1,190 @@
+380	Ajouter URL
+381	Télécharger un fichier depuis une adresse saisie ou collée (Ctrl+N).
+382	Ajouter lot
+383	Télécharger beaucoup de liens à la fois, ou des fichiers numérotés depuis une adresse (Ctrl+B).
+384	Reprendre
+385	Continuer les téléchargements sélectionnés là où ils se sont arrêtés.
+386	Mettre en pause les téléchargements sélectionnés ; ils pourront reprendre plus tard.
+387	Tout arrêter
+388	Mettre en pause tous les téléchargements en cours.
+389	Retirer de la liste les téléchargements sélectionnés. Les fichiers restent sur votre ordinateur.
+390	Suppr. terminés
+391	Retirer de la liste tous les téléchargements terminés. Les fichiers restent sur votre ordinateur.
+392	Options
+393	Tous les réglages du programme.
+394	Planificateur
+395	Démarrer ou arrêter des files d'attente aux heures choisies.
+396	Limiteur : désactivé
+397	Limiter la vitesse de téléchargement pour garder Internet utilisable pour autre chose.
+398	Aspirateur
+399	Rassembler les fichiers d'un site web : images, vidéos, archives…
+400	Playlist
+401	Télécharger toutes les vidéos d'une playlist, ou une partie.
+402	Torrent
+403	Télécharger un fichier .torrent ou un lien magnet.
+404	Démarrer la file
+405	Démarrer les fichiers d'une file d'attente, l'un après l'autre.
+406	Arrêter la file
+407	Arrêter les fichiers d'une file d'attente.
+408	Catégories
+409	Tâches
+410	Vers un fichier de liste (.ef2)…
+411	Vers un fichier texte…
+412	Depuis un fichier de liste (.ef2)…
+413	Depuis un fichier texte…
+414	Fichier
+415	Téléchargements
+416	Quand tous les téléchargements sont terminés
+417	Affichage
+418	Trier les fichiers
+419	Barre d'outils
+420	Colonnes…
+421	Langue
+422	Thème
+423	Aide
+424	Ajouter Barq Download à mon navigateur…
+425	Astuce du jour…
+426	Rechercher des mises à jour (téléchargeur de vidéos)
+427	Filtrer la liste…
+428	Files d'attente
+429	Rien ne correspond à « {} ».
+430	Aucun téléchargement ici.
+431	Déplacer vers la file
+432	File d'attente principale
+433	Ajouter une catégorie…
+434	{} en cours  ·  {}/s
+435	Prêt  ·  {} fichiers dans la liste
+436	Limiteur de vitesse : activé ({} Ko/s)
+437	Limiteur de vitesse : désactivé
+438	Retirer de la file
+439	Limiteur : activé
+440	{} (en cours)
+441	Modifier la file / le planning…
+442	Nouvelle file d'attente…
+443	Supprimer la file
+444	Propriétés…
+445	Lire
+446	Afficher la progression
+447	Lire pendant le téléchargement
+448	Reprendre le téléchargement
+449	Démarrer la file
+450	Arrêter la file
+451	Ne rien faire (laisser l'ordinateur allumé)
+452	Éteindre l'ordinateur
+453	Veille
+454	Quitter Barq Download
+455	Veille prolongée
+456	État
+457	Téléchargé
+458	Débit
+459	Temps restant
+460	Possibilité de reprise
+461	État du téléchargement
+462	Utiliser le limiteur de vitesse pour ce téléchargement
+463	Forcer la fermeture des programmes à l'extinction
+464	Afficher la fenêtre « Téléchargement terminé »
+465	Options à la fin
+466	À côté de l'horloge
+467	Pause
+468	Fichiers
+469	Personnes
+470	Ajouter un tracker
+471	Trackers
+472	Envoyé aux autres
+473	Premiers et derniers morceaux d'abord
+474	Revérifier les fichiers
+475	Copier le lien magnet
+476	Infos
+477	Le torrent continue avec les fichiers cochés.
+478	Tracker ajouté.
+479	Positions de départ et progression par connexion
+480	Connexions
+481	Vitesse de téléchargement maximale (Ko/s)
+482	Les changements s'appliquent tout de suite, même pendant le téléchargement.
+483	Quand ce téléchargement est terminé :
+484	Vous avez 30 secondes pour annuler avant que l'ordinateur s'éteigne, se mette en veille ou en veille prolongée.
+485	Nom du fichier
+486	Taille
+487	Programme
+488	Cochez au moins un fichier
+489	Ce n'est pas une adresse de tracker (udp://, http:// ou https://).
+490	Chaque morceau sur le disque est revérifié, puis le téléchargement continue.
+491	Le lien magnet a été copié.
+492	Le lien magnet n'a pas pu être créé.
+493	<< Masquer les détails
+494	Afficher les détails >>
+495	Inconnue
+496	Pages web
+497	Images
+498	Vidéos
+499	Musique
+500	Archives / programmes
+501	Documents
+502	Autres
+503	Tous les types
+504	Tous les fichiers (pas les pages web)
+505	Toutes les images
+506	Toutes les vidéos
+507	Toute la musique / l'audio
+508	Archives et programmes
+509	Documents (PDF, Office)
+510	Types de fichiers personnalisés
+511	Télécharger les cochés
+512	Filtrer par nom ou adresse…
+513	Utiliser le texte des liens comme description
+514	Tout enregistrer dans
+515	File d'attente
+516	Démarrer la file maintenant
+517	{} fichier(s) coché(s)
+518	{} fichier(s) ajouté(s) à la file
+519	Aspirateur de site
+520	Page de départ
+521	jpg png mp4 (types personnalisés)
+522	Récupérer
+523	Autres sites aussi
+524	Ne pas remonter aux dossiers parents
+525	Lancer l'exploration
+526	Saisissez une page de départ et cliquez sur « Lancer l'exploration ».
+527	Exploration…
+528	Interrogation du serveur sur les liens : {} restants
+529	{} pages explorées sur {}  ·  {} fichiers trouvés
+530	Télécharger tous les liens
+531	Afficher
+532	Type
+533	Texte du lien
+534	automatique (selon le type de fichier)
+535	Cochez d'abord les fichiers voulus
+536	Niveaux à explorer
+537	Pages en même temps
+538	Certaines pages créent leurs liens seulement dans le navigateur (par scripts, ou en texte simple). Pour elles : ouvrez la page dans le navigateur et faites clic droit > « Télécharger tous les liens avec Barq Download ».
+539	Saisissez l'adresse de la page de départ (http:// ou https://)
+540	  ·  terminé
+541	  ·  {} pages refusées par le site
+542	Aucun lien sur cette page.
+543	Cette page crée ses liens dans le navigateur : ouvrez-la là et faites clic droit > « Télécharger tous les liens avec Barq Download ».
+544	Ne rien faire
+545	Démarrer la file automatiquement
+546	Tous les jours
+547	Une fois le (AAAA-MM-JJ)
+548	Sortir l'ordinateur de veille pour la démarrer
+549	Démarrer la file au lancement de Barq Download
+550	Arrêter la file à
+551	Planning
+552	Monter
+553	Descendre
+554	Nombre de nouvelles tentatives par fichier en cas d'échec
+555	Enregistrer tous les fichiers de cette file dans
+556	Ouvrir chaque fichier une fois téléchargé
+557	Fichiers de la file
+558	Appliquer
+559	Heure de départ (HH:MM)
+560	Quand la file est terminée
+561	Pour la veille, il faut parfois autoriser les minuteurs de réveil dans les options d'alimentation de Windows, pour que l'ordinateur se réveille au prochain départ
+562	Les fichiers se téléchargent dans cet ordre. Ajoutez des fichiers par clic droit > Déplacer vers la file, Ajouter lot ou « Télécharger plus tard ».
+563	Donnez un nom à la file d'attente
+564	L'heure de départ doit ressembler à 02:30
+565	L'heure d'arrêt doit ressembler à 08:00
+566	La date doit ressembler à 2026-12-31
+567	Ajouter
+568	{} fichiers\n\nPremier :  {}
+569	Informations du fichier

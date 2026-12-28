@@ -1,0 +1,177 @@
+192	renommer / déplacer le fichier
+196	ouvrir le fichier
+198	ouvrir son dossier
+200	copier l'adresse
+203	se déplacer dans la liste (avec Maj : sélectionner)
+205	tout sélectionner
+207	rechercher, rechercher le suivant
+209	cette liste
+210	éteindre l'ordinateur
+211	mettre l'ordinateur en veille
+212	mettre l'ordinateur en veille prolongée
+213	Ouvrir
+214	Ouvrir avec…
+215	Ouvrir le dossier
+216	Copier le chemin du dossier
+217	Tester la liaison
+218	Réparer le module
+219	Réinitialiser
+220	Annuler
+221	Maintenant
+222	Arrêter
+223	Suivant
+224	Ne plus attendre
+225	Astuce suivante
+226	ex. Cours
+227	Nom de la catégorie
+228	mp4 mkv avi (séparés par des espaces)
+229	Types de fichiers
+230	udemy.com *.coursera.org (facultatif)
+231	Sites
+232	Enregistrer les fichiers dans
+233	Colonnes
+234	Téléchargement terminé
+235	Le fichier a bien été téléchargé
+236	Adresse
+237	Taille du fichier
+238	Enregistré sous
+239	Ne plus afficher
+240	Tous les téléchargements sont terminés.
+241	Barq Download va {} dans {} secondes.
+242	Rechercher un fichier
+243	Rechercher
+244	Nom du fichier
+245	Adresse, référent et page web d'origine
+246	Respecter la casse
+247	Chaîne entière
+248	Propriétés du fichier – {}
+249	Ouvrir la page
+250	MD5 / SHA-1 / SHA-256 (facultatif)
+251	Résultat : {}
+252	Utiliser une authentification (connexion au serveur)
+253	Identifiant
+254	Mot de passe
+255	Actualiser l'adresse de téléchargement
+256	En attente de la nouvelle adresse depuis le navigateur…
+257	L'utiliser
+258	Enregistrer dans
+259	À propos de Barq Download
+260	Astuce du jour
+261	Le saviez-vous…
+262	Afficher les astuces au démarrage
+263	Astuce {} sur {}
+264	Nouveautés de Barq Download
+265	Visibilité de l'image
+266	Opacité de la fenêtre
+267	Taille du texte
+268	Par défaut (Segoe UI)
+269	Police
+270	Image de fond
+271	Ajouter Barq Download à votre navigateur
+272	Les fichiers du module ont été remis en place. Il redémarre tout seul dans la minute (ou cliquez sur Recharger dans la page des extensions du navigateur).
+273	Rechercher des mises à jour
+274	Recherche de mises à jour…
+275	Vous avez la version {}.
+276	Propriétés de la catégorie
+277	Ajouter une catégorie
+278	automatique (Téléchargements\{})
+279	Les fichiers avec ces extensions, ou venant de ces sites, sont placés dans cette catégorie et enregistrés dans son dossier.
+280	Supprimer la catégorie
+281	Donnez un nom à la catégorie
+282	Afficher ces colonnes dans la liste des téléchargements :
+283	Rechercher dans
+284	Introuvable
+285	Ce n'est pas une somme de contrôle : collez sa valeur MD5, SHA-1, SHA-256, SHA-384 ou SHA-512
+286	1. Ouvrez la page web d'où vient ce fichier.
+287	2. Cliquez de nouveau sur son lien de téléchargement : la nouvelle adresse arrive ici toute seule.
+288	Ou collez la nouvelle adresse ici :
+289	Veuillez saisir une adresse http://, https:// ou ftp:// valide
+290	Version {}
+291	Téléchargez Barq Download uniquement depuis sa page officielle.
+292	aucune (les couleurs du thème)
+293	Cliquez sur votre navigateur :
+294	Presque fini :
+295	Firefox a ouvert sa page de débogage des modules.\n1. Cliquez sur « Charger un module complémentaire temporaire… ».\n2. Collez le chemin du dossier (Ctrl+V, il est déjà copié) et ouvrez le fichier « manifest.json » qu'il contient.\n\nFirefox retire les modules chargés ainsi à sa fermeture. Pour le garder, Firefox demande un module signé : Firefox Developer Edition et ESR peuvent le garder après avoir mis xpinstall.signatures.required à false dans about:config.
+296	{} a ouvert sa page des extensions.\n1. Activez le « Mode développeur » (un interrupteur sur cette page).\n2. Cliquez sur « Charger l'extension non empaquetée ».\n3. Collez le chemin du dossier (Ctrl+V – il est déjà copié) et cliquez sur « Sélectionner un dossier ».\n\nC'est tout : l'icône de Barq Download apparaît à côté de la barre d'adresse.
+297	Une catégorie porte déjà ce nom
+298	Taille inconnue
+299	Déplacer / Renommer…
+300	Page officielle de téléchargement (GitHub)
+301	Apparence…
+302	Non installé sur cet ordinateur
+303	Télécharger une playlist
+304	Obtenir la liste
+305	Les vidéos de la playlist s'affichent ici.
+306	Tout cocher
+307	Tout décocher
+308	Les plus anciennes d'abord
+309	Qualité
+310	Numéroter les fichiers
+311	Sous-titres aussi
+312	Démarrer maintenant
+313	Récupération de la liste des vidéos… (quelques secondes)
+314	{} vidéos cochées sur {}
+315	Télécharger une partie d'une vidéo
+316	Obtenir la vidéo
+317	Qualité :
+318	De
+319	Découpe rapide (recommandée)
+320	Découpe exacte
+321	Aperçu de la partie
+322	Télécharger la partie
+323	Préparation de l'aperçu…
+324	La partie {} a été ajoutée à la liste.
+325	Collez l'adresse d'une playlist :
+326	Titre
+327	Durée
+328	Fichiers en même temps
+329	Collez l'adresse de la playlist (https://…/playlist?list=…)
+330	Impossible d'obtenir la liste : {}
+331	Aucune vidéo trouvée à cette adresse.
+332	{} vidéos
+333	Cochez d'abord les vidéos voulues
+334	Choisissez où enregistrer les vidéos
+335	Collez l'adresse de la vidéo (sa page, ou un lien vers la vidéo ou le flux) :
+336	À :
+337	Durée :
+338	Découpe :
+339	Prend quelques secondes et garde exactement la qualité (rien n'est refait). Une vidéo ne peut commencer que sur une image complète : la partie peut donc commencer une ou deux secondes avant l'heure choisie.
+340	Commence et finit à la seconde exacte choisie. L'image de la partie est refaite : c'est plus long (à peu près la durée de la partie) et la qualité peut changer un peu.
+341	Collez l'adresse de la vidéo (https://…).
+342	Impossible d'obtenir la vidéo : {}
+343	La fin doit venir après le début.
+344	Le début est après la fin de la vidéo.
+345	La partie doit durer au moins une demi-seconde.
+346	Impossible de préparer l'aperçu : {}
+347	Durée de la vidéo : {}
+348	La durée de cette vidéo est inconnue : saisissez les temps.
+349	Aucun programme de cet ordinateur ne lit ce type de fichier.
+351	Tous les téléchargements
+352	Inachevés
+353	Ajouter un téléchargement groupé…
+354	Ajouter un téléchargement groupé depuis le presse-papiers
+355	Lancer l'aspirateur de site…
+356	Télécharger une playlist…
+357	Télécharger une partie d'une vidéo…
+358	Ajouter un torrent / lien magnet…
+359	Ouvrir le dossier de téléchargement
+360	Télécharger maintenant
+361	Arrêter le téléchargement
+362	Retélécharger
+363	Actualiser l'adresse de téléchargement…
+364	Copier l'adresse
+365	Vérifier le fichier (SHA-256)
+366	Propriétés
+367	Retirer
+368	Tout sélectionner
+369	Tout reprendre
+370	Tout arrêter
+371	Supprimer tous les terminés
+372	Rechercher…   Ctrl+F
+373	Rechercher le suivant   F3
+374	Activer
+375	Désactiver
+376	Réglages…
+377	Afficher les catégories
+378	Grands boutons
+379	Petits boutons
