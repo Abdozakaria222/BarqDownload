@@ -1,4 +1,4 @@
-# برق للتحميل — Barq Download (Android)
+# برق للتحميل — Barq Download (Windows و Android)
 
 مدير تحميل لأندرويد بنفس مميزات برنامج الويندوز **Ezoo Download** (نسخة 1.0.12). التطبيق مكتوب من الصفر بـ Kotlin، والمميزات أخذناها من تحليل البرنامج الأصلي.
 
@@ -9,6 +9,13 @@
 - **[BarqDownload-armeabi-v7a.apk](../../releases/download/latest/BarqDownload-armeabi-v7a.apk)**: للأجهزة القديمة وبعض بوكسات التلفزيون.
 
 كل push على `main` بيبني نسخة جديدة لوحده (Actions ← Build APK). النسخة الجديدة بتتثبت فوق القديمة على طول، لأنها موقّعة بنفس المفتاح.
+
+## نسخة الويندوز
+- **[BarqDownload-Setup.exe](../../releases/download/windows/BarqDownload-Setup.exe)**: ويندوز 10 و 11 (64 بت). التثبيت لحسابك بس ومش محتاج صلاحيات الأدمن. الـ SHA-256 في [SHA256SUMS.txt](../../releases/download/windows/SHA256SUMS.txt).
+- نفس مميزات Ezoo Download 1.0.12 للويندوز: تقسيم الملف لحد 64 اتصال، قوائم انتظار ومجدول (مع إيقاظ الكمبيوتر)، محدد سرعة عام ولكل تحميل، حد أقصى للتحميل، جامع المواقع، قوائم التشغيل وجزء من فيديو، تورنت، FTP/FTPS، فحص الملف، إضافة للمتصفح (Chrome وEdge وBrave وOpera وVivaldi وFirefox)، 8 لغات و13 مظهر، وتحديث تلقائي.
+- كل push على `windows/` بيبني نسخة جديدة (Actions ← Build Windows): اختبارات للمحرك، ثم PyInstaller، ثم اختبار للبرنامج المبني (تحميل حقيقي ومساعد المتصفح وصور كل النوافذ)، ثم Inno Setup واختبار التثبيت وإلغائه.
+- الإضافة: Help ← Add Barq Download to my browser، واختار متصفحك. في فايرفوكس العادي الإضافة غير الموقّعة بتشتغل لحد ما تقفله بس.
+- الكود في مجلد `windows/` (Python + PySide6 + libtorrent + yt-dlp + FFmpeg + QuickJS).
 
 ## المميزات (زي النسخة الأصلية)
 | الويندوز | الأندرويد |

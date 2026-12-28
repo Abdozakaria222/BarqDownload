@@ -91,6 +91,58 @@ def run(args):
 
     check("api", t_api)
 
+    def t_video_local():
+        """yt-dlp + FFmpeg from the program folder, on a video served from this computer."""
+        import functools
+        import http.server
+        import threading
+        from . import manager, model
+        www = os.path.join(out, "www")
+        os.makedirs(www, exist_ok=True)
+        clip = os.path.join(www, "clip.mp4")
+        ff = tools.ffmpeg_path()
+        r = subprocess.run([ff, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=25", "-f", "lavfi",
+                            "-i", "sine=frequency=440:sample_rate=44100", "-t", "8", "-c:v", "libx264", "-preset", "veryfast",
+                            "-g", "25", "-c:a", "aac", "-movflags", "+faststart", clip], capture_output=True, timeout=120,
+                           **tools.popen_flags())
+        if r.returncode != 0 or not os.path.exists(clip):
+            raise IOError("ffmpeg could not make the test video: " + r.stderr.decode("utf-8", "replace")[-300:])
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=www)
+        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        s = config.Settings()
+        s.main_dir = os.path.join(out, "downloads")
+        m = manager.Manager(s)
+        results = {}
+        try:
+            for name, q, extra in (("v-best.mp4", "best", {}), ("v-audio.mp3", "mp3", {}),
+                                   ("v-part.mp4", "best", {"v_start": 2.0, "v_end": 5.0})):
+                it = m.new_item(f"{base}/clip.mp4", kind=model.VIDEO, file_name=name, v_quality=q, **extra)
+                m.add(it, start=True)
+                end = time.time() + 180
+                while time.time() < end and it.status not in (model.DONE, model.ERROR):
+                    time.sleep(0.3)
+                path = os.path.join(it.dir, it.file_name)
+                if it.status != model.DONE or not os.path.exists(path):
+                    from .i18n import tx
+                    raise IOError(f"{name}: {it.status} {tx(it.error)}")
+                results[name] = os.path.getsize(path)
+            it = m.new_item(f"{base}/clip.mp4", file_name="plain.mp4")
+            m.add(it, start=True)
+            end = time.time() + 60
+            while time.time() < end and it.status not in (model.DONE, model.ERROR):
+                time.sleep(0.2)
+            if it.status != model.DONE:
+                raise IOError(f"plain download: {it.status}")
+            results["plain.mp4"] = it.size
+        finally:
+            m.shutdown()
+            httpd.shutdown()
+        return results
+
+    check("video_local", t_video_local)
+
     if getattr(sys, "frozen", False):
         def t_native():
             import struct
