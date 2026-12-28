@@ -731,5 +731,6 @@ T = {
 "Video": "Vídeo",
 "{}/{} parts": "{}/{} partes",
 "Delete": "Apagar",
-"sidebar|Finished": "Concluídos"
+"sidebar|Finished": "Concluídos",
+"The site asks to confirm you are not a robot. Open the link in the browser, confirm there, then click Resume.": "O site pede para confirmar que você não é um robô. Abra o link no navegador, confirme lá e depois clique em Retomar."
 }

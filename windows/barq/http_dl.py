@@ -35,6 +35,7 @@ class SegmentedDownloader:
         self._seg_lock = threading.Lock()
         self._conns = set()
         self._conns_lock = threading.Lock()
+        self._conn_of = {}
         self.url = item.url
         self.part = None
         self.thread = None
@@ -120,11 +121,18 @@ class SegmentedDownloader:
         self.workers = []
         for _ in range(workers):
             self._spawn()
+        last = {}
+        slow_since = {}
+        tick = time.monotonic()
         while True:
             alive = [t for t in self.workers if t.is_alive()]
             if not alive:
                 break
             alive[0].join(0.3)
+            now = time.monotonic()
+            if can_split and now - tick >= 2.0 and not self.limiter.rate and not self.global_limiter.rate:
+                tick = now
+                self._watch_slow(last, slow_since, now)
 
         if self.failure is not None:
             self.on_fail(self.failure)
@@ -137,6 +145,31 @@ class SegmentedDownloader:
             self.on_done()
         else:
             self.on_fail(UserError("The download stopped before the end. Click Resume to go on."))
+
+    def _watch_slow(self, last, slow_since, now):
+        """A connection much slower than the others is made again, so the speed stays steady."""
+        speeds = {}
+        for sg in list(self.item.segments):
+            if sg.active and not sg.done:
+                prev = last.get(id(sg), sg.downloaded)
+                speeds[id(sg)] = (sg, max(0, sg.downloaded - prev) / 2.0)
+            last[id(sg)] = sg.downloaded
+        if len(speeds) < 3:
+            return
+        values = sorted(v for _sg, v in speeds.values())
+        median = values[len(values) // 2]
+        if median < 64 * 1024:
+            return
+        for key, (sg, v) in speeds.items():
+            if v < median / 8 and sg.remaining > MIN_SPLIT:
+                slow_since.setdefault(key, now)
+                if now - slow_since[key] > 10:
+                    slow_since.pop(key, None)
+                    conn = self._conn_of.get(key)
+                    if conn is not None:
+                        conn.abort()
+            else:
+                slow_since.pop(key, None)
 
     def _spawn(self):
         with self._seg_lock:
@@ -226,6 +259,7 @@ class SegmentedDownloader:
                 r = net.open_url(self._req(), self.cfg, range_=rng, url=self.url)
                 with self._conns_lock:
                     self._conns.add(r)
+                self._conn_of[id(seg)] = r
                 if self.stopped:
                     return
                 if r.status >= 400:
@@ -277,6 +311,12 @@ class SegmentedDownloader:
                 raise
             except net.HttpError as e:
                 if self.stopped:
+                    return
+                others = [x for x in self.item.segments if x is not seg and x.active and not x.done]
+                if can_split and e.code in (403, 429, 503, 509) and others and seg.downloaded >= 0:
+                    # the site refuses extra connections: go on with fewer
+                    with self._seg_lock:
+                        self.item.connections = max(1, min(self.item.connections, len(others)))
                     return
                 attempt += 1
                 if e.code in (401, 403, 404, 410) or attempt > self.retries:

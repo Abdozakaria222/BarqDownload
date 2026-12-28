@@ -634,6 +634,8 @@ class Manager:
         if isinstance(e, net.NotResumable):
             return [N_("The server had trouble and can't resume this file, so it starts again from the beginning."), []]
         if isinstance(e, net.HttpError):
+            if getattr(e, "challenge", False):
+                return [N_("The site asks to confirm you are not a robot. Open the link in the browser, confirm there, then click Resume."), []]
             if e.code in (404, 410):
                 return [N_("The file is not on the server (HTTP {}): the link may have expired or the file was removed. "
                            "Use Refresh download address with a new link from its web page."), [e.code]]

@@ -731,5 +731,6 @@ T = {
 "Video": "Видео",
 "{}/{} parts": "{}/{} частей",
 "Delete": "Удалить",
-"sidebar|Finished": "Завершённые"
+"sidebar|Finished": "Завершённые",
+"The site asks to confirm you are not a robot. Open the link in the browser, confirm there, then click Resume.": "Сайт просит подтвердить, что вы не робот. Откройте ссылку в браузере, подтвердите там, затем нажмите «Продолжить»."
 }

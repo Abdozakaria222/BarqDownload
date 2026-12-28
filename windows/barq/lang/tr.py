@@ -731,5 +731,6 @@ T = {
 "Video": "Video",
 "{}/{} parts": "{}/{} parça",
 "Delete": "Sil",
-"sidebar|Finished": "Bitenler"
+"sidebar|Finished": "Bitenler",
+"The site asks to confirm you are not a robot. Open the link in the browser, confirm there, then click Resume.": "Site robot olmadığınızı doğrulamanızı istiyor. Bağlantıyı tarayıcıda açın, orada doğrulayın, sonra Devam et'e tıklayın."
 }

@@ -356,7 +356,11 @@ def probe(req, cfg, url=None):
             r.close()
             r = open_url(req, cfg, None, url=url)
         if r.status >= 400:
-            raise HttpError(r.status, f"HTTP {r.status} {r.reason or ''}".strip())
+            e = HttpError(r.status, f"HTTP {r.status} {r.reason or ''}".strip())
+            e.challenge = (r.header("cf-mitigated") or "").lower() == "challenge" or (
+                r.status in (403, 503) and "cloudflare" in (r.header("Server") or "").lower()
+                and "text/html" in (r.header("Content-Type") or ""))
+            raise e
         return _probe_info(r)
     finally:
         r.abort()
