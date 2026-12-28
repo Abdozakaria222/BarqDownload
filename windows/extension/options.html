@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Barq Download</title>
+<style>
+body { font: 14px/1.5 system-ui, "Segoe UI", sans-serif; color: #1d2330; background: #f3f5f9; max-width: 640px; margin: 30px auto; }
+h1 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+h1 img { width: 36px; }
+section { background: #fff; border-radius: 10px; padding: 14px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+label { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+#sites { width: 100%; min-height: 80px; box-sizing: border-box; }
+.hint { color: #5d6676; font-size: 12px; }
+button { padding: 6px 14px; border-radius: 6px; border: 1px solid #2c6be0; background: #2c6be0; color: #fff; cursor: pointer; }
+</style></head>
+<body>
+<h1><img src="icons/48.png" alt="">Barq Download</h1>
+<section>
+  <label><span id="tSize"></span><input type="range" id="size" min="22" max="56"><span id="sizeV"></span></label>
+  <label><input type="checkbox" id="fs"><span id="tFs"></span></label>
+  <label><span id="tLook"></span>
+    <select id="look"><option value="1">⬇ 1</option><option value="2">⬇ 2</option><option value="3">⬇ 3</option></select></label>
+</section>
+<section>
+  <div id="tSites"></div>
+  <textarea id="sites" placeholder="example.com"></textarea>
+  <div class="hint">example.com  *.example.org</div>
+</section>
+<section>
+  <button id="save"></button> <span id="saved" class="hint"></span>
+</section>
+<script src="options.js"></script>
+</body></html>

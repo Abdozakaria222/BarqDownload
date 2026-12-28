@@ -1,0 +1,3 @@
+"""The id of the Chromium extension (from the public key in its manifest)."""
+EXTENSION_ID = "fnjfdcdebjbcmcibjempegelfiaoaian"
+PUBLIC_KEY = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0o+QyW/vO8Rpx92XaCT91PWMWp8tKlejHDCMpJcdSEmGm0Vnrl2DtiOkPBYYKjVQnahvDsJ2AXbW3WYiQl63k1VCVh8R+cE8RGuJoqQo0rdtgR3qPGOT1o6WNQAy/4UFThu49VuEIb91F8TPDPal2rNutzpNjweMahmM7V9PxM1G8p/wCWqFsNGX1jEswMOsvKnJ61EpIz8k+Uy0Da9z6NV/Blo9U+P/uStK7RGqg/HC4nzBdNOxDKBuGNLP2LBErtSzE46m66guICBNvmDvkMCdS/+V5Jzl2Js0ynk3cRF7t03HtzPPlB0jkD1yeivrkH4lgkZobpPbavfi7rkV9wIDAQAB"

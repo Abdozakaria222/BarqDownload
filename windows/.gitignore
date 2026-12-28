@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+installer/extension_key.pem
+installer/app.ico
+installer/Arabic.isl
+barq/_version.py
+build/tools/
+build/pyi/
+build/icon/
+build/extension/
+build/version_info.txt
+extension-firefox/
+dist/
+selftest-out/

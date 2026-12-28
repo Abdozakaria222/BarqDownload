@@ -1,0 +1,256 @@
+"""Checks a built copy of the program from the command line (used by the build): the engine parts, the helper
+programs, a real download, the link for the browser, and pictures of every window in some looks and languages.
+BarqDownload.exe --selftest <folder> [--net] [--shots]"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+
+
+def run(args):
+    out = os.path.abspath(args[0] if args and not args[0].startswith("--") else "selftest")
+    os.makedirs(out, exist_ok=True)
+    os.environ["BARQ_DATA"] = os.path.join(out, "data")
+    report = {}
+    ok = True
+
+    def check(name, fn):
+        nonlocal ok
+        t0 = time.time()
+        try:
+            r = fn()
+            report[name] = {"ok": True, "result": r, "seconds": round(time.time() - t0, 2)}
+        except Exception as e:  # noqa
+            ok = False
+            report[name] = {"ok": False, "error": f"{e.__class__.__name__}: {e}", "trace": traceback.format_exc()[-1500:]}
+
+    from . import config, tools, torrent
+
+    def t_libtorrent():
+        import libtorrent as lt
+        ses = lt.session({"listen_interfaces": "127.0.0.1:0", "enable_dht": False})
+        return lt.__version__ if hasattr(lt, "__version__") else lt.version
+
+    def t_tools():
+        res = {}
+        for name, path in (("yt-dlp", tools.ytdlp_path()), ("ffmpeg", tools.ffmpeg_path()), ("qjs", tools.qjs_path())):
+            if not path:
+                raise IOError(f"{name} is missing")
+            arg = "-version" if name == "ffmpeg" else "--version"
+            if name == "qjs":
+                arg = "-h"
+            r = subprocess.run([path, arg], capture_output=True, timeout=120, **tools.popen_flags())
+            res[name] = (r.stdout or r.stderr).decode("utf-8", "replace").strip().splitlines()[0][:80] if (r.stdout or r.stderr) else f"rc={r.returncode}"
+        return res
+
+    check("libtorrent", t_libtorrent)
+    check("tools", t_tools)
+    if "--net" in args:
+        def t_download():
+            from . import manager, model
+            s = config.Settings()
+            s.main_dir = os.path.join(out, "downloads")
+            m = manager.Manager(s)
+            it = m.new_item("https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS")
+            m.add(it, start=True)
+            end = time.time() + 120
+            while time.time() < end and it.status not in (model.DONE, model.ERROR):
+                time.sleep(0.2)
+            m.shutdown()
+            if it.status != model.DONE:
+                raise IOError(it.error or it.status)
+            return {"file": it.file_name, "size": it.size}
+
+        def t_video_info():
+            from . import video
+            s = config.Settings()
+            info = video.get_info(s, "https://www.youtube.com/watch?v=jNQXAC9IVRw")
+            return {"title": info.get("title"), "formats": len(info.get("formats") or [])}
+
+        check("download", t_download)
+        check("video_info", t_video_info)
+
+    def t_api():
+        from . import api, config as cfgm
+        import urllib.request
+
+        class H:
+            def status(self):
+                return {"ok": True}
+
+        a = api.Api(cfgm.Settings(), H())
+        port = a.start()
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/ping", timeout=5) as r:
+            body = r.read().decode()
+        a.stop()
+        return body
+
+    check("api", t_api)
+
+    if getattr(sys, "frozen", False):
+        def t_native():
+            import struct
+            p = subprocess.Popen([sys.executable, "chrome-extension://abcdefghijklmnopabcdefghijklmnop/"], stdin=subprocess.PIPE,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=0x08000000)
+            msg = json.dumps({"type": "hello"}).encode()
+            p.stdin.write(struct.pack("<I", len(msg)) + msg)
+            p.stdin.flush()
+            head = p.stdout.read(4)
+            n = struct.unpack("<I", head)[0]
+            reply = json.loads(p.stdout.read(n))
+            p.stdin.close()
+            p.wait(10)
+            if not reply.get("key"):
+                raise IOError(f"no key in {reply}")
+            return {"port": reply.get("port"), "version": reply.get("version")}
+
+        check("native_host", t_native)
+
+    if "--shots" in args:
+        check("windows", lambda: shots(out))
+
+    report["ok"] = ok
+    with open(os.path.join(out, "selftest.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=1, ensure_ascii=False, default=str)
+    print(json.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk != "trace"}) for k, v in report.items()},
+                     indent=1, default=str))
+    return 0 if ok else 1
+
+
+def shots(out):
+    """Pictures of the main window and the other windows."""
+    from PySide6.QtCore import QTimer
+    from PySide6.QtWidgets import QApplication
+    from . import config, i18n, model
+    shots_dir = os.path.join(out, "shots")
+    os.makedirs(shots_dir, exist_ok=True)
+    qapp = QApplication.instance() or QApplication(["barq"])
+    from .app import App
+    made = []
+    for lang in ("en", "ar"):
+        s = config.Settings()
+        s.language = lang
+        s.show_tips = False
+        s.save()
+        i18n.set_language(lang)
+        from PySide6.QtCore import Qt
+        qapp.setLayoutDirection(Qt.RightToLeft if i18n.is_rtl() else Qt.LeftToRight)
+        app = App(qapp, ["--background"], None)
+        fill_demo(app)
+        app.win.resize(1240, 640)
+        app.win.show()
+        for tid in (("light", "dark", "3d", "aurora", "clay", "neon", "ocean", "midnight", "forest", "black", "sunset", "teal", "rose")
+                    if lang == "en" else ("light", "3d")):
+            app.set_theme(tid)
+            pump(qapp, 0.4)
+            p = os.path.join(shots_dir, f"main-{lang}-{tid}.png")
+            app.win.grab().save(p)
+            made.append(os.path.basename(p))
+        app.set_theme("light")
+        windows = []
+        from .ui.dialogs_add import AddUrlDialog, BatchDialog
+        from .ui.dialogs_misc import (AboutDialog, BrowserDialog, CategoryDialog, ColumnsDialog, CompleteDialog,
+                                      CountdownDialog, FindDialog, PropertiesDialog, RefreshDialog, TipDialog, UpdateDialog,
+                                      AppearanceDialog)
+        from .ui.grabber_ui import GrabberDialog
+        from .ui.options import OptionsDialog
+        from .ui.progress import ProgressWindow
+        from .ui.scheduler_ui import SchedulerDialog
+        from .ui.torrent_ui import AddTorrentDialog
+        from .ui.video_ui import PartDialog, PlaylistDialog
+        items = list(app.m.items.values())
+        running = next(it for it in items if it.status == model.RUNNING)
+        done = next(it for it in items if it.status == model.DONE)
+        windows += [("add", AddUrlDialog(app, "")), ("batch", BatchDialog(app)), ("about", AboutDialog(app)),
+                    ("browser", BrowserDialog(app)), ("category", CategoryDialog(app, "video")), ("columns", ColumnsDialog(app)),
+                    ("complete", CompleteDialog(app, done)), ("find", FindDialog(app)), ("properties", PropertiesDialog(app, running)),
+                    ("tip", TipDialog(app)), ("update", UpdateDialog(app)), ("appearance", AppearanceDialog(app)),
+                    ("grabber", GrabberDialog(app)), ("scheduler", SchedulerDialog(app)), ("torrent", AddTorrentDialog(app)),
+                    ("playlist", PlaylistDialog(app)), ("part", PartDialog(app))]
+        pw = ProgressWindow(app, running)
+        pw.set_details(True)
+        windows.append(("progress", pw))
+        opt = OptionsDialog(app)
+        for i in range(opt.tabs.count()):
+            opt.tabs.setCurrentIndex(i)
+            windows.append((f"options-{i}", opt))
+            opt.show()
+            pump(qapp, 0.25)
+            p = os.path.join(shots_dir, f"{lang}-options-{i}.png")
+            opt.grab().save(p)
+            made.append(os.path.basename(p))
+        opt.close()
+        cd = CountdownDialog(app, 1, False)
+        cd.timer.stop()
+        windows.append(("countdown", cd))
+        for name, w in windows:
+            if name.startswith("options"):
+                continue
+            w.show()
+            pump(qapp, 0.3)
+            p = os.path.join(shots_dir, f"{lang}-{name}.png")
+            w.grab().save(p)
+            made.append(os.path.basename(p))
+            w.hide()
+        for it in list(app.m.items.values()):
+            it.status = model.PAUSED if it.status == model.RUNNING else it.status
+        app.m.jobs.clear()
+        app.quitting = True
+        app.api.stop()
+        if app.tray is not None:
+            app.tray.hide()
+        app.m._closing = True
+        app.win.hide()
+    return {"pictures": len(made)}
+
+
+def pump(qapp, seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        qapp.processEvents()
+        time.sleep(0.02)
+
+
+def fill_demo(app):
+    """Some downloads to show in the pictures."""
+    from . import model
+    from .model import Segment
+    m = app.m
+    m.items.clear()
+    m.jobs.clear()
+    demo = [
+        ("https://download.example.com/ubuntu-24.04-desktop-amd64.iso", "ubuntu-24.04-desktop-amd64.iso", 6_114_656_256, 0.42, model.RUNNING, 8_400_000),
+        ("https://cdn.example.org/video/lecture-01.mp4", "lecture-01.mp4", 734_003_200, 1.0, model.DONE, 0),
+        ("https://files.example.net/setup/Program-Setup-5.2.exe", "Program-Setup-5.2.exe", 98_566_144, 0.13, model.PAUSED, 0),
+        ("https://music.example.com/album/track-07.mp3", "track-07.mp3", 9_437_184, 1.0, model.DONE, 0),
+        ("https://docs.example.com/report-2026.pdf", "report-2026.pdf", 2_202_009, 1.0, model.DONE, 0),
+        ("https://images.example.com/photo-1080.jpg", "photo-1080.jpg", 1_572_864, 0.0, model.QUEUED, 0),
+        ("https://archive.example.com/backup.zip", "backup.zip", 524_288_000, 0.67, model.ERROR, 0),
+    ]
+    for url, name, size, prog, status, speed in demo:
+        it = m.new_item(url, file_name=name)
+        it.size = size
+        it.downloaded = int(size * prog)
+        it.status = status
+        it.speed = speed
+        it.eta = int((size - it.downloaded) / speed) if speed else -1
+        it.last_try = time.time() - 3600
+        it.resumable = True
+        if status == model.ERROR:
+            it.error = "The server stopped answering (timed out). Click Resume to try again."
+        if status == model.QUEUED:
+            it.queue_id = 0
+        if status in (model.RUNNING, model.PAUSED):
+            n = 8
+            step = size // n
+            it.segments = [Segment(i * step, size - 1 if i == n - 1 else (i + 1) * step - 1, int(step * prog * (0.7 + 0.06 * i))) for i in range(n)]
+            for sgm in it.segments:
+                sgm.state = "Receiving data…"
+        m.items[it.id] = it
+        if status == model.RUNNING:
+            m.jobs[it.id] = object()
+    app.win.rebuild_sidebar()
+    app.win.rebuild()

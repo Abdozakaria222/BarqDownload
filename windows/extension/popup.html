@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Barq Download</title>
+<style>
+body { margin: 0; width: 300px; font: 13px/1.45 system-ui, "Segoe UI", sans-serif; color: #1d2330; background: #f3f5f9; }
+header { display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(135deg, #3d7bff, #7b3fe4); color: #fff; }
+header img { width: 32px; height: 32px; }
+header b { font-size: 15px; }
+#state { margin: 10px 12px; padding: 8px 10px; border-radius: 8px; background: #fff; }
+#state.ok { border-left: 4px solid #2e9d5b; }
+#state.bad { border-left: 4px solid #d64545; }
+button { display: block; width: calc(100% - 24px); margin: 6px 12px; padding: 8px; border: 1px solid #d5dbe4; border-radius: 6px;
+         background: #fff; cursor: pointer; font: inherit; text-align: start; }
+button:hover { border-color: #2c6be0; }
+label { display: flex; gap: 8px; align-items: center; margin: 8px 12px; }
+footer { margin: 8px 12px 12px; text-align: end; }
+a { color: #2c6be0; text-decoration: none; cursor: pointer; }
+</style></head>
+<body>
+<header><img src="icons/48.png" alt=""><b>Barq Download</b></header>
+<div id="state"></div>
+<label><input type="checkbox" id="paused"><span id="pausedText"></span></label>
+<button id="links"></button>
+<button id="video"></button>
+<button id="playlist"></button>
+<button id="connect" hidden></button>
+<footer><a id="settings"></a></footer>
+<script src="popup.js"></script>
+</body></html>
