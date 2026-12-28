@@ -103,6 +103,7 @@
       button.textContent = "⬇";
       button.title = tr("Download this video");
       button.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openPanel(); });
+      button.addEventListener("mouseenter", prepare);
       shadow.appendChild(button);
     }
     button.style.display = "flex";
@@ -141,7 +142,10 @@
 
   function body() { return panel.querySelector(".body"); }
 
+  let shown = 0;  // which tab content is on the panel now (an answer that comes late does not cover another tab)
+
   function showPart() {
+    shown++;
     const b = body();
     b.innerHTML = "";
     const btn = document.createElement("button");
@@ -166,13 +170,103 @@
     return d;
   }
 
+  // The program starts looking at the video as soon as the mouse comes to the button: when a quality is chosen,
+  // the download starts from what it found instead of asking the site again.
+  let prepared = "";
+  function prepare() {
+    if (prepared === location.href) return;
+    prepared = location.href;
+    send({type: "prepareVideo", page: location.href, referer: document.referrer || location.href});
+  }
+
+  const IS_YOUTUBE = /(^|\.)youtube(-nocookie)?\.com$/i.test(location.hostname);
+
+  function codecOf(mime) {
+    const m = (mime || "").toLowerCase();
+    if (m.includes("av01")) return "AV1";
+    if (/vp0?9/.test(m)) return "VP9";
+    if (/hev1|hvc1/.test(m)) return "H.265";
+    if (m.includes("avc1")) return "H.264";
+    return "";
+  }
+
+  function classOf(h) {
+    return h >= 2160 ? "4K" : h >= 1440 ? "2K" : h >= 1080 ? "Full HD" : h >= 720 ? "HD" : h ? "SD" : "";
+  }
+
+  function bytesOf(f, dur) {
+    const n = parseInt(f.contentLength || "0", 10);
+    if (n > 0) return n;
+    const ms = parseInt(f.approxDurationMs || "0", 10) || dur * 1000;
+    const br = f.averageBitrate || f.bitrate || 0;
+    return ms && br ? Math.round(br / 8 * ms / 1000) : 0;
+  }
+
+  // The qualities of a YouTube video from its page (ytpage.js): one line for each height, sized like the file
+  // the program will make (picture + sound in MP4). null when the page does not tell (the program is asked then).
+  function quickFormats(text) {
+    let j;
+    try { j = JSON.parse(text); } catch (e) { return null; }
+    const d = j && j.d, sd = j && j.s;
+    if (!d || !sd || d.isLive || d.isUpcoming || (j.p && j.p.status && j.p.status !== "OK")) return null;
+    const all = [].concat(sd.adaptiveFormats || [], sd.formats || []);
+    if (!all.length || sd.drmParams || all.some(f => f.drmFamilies)) return null;
+    const dur = parseInt(d.lengthSeconds || "0", 10) || 0;
+    const audio = all.filter(f => /^audio\//.test(f.mimeType || "") && !f.isDrc &&
+                                  !(f.audioTrack && f.audioTrack.audioIsDefault === false));
+    const best = list => list.slice().sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+    const m4a = best(audio.filter(f => /^audio\/mp4/.test(f.mimeType))) || best(audio);
+    const audioSize = m4a ? bytesOf(m4a, dur) : 0;
+    const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+    const rank = {"AV1": 4, "VP9": 3, "H.265": 2, "H.264": 1};
+    const byHeight = new Map();
+    for (const f of all) {
+      if (!/^video\//.test(f.mimeType || "") || !f.height) continue;
+      const codec = codecOf(f.mimeType);
+      const hdr = /2084|hlg|arib/i.test((f.colorInfo && f.colorInfo.transferCharacteristics) || "") ? 1 : 0;
+      const score = [/^video\/mp4/.test(f.mimeType) ? 1 : 0, f.fps || 0, hdr, rank[codec] || 0, f.bitrate || 0];
+      const old = byHeight.get(f.height);
+      if (!old || cmp(score, old.score) > 0) byHeight.set(f.height, {f, codec, score});
+    }
+    const rows = [...byHeight.values()].sort((a, b) => b.f.height - a.f.height).map(({f, codec}) => {
+      const short = Math.min(f.width || f.height, f.height);
+      const withSound = /mp4a|opus/i.test(f.mimeType);
+      return {height: f.height, label: ((f.qualityLabel || short + "p") + " " + classOf(short)).trim(), codec,
+              size: bytesOf(f, dur) + (withSound ? 0 : audioSize)};
+    });
+    return rows.length ? {title: d.title || document.title, rows, audioSize} : null;
+  }
+
+  function showQuick(b, page, q) {
+    b.innerHTML = "";
+    const get = quality => {
+      send({type: "downloadVideo", page, data: {page, url: page, quality, title: q.title}});
+      closePanel();
+    };
+    q.rows.forEach(r => b.appendChild(row(r.label, ["MP4", r.codec, sizeText(r.size)].filter(Boolean).join(" · "),
+                                          () => get(String(r.height)))));
+    b.appendChild(row(tr("Audio MP3"), "", () => get("mp3")));
+    b.appendChild(row(tr("Audio only (M4A)"), sizeText(q.audioSize), () => get("m4a")));
+  }
+
   async function loadFormats() {
+    const mine = ++shown;
     const b = body();
     b.innerHTML = `<div class="msg"></div>`;
     b.firstChild.textContent = tr("Looking at the video… (a few seconds)");
     const page = location.href;
+    prepare();
+    if (IS_YOUTUBE) {
+      const pv = await send({type: "pageVideo"});
+      if (!panel || mine !== shown) return;
+      const q = pv && pv.text ? quickFormats(pv.text) : null;
+      if (q) {
+        showQuick(b, page, q);
+        return;
+      }
+    }
     const r = await send({type: "videoInfo", page, referer: document.referrer || page});
-    if (!panel) return;
+    if (!panel || mine !== shown) return;
     b.innerHTML = "";
     const info = r && r.info;
     if (info && info.formats && info.formats.length) {
@@ -243,7 +337,7 @@
     if (msg.type === "openPanel") {
       const v = document.querySelector("video");
       if (v) current = v;
-      openPanel();
+      if (v || window === window.top) openPanel();  // one panel: in the frame that has the video, else the page
     }
     reply && reply({});
   });

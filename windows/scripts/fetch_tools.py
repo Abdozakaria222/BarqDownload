@@ -1,4 +1,5 @@
-"""Gets the helper programs for the setup: yt-dlp (checked with its SHA2-256SUMS), FFmpeg and QuickJS."""
+"""Gets the helper programs for the setup: yt-dlp (checked with its SHA2-256SUMS), FFmpeg, Deno and QuickJS
+(yt-dlp runs YouTube's checks in Deno; QuickJS is the small engine it falls back on)."""
 import hashlib
 import io
 import json
@@ -66,6 +67,23 @@ def main():
     with open(os.path.join(OUT, "qjs.exe"), "wb") as f:
         f.write(data)
     print("qjs", rel.get("tag_name"), len(data))
+
+    rel = json.loads(get("https://api.github.com/repos/denoland/deno/releases/latest"))
+    name = "deno-x86_64-pc-windows-msvc.zip"
+    asset = next(a for a in rel["assets"] if a["name"] == name)
+    data = get(asset["browser_download_url"])
+    digest = (asset.get("digest") or "").lower()
+    if digest.startswith("sha256:"):
+        want = digest[7:]
+    else:
+        sums = next(a for a in rel["assets"] if a["name"] == name + ".sha256sum")
+        want = get(sums["browser_download_url"]).decode().split()[0].lower()
+    if hashlib.sha256(data).hexdigest() != want:
+        raise SystemExit("deno does not match its SHA-256")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        with z.open("deno.exe") as src, open(os.path.join(OUT, "deno.exe"), "wb") as dst:
+            shutil.copyfileobj(src, dst)
+    print("deno", rel.get("tag_name"), len(data), os.path.getsize(os.path.join(OUT, "deno.exe")))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
-"""The helper programs of the video downloader: yt-dlp, ffmpeg (joins picture and sound, makes MP3) and QuickJS
-(yt-dlp needs a JavaScript engine for some sites). They come with the setup, and yt-dlp is updated every day."""
+"""The helper programs of the video downloader: yt-dlp, ffmpeg (joins picture and sound, makes MP3), and Deno and
+QuickJS (yt-dlp runs YouTube's checks in a JavaScript engine: Deno does it in a moment, QuickJS is the small engine
+it falls back on). They come with the setup, and yt-dlp is updated every day."""
 import hashlib
 import io
 import os
@@ -59,6 +60,13 @@ def qjs_path():
                 return p
         return None
     return shutil.which("qjs")
+
+
+def deno_path():
+    if config.IS_WIN:
+        p = _bundled("deno.exe")
+        return p if os.path.isfile(p) else None
+    return shutil.which("deno")
 
 
 def ytdlp_version():

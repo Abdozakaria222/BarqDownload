@@ -223,6 +223,8 @@ class Api:
             return {"result": "shown"}
         if path == "/video":
             return self.h.video(d)
+        if path == "/prepare":
+            return self.h.prepare(d)
         if path == "/playlist":
             self.h.playlist(d)
             return {"result": "shown"}

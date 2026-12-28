@@ -271,7 +271,7 @@ class PartDialog(common.Dialog):
         self.status.setText(tr("Looking at the video… (a few seconds)"))
         d = self.data
         s = self.app.s
-        common.run_bg(lambda: video.get_info(s, u, d.get("cookieFile"), d.get("cookies"), d.get("referer")), self.got)
+        common.run_bg(lambda: video.INFO.get(s, u, d.get("cookieFile"), d.get("cookies"), d.get("referer")), self.got)
 
     def got(self, info, err):
         try:

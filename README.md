@@ -15,7 +15,7 @@
 - نفس مميزات Ezoo Download 1.0.12 للويندوز: تقسيم الملف لحد 64 اتصال، قوائم انتظار ومجدول (مع إيقاظ الكمبيوتر)، محدد سرعة عام ولكل تحميل، حد أقصى للتحميل، جامع المواقع، قوائم التشغيل وجزء من فيديو، تورنت، FTP/FTPS، فحص الملف، إضافة للمتصفح (Chrome وEdge وBrave وOpera وVivaldi وFirefox)، 8 لغات و13 مظهر، وتحديث تلقائي.
 - كل push على `windows/` بيبني نسخة جديدة (Actions ← Build Windows): اختبارات للمحرك، ثم PyInstaller، ثم اختبار للبرنامج المبني (تحميل حقيقي ومساعد المتصفح وصور كل النوافذ)، ثم Inno Setup واختبار التثبيت وإلغائه.
 - الإضافة: Help ← Add Barq Download to my browser، واختار متصفحك. في فايرفوكس العادي الإضافة غير الموقّعة بتشتغل لحد ما تقفله بس.
-- الكود في مجلد `windows/` (Python + PySide6 + libtorrent + yt-dlp + FFmpeg + QuickJS).
+- الكود في مجلد `windows/` (Python + PySide6 + libtorrent + yt-dlp + FFmpeg + Deno + QuickJS).
 
 ## المميزات (زي النسخة الأصلية)
 | الويندوز | الأندرويد |

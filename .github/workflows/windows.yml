@@ -38,13 +38,15 @@ jobs:
           pip install -r requirements.txt
           New-Item -ItemType Directory -Force -Path selftest-out | Out-Null
 
-      - name: Engine tests (downloads, queues, limiter, checksums)
-        run: python tests/run_all.py 2>&1 | Tee-Object -FilePath selftest-out/engine-tests.txt; if ($LASTEXITCODE -ne 0) { throw "engine tests failed" }
+      - name: Engine tests (downloads, queues, limiter, checksums, the extension's video button)
+        run: |
+          python tests/run_all.py 2>&1 | Tee-Object -FilePath selftest-out/engine-tests.txt; if ($LASTEXITCODE -ne 0) { throw "engine tests failed" }
+          node tests/extension_test.js 2>&1 | Tee-Object -FilePath selftest-out/extension-unit-tests.txt; if ($LASTEXITCODE -ne 0) { throw "extension tests failed" }
 
       - name: Prepare (icon, Firefox extension, version)
         run: python scripts/prepare.py $env:BARQ_VERSION
 
-      - name: Get yt-dlp, FFmpeg and QuickJS
+      - name: Get yt-dlp, FFmpeg, Deno and QuickJS
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_tools.py build/tools

@@ -29,7 +29,7 @@ def run(args):
                 ok = False
             report[name] = {"ok": False, "error": f"{e.__class__.__name__}: {e}", "trace": traceback.format_exc()[-1500:]}
 
-    from . import config, tools, torrent
+    from . import config, tools, torrent, video
 
     def t_libtorrent():
         import libtorrent as lt
@@ -38,7 +38,10 @@ def run(args):
 
     def t_tools():
         res = {}
-        for name, path in (("yt-dlp", tools.ytdlp_path()), ("ffmpeg", tools.ffmpeg_path()), ("qjs", tools.qjs_path())):
+        found = [("yt-dlp", tools.ytdlp_path()), ("ffmpeg", tools.ffmpeg_path()), ("qjs", tools.qjs_path())]
+        if config.IS_WIN:
+            found.append(("deno", tools.deno_path()))
+        for name, path in found:
             if not path:
                 raise IOError(f"{name} is missing")
             arg = "-version" if name == "ffmpeg" else "--version"
@@ -46,6 +49,14 @@ def run(args):
                 arg = "-h"
             r = subprocess.run([path, arg], capture_output=True, timeout=120, **tools.popen_flags())
             res[name] = (r.stdout or r.stderr).decode("utf-8", "replace").strip().splitlines()[0][:80] if (r.stdout or r.stderr) else f"rc={r.returncode}"
+        # yt-dlp must see the JavaScript engines it is given (it lists them in its report before it starts)
+        r = subprocess.run([tools.ytdlp_path(), "-v", "--simulate"] + video.base_args(config.Settings()) + ["http://127.0.0.1:9/"],
+                           capture_output=True, timeout=120, **tools.popen_flags())
+        text = (r.stdout + r.stderr).decode("utf-8", "replace")
+        line = next((x for x in text.splitlines() if "JS runtimes" in x), "")
+        res["js runtimes"] = line.split(":", 1)[-1].strip()
+        if config.IS_WIN and ("deno" not in line or "quickjs" not in line):
+            raise IOError("yt-dlp does not see Deno and QuickJS: " + line)
         return res
 
     check("libtorrent", t_libtorrent)
@@ -139,6 +150,26 @@ def run(args):
                         info += _video_diag(job, it)
                     raise IOError(f"{name}: {it.status} {tx(it.error)} phase={it.phase} done={it.downloaded}/{it.size}{info}")
                 results[name] = os.path.getsize(path)
+            # The browser's button asked first (the mouse came to it): the download waits for that look and starts
+            # from what it found (--load-info-json), without asking the page again.
+            url = f"{base}/clip.mp4?ready=1"
+            video.INFO.start(s, url)
+            it = m.new_item(url, kind=model.VIDEO, file_name="v-ready.mp4", v_quality="360")
+            m.add(it, start=True)
+            cmd = None
+            end = time.time() + 180
+            while time.time() < end and it.status not in (model.DONE, model.ERROR):
+                job = m.jobs.get(it.id)
+                if job is not None and job.cmd:
+                    cmd = job.cmd
+                time.sleep(0.1)
+            path = os.path.join(it.dir, it.file_name)
+            if it.status != model.DONE or not os.path.exists(path):
+                from .i18n import tx
+                raise IOError(f"v-ready.mp4: {it.status} {tx(it.error)} phase={it.phase} cmd={cmd}")
+            if not cmd or "--load-info-json" not in cmd:
+                raise IOError(f"v-ready.mp4 did not start from the information the button got: {cmd}")
+            results["v-ready.mp4"] = os.path.getsize(path)
             it = m.new_item(f"{base}/clip.mp4", file_name="plain.mp4")
             m.add(it, start=True)
             end = time.time() + 60

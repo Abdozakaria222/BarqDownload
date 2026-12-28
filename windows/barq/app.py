@@ -819,18 +819,23 @@ class App:
         data = self._cookie_file(data)
         self.bus.emit("show_part", data)
 
+    def prepare(self, data):
+        """The browser's video button: the mouse came to it, so the program starts looking at the video now."""
+        data = self._cookie_file(data)
+        page = data.get("page") or data.get("url")
+        if page:
+            video.INFO.start(self.s, page, data.get("cookieFile"), data.get("cookies"), data.get("referer"),
+                             data.get("userAgent"))
+        return {"result": "started"}
+
     def video(self, data):
         data = self._cookie_file(data)
         page = data.get("page") or data.get("url")
         try:
-            info = video.get_info(self.s, page, data.get("cookieFile"), data.get("cookies"), data.get("referer"),
+            info = video.INFO.get(self.s, page, data.get("cookieFile"), data.get("cookies"), data.get("referer"),
                                   data.get("userAgent"))
         except Exception as e:  # noqa
             return {"error": tr(str(e))}
-        if info.get("_type") == "playlist" and info.get("entries"):
-            first = next((e for e in info["entries"] if e), None)
-            if first:
-                info = first
         if any((f.get("has_drm") for f in info.get("formats") or [])) and not video.formats_for_panel(
                 {"formats": [f for f in info.get("formats") or [] if not f.get("has_drm")], "duration": info.get("duration")}):
             return {"error": tr("This video is protected by its site (DRM): no download program can save it. It can only be watched on the site."), "drm": True}

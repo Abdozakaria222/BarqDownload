@@ -34,7 +34,7 @@ $("paused").addEventListener("change", async e => { await send({type: "setPaused
 $("links").addEventListener("click", async () => { const t = await activeTab(); if (t) await send({type: "allLinks", tabId: t.id}); window.close(); });
 $("video").addEventListener("click", async () => {
   const t = await activeTab();
-  if (t) api.tabs.sendMessage(t.id, {type: "openPanel"}, () => void api.runtime.lastError);
+  if (t) api.tabs.sendMessage(t.id, {type: "openPanel"}, {frameId: 0}, () => void api.runtime.lastError);
   window.close();
 });
 $("playlist").addEventListener("click", async () => { const t = await activeTab(); if (t) await send({type: "playlist", page: t.url}); window.close(); });

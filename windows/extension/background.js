@@ -115,11 +115,25 @@ async function call(path, body, timeoutMs) {
   }
 }
 
+// After the program is updated its folder has the new files of this extension too: the browser keeps the old ones
+// until the extension is reloaded, so it reloads itself once for each new version of the program.
+async function followProgram(st) {
+  try {
+    const mine = api.runtime.getManifest().version;
+    if (!st || !st.version || st.version === mine) return;
+    const r = await store({reloadedFor: ""});
+    if (r.reloadedFor === st.version) return;
+    await save({reloadedFor: st.version});
+    api.runtime.reload();
+  } catch (e) { /* not now */ }
+}
+
 async function getStatus(maxAge) {
   if (status && Date.now() - statusTime < (maxAge || 30000)) return status;
   try {
     status = await call("/status", undefined, 3000);
     statusTime = Date.now();
+    followProgram(status);
     return status;
   } catch (e) {
     if (state && state.helper === false) state = null;
@@ -364,6 +378,32 @@ api.webRequest.onHeadersReceived.addListener(d => {
 api.tabs.onRemoved.addListener(id => media.delete(id));
 api.tabs.onUpdated.addListener((id, info) => { if (info.status === "loading" && info.url) media.delete(id); });
 
+// ------------------------------------------------------------ YouTube: the qualities the page's player already knows
+
+function pageVideo(tabId, frameId) {
+  return new Promise(res => {
+    const viaTabs = () => {
+      if (!api.tabs.executeScript) { res(null); return; }
+      api.tabs.executeScript(tabId, {file: "ytpage.js", frameId: frameId || 0}, r => {
+        void api.runtime.lastError;
+        res(r && r[0] ? r[0] : null);
+      });
+    };
+    try {
+      if (api.scripting && api.scripting.executeScript) {
+        const target = {tabId};
+        if (frameId) target.frameIds = [frameId];
+        api.scripting.executeScript({target, world: "MAIN", files: ["ytpage.js"]}, r => {
+          if (api.runtime.lastError || !r) { void api.runtime.lastError; viaTabs(); return; }
+          res(r[0] ? r[0].result : null);
+        });
+      } else {
+        viaTabs();
+      }
+    } catch (e) { res(null); }
+  });
+}
+
 // ------------------------------------------------------------ messages from the pages and the popup
 
 api.runtime.onMessage.addListener((msg, sender, reply) => {
@@ -388,6 +428,15 @@ api.runtime.onMessage.addListener((msg, sender, reply) => {
       reply({show: !off, size: s.buttonSize, hideFullscreen: s.hideFullscreen, look: s.look, strings: st ? st.strings : {},
              rtl: st ? st.rtl : false, minVideoKB: st ? st.minVideoKB : 300,
              keyBrowser: st ? st.keyBrowser : "Alt", keyForce: st ? st.keyForce : "None"});
+    } else if (msg.type === "pageVideo") {
+      reply({text: await pageVideo(tabId, sender.frameId)});
+    } else if (msg.type === "prepareVideo") {
+      try {
+        const page = msg.page;
+        await call("/prepare", {page, cookieList: await cookieList(page), cookies: await cookieHeader(page),
+                                referer: msg.referer || page, userAgent: navigator.userAgent}, 5000);
+        reply({ok: true});
+      } catch (e) { reply({ok: false}); }
     } else if (msg.type === "videoInfo") {
       const page = msg.page;
       const list = (media.get(tabId) || []).filter(m => m.type === "hls" || m.type === "dash" ||

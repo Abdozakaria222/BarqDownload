@@ -56,6 +56,9 @@ def base_args(s, item=None, cookie_file=None, cookies=None, referer=None, user_a
     ff = tools.ffmpeg_path()
     if ff:
         a += ["--ffmpeg-location", ff]
+    deno = tools.deno_path()  # YouTube's checks take a moment in Deno; QuickJS is the slower engine yt-dlp falls back on
+    if deno:
+        a += ["--js-runtimes", "deno:" + deno]
     qjs = tools.qjs_path()
     if qjs:
         a += ["--js-runtimes", "quickjs:" + qjs]
@@ -102,6 +105,81 @@ def _run_json(args, timeout=180):
 def get_info(s, url, cookie_file=None, cookies=None, referer=None, user_agent=None):
     return _run_json(base_args(s, cookie_file=cookie_file, cookies=cookies, referer=referer, user_agent=user_agent)
                      + ["-J", "--no-playlist", url])
+
+
+class InfoCache:
+    """What yt-dlp found on a video page, kept a few minutes. The browser's video button asks for it as soon as the
+    mouse comes to the button, and the download then starts from it with --load-info-json instead of asking the
+    site a second time (on YouTube every look takes several seconds)."""
+    KEEP = 20 * 60
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._items = {}
+
+    @staticmethod
+    def key(url):
+        u = (url or "").strip()
+        m = re.match(r"https?://(?:www\.|m\.|music\.)?youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/|embed/)"
+                     r"([\w-]{11})", u) or re.match(r"https?://youtu\.be/([\w-]{11})", u)
+        if m:
+            return "youtube:" + m.group(1)
+        return u.split("#")[0]
+
+    def start(self, s, url, cookie_file=None, cookies=None, referer=None, user_agent=None):
+        """Starts looking at the page in the background (once); returns its entry."""
+        k = self.key(url)
+        now = time.time()
+        with self._lock:
+            for kk, e in list(self._items.items()):
+                if e["state"] != "running" and now - e["time"] > self.KEEP:
+                    del self._items[kk]
+            e = self._items.get(k)
+            if e is not None and e["state"] != "error":
+                return e
+            e = {"state": "running", "time": now, "info": None, "error": None, "event": threading.Event()}
+            self._items[k] = e
+
+        def run():
+            try:
+                info = get_info(s, url, cookie_file, cookies, referer, user_agent)
+                if info.get("_type") == "playlist" and info.get("entries"):
+                    info = next((x for x in info["entries"] if x), None) or info
+                e["info"] = info
+                e["state"] = "done"
+            except Exception as x:  # noqa
+                e["error"] = str(x)
+                e["state"] = "error"
+            finally:
+                e["time"] = time.time()
+                e["event"].set()
+
+        threading.Thread(target=run, daemon=True, name="video-info").start()
+        return e
+
+    def get(self, s, url, cookie_file=None, cookies=None, referer=None, user_agent=None, timeout=170):
+        e = self.start(s, url, cookie_file, cookies, referer, user_agent)
+        e["event"].wait(timeout)
+        if e["state"] == "done":
+            return e["info"]
+        if e["state"] == "error":
+            raise VideoError(e["error"])
+        raise VideoError("The site did not answer in time.")
+
+    def lookup(self, url):
+        """The entry of a page that is being looked at or was looked at a short time ago, else None."""
+        with self._lock:
+            e = self._items.get(self.key(url))
+        if e is None or e["state"] == "error" or (e["state"] == "done" and time.time() - e["time"] > self.KEEP):
+            return None
+        return e
+
+    def drop(self, url):
+        with self._lock:
+            self._items.pop(self.key(url), None)
+
+
+INFO = InfoCache()
 
 
 def get_playlist(s, url, cookie_file=None, cookies=None, referer=None):
@@ -249,7 +327,29 @@ class VideoJob:
         self.stopped = True
         kill_tree(self.proc)
 
-    def _cmd(self):
+    def _info_file(self):
+        """A file with what the browser's video button already found on this page (if it is still fresh): then
+        yt-dlp starts downloading at once instead of looking at the page again."""
+        it = self.item
+        e = INFO.lookup(it.url)
+        if e is None:
+            return None
+        if e["state"] == "running":
+            self.on_phase(N_("Looking at the video… (a few seconds)"))
+            end = time.time() + 170
+            while not e["event"].wait(0.3) and not self.stopped and time.time() < end:
+                pass
+        if self.stopped or e["state"] != "done" or not isinstance(e.get("info"), dict) or not e["info"].get("formats"):
+            return None
+        path = os.path.join(tempfile.gettempdir(), f"barq-video-{it.id}.info.json")
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(e["info"], f)
+        except (OSError, TypeError, ValueError):
+            return None
+        return path
+
+    def _cmd(self, info_file=None):
         it = self.item
         exe = tools.ytdlp_path()
         if not exe:
@@ -270,7 +370,10 @@ class VideoJob:
                 a += ["--force-keyframes-at-cuts"]
         if self.rate_kbs and self.rate_kbs > 0:
             a += ["-r", f"{int(self.rate_kbs)}K"]
-        a.append(it.url)
+        if info_file:
+            a += ["--load-info-json", info_file]  # yt-dlp asks the page again by itself if these links stopped working
+        else:
+            a.append(it.url)
         return a
 
     def _run_safe(self):
@@ -283,8 +386,22 @@ class VideoJob:
                 self.on_fail(e)
 
     def _run(self):
+        info_file = self._info_file()
+        if self.stopped:
+            self.on_stop()
+            return
+        try:
+            self._run_ytdlp(info_file)
+        finally:
+            if info_file:
+                try:
+                    os.remove(info_file)
+                except OSError:
+                    pass
+
+    def _run_ytdlp(self, info_file):
         it = self.item
-        cmd = self._cmd()
+        cmd = self._cmd(info_file)
         self.cmd = cmd
         kw = dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         kw.update(tools.popen_flags())
@@ -305,6 +422,8 @@ class VideoJob:
             self.on_stop()
             return
         if rc != 0 or not self.final_path:
+            if info_file:
+                INFO.drop(it.url)  # the next try looks at the page again
             raise VideoError(friendly_error("\n".join(self.errors[-5:]) or f"yt-dlp stopped (code {rc})"))
         try:
             it.size = os.path.getsize(self.final_path)
